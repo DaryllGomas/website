@@ -44,7 +44,7 @@
         <h1 data-morph="monitoring-title">SENTINEL</h1>
         <p class="tagline">Monitoring that explains, then stays quiet.</p>
         <p class="sum">A low-power appliance that watches the machines and services, and the internet link, in a small server room. It turns raw alerts into one incident with the evidence attached, and tells me only the few things I'd want to know.</p>
-        <div class="tags"><span class="tag">Monitoring</span><span class="tag">Security detection</span><span class="tag">Prometheus</span><span class="tag">Loki</span><span class="tag">Grafana</span><span class="tag">Alertmanager</span></div>
+        <div class="tags"><span class="tag">Monitoring</span><span class="tag">Security detection</span><span class="tag">Prometheus</span><span class="tag">Loki</span><span class="tag">Alertmanager</span></div>
       </div>
       <!-- Example incident: same fields and order as SENTINEL's incident card. Machine names are replaced by roles. -->
       <figure class="inc" data-morph="monitoring-pic" aria-label="Example SENTINEL incident, names replaced by roles">
@@ -115,7 +115,7 @@
           <div class="fig-zoom" id="flow-main" data-lightbox="flow-main">
 <!-- FLOW:sentinel -->
 <svg class="flow wide" viewBox="0 0 940 560" role="img" aria-labelledby="sentinel-t">
-<title id="sentinel-t">How SENTINEL works: machines and services send signals; SENTINEL collects them, turns raw alerts into one incident with evidence, and sends one clear alert, dashboards, or silence.</title>
+<title id="sentinel-t">How SENTINEL works: machines and services send signals; SENTINEL collects them, turns raw alerts into one incident with evidence, and sends one clear alert or stays silent.</title>
 <text x="8" y="22" class="col">WHAT IT WATCHES</text>
 <text x="255" y="22" class="col">HOW IT LISTENS</text>
 <text x="482" y="22" class="col">WHAT IT DECIDES</text>
@@ -148,15 +148,12 @@
 <path id="sentinel-wide-p9" d="M431,400 C456,400 456,250 482,250" class="ln core"/>
 <circle r="2.6" class="pk core"><animateMotion dur="2.6s" begin="-0.73s" repeatCount="indefinite" rotate="auto"><mpath href="#sentinel-wide-p9"/></animateMotion></circle>
 <circle r="2.6" class="pk core"><animateMotion dur="2.6s" begin="-2.03s" repeatCount="indefinite" rotate="auto"><mpath href="#sentinel-wide-p9"/></animateMotion></circle>
-<path id="sentinel-wide-p10" d="M698,250 C727,250 727,150 756,150" class="ln out"/>
+<path id="sentinel-wide-p10" d="M698,250 C727,250 727,180 756,180" class="ln out"/>
 <circle r="3.4" class="pk out"><animateMotion dur="3.0s" begin="-0.70s" repeatCount="indefinite" rotate="auto"><mpath href="#sentinel-wide-p10"/></animateMotion></circle>
-<path id="sentinel-wide-p11" d="M698,250 C727,250 727,250 756,250" class="ln core"/>
-<circle r="2.6" class="pk core"><animateMotion dur="2.6s" begin="-1.47s" repeatCount="indefinite" rotate="auto"><mpath href="#sentinel-wide-p11"/></animateMotion></circle>
-<circle r="2.6" class="pk core"><animateMotion dur="2.6s" begin="-0.17s" repeatCount="indefinite" rotate="auto"><mpath href="#sentinel-wide-p11"/></animateMotion></circle>
-<path id="sentinel-wide-p12" d="M698,250 C727,250 727,350 756,350" class="ln quiet"/>
-<circle r="2.6" class="pk quiet"><animateMotion dur="7.5s" begin="-4.44s" repeatCount="indefinite" rotate="auto"><mpath href="#sentinel-wide-p12"/></animateMotion></circle>
-<path id="sentinel-wide-p13" d="M590,470 C590,410 590,410 590,350" class="ln dog"/>
-<circle r="2.6" class="pk dog"><animateMotion dur="4s" begin="-0.81s" repeatCount="indefinite" rotate="auto"><mpath href="#sentinel-wide-p13"/></animateMotion></circle></g>
+<path id="sentinel-wide-p11" d="M698,250 C727,250 727,320 756,320" class="ln quiet"/>
+<circle r="2.6" class="pk quiet"><animateMotion dur="7.5s" begin="-4.07s" repeatCount="indefinite" rotate="auto"><mpath href="#sentinel-wide-p11"/></animateMotion></circle>
+<path id="sentinel-wide-p12" d="M590,470 C590,410 590,410 590,350" class="ln dog"/>
+<circle r="2.6" class="pk dog"><animateMotion dur="4s" begin="-0.44s" repeatCount="indefinite" rotate="auto"><mpath href="#sentinel-wide-p12"/></animateMotion></circle></g>
 <g class="nd  ">
 <rect x="8" y="44" width="190" height="60" rx="10"/>
 <text x="22" y="68.0" class="t">Servers &amp; VMs</text>
@@ -212,19 +209,14 @@
 <text x="502" y="271" class="it">explains, then stays quiet</text>
 </g>
 <g class="nd hot ">
-<rect x="756" y="120" width="176" height="60" rx="10"/>
-<text x="770" y="144.0" class="t">One clear alert</text>
-<text x="770" y="161.0" class="s">EVIDENCE · TO MY PHONE</text>
-</g>
-<g class="nd  ">
-<rect x="756" y="220" width="176" height="60" rx="10"/>
-<text x="770" y="244.0" class="t">Dashboards</text>
-<text x="770" y="261.0" class="s">GRAFANA</text>
+<rect x="756" y="150" width="176" height="60" rx="10"/>
+<text x="770" y="174.0" class="t">One clear alert</text>
+<text x="770" y="191.0" class="s">EVIDENCE · TO MY PHONE</text>
 </g>
 <g class="nd calm ">
-<rect x="756" y="320" width="176" height="60" rx="10"/>
-<text x="770" y="344.0" class="t">Silence</text>
-<text x="770" y="361.0" class="s">WHEN ALL IS WELL</text>
+<rect x="756" y="290" width="176" height="60" rx="10"/>
+<text x="770" y="314.0" class="t">Silence</text>
+<text x="770" y="331.0" class="s">WHEN ALL IS WELL</text>
 </g>
 <g class="nd dog ">
 <rect x="458" y="470" width="264" height="60" rx="10"/>
@@ -232,8 +224,8 @@
 <text x="472" y="511.0" class="s">A DEAD-MAN CHECK WATCHES THE WATCHER</text>
 </g>
 </svg>
-<svg class="flow tall" viewBox="0 0 360 1000" role="img" aria-labelledby="sentinelm-t">
-<title id="sentinelm-t">How SENTINEL works: machines and services send signals; SENTINEL collects them, turns raw alerts into one incident with evidence, and sends one clear alert, dashboards, or silence.</title>
+<svg class="flow tall" viewBox="0 0 360 922" role="img" aria-labelledby="sentinelm-t">
+<title id="sentinelm-t">How SENTINEL works: machines and services send signals; SENTINEL collects them, turns raw alerts into one incident with evidence, and sends one clear alert or stays silent.</title>
 <text x="4" y="16" class="col">WHAT IT WATCHES</text>
 <text x="4" y="312" class="col">HOW IT LISTENS</text>
 <text x="4" y="506" class="col">WHAT IT DECIDES</text>
@@ -268,13 +260,10 @@
 <circle r="2.6" class="pk core"><animateMotion dur="2.6s" begin="-2.03s" repeatCount="indefinite" rotate="auto"><mpath href="#sentinelm-tall-p9"/></animateMotion></circle>
 <path id="sentinelm-tall-p10" d="M180,694 C180,722 89,722 89,750" class="ln out"/>
 <circle r="3.4" class="pk out"><animateMotion dur="3.0s" begin="-0.70s" repeatCount="indefinite" rotate="auto"><mpath href="#sentinelm-tall-p10"/></animateMotion></circle>
-<path id="sentinelm-tall-p11" d="M180,694 C180,722 271,722 271,750" class="ln core"/>
-<circle r="2.6" class="pk core"><animateMotion dur="2.6s" begin="-1.47s" repeatCount="indefinite" rotate="auto"><mpath href="#sentinelm-tall-p11"/></animateMotion></circle>
-<circle r="2.6" class="pk core"><animateMotion dur="2.6s" begin="-0.17s" repeatCount="indefinite" rotate="auto"><mpath href="#sentinelm-tall-p11"/></animateMotion></circle>
-<path id="sentinelm-tall-p12" d="M180,694 C180,761 271,761 271,828" class="ln quiet"/>
-<circle r="2.6" class="pk quiet"><animateMotion dur="7.5s" begin="-4.44s" repeatCount="indefinite" rotate="auto"><mpath href="#sentinelm-tall-p12"/></animateMotion></circle>
-<path id="sentinelm-tall-p13" d="M180,930 C180,812 180,812 180,694" class="ln dog"/>
-<circle r="2.6" class="pk dog"><animateMotion dur="4s" begin="-0.81s" repeatCount="indefinite" rotate="auto"><mpath href="#sentinelm-tall-p13"/></animateMotion></circle></g>
+<path id="sentinelm-tall-p11" d="M180,694 C180,722 271,722 271,750" class="ln quiet"/>
+<circle r="2.6" class="pk quiet"><animateMotion dur="7.5s" begin="-4.07s" repeatCount="indefinite" rotate="auto"><mpath href="#sentinelm-tall-p11"/></animateMotion></circle>
+<path id="sentinelm-tall-p12" d="M180,852 C180,773 180,773 180,694" class="ln dog"/>
+<circle r="2.6" class="pk dog"><animateMotion dur="4s" begin="-0.44s" repeatCount="indefinite" rotate="auto"><mpath href="#sentinelm-tall-p12"/></animateMotion></circle></g>
 <g class="nd  ">
 <rect x="4" y="30" width="170" height="60" rx="10"/>
 <text x="18" y="54.0" class="t">Servers &amp; VMs</text>
@@ -330,24 +319,19 @@
 <text x="69" y="643" class="it">explains, then stays quiet</text>
 </g>
 <g class="nd hot ">
-<rect x="4" y="750" width="170" height="138" rx="10"/>
-<text x="18" y="813.0" class="t">One clear alert</text>
-<text x="18" y="830.0" class="s">EVIDENCE · TO MY PHONE</text>
-</g>
-<g class="nd  ">
-<rect x="186" y="750" width="170" height="60" rx="10"/>
-<text x="200" y="774.0" class="t">Dashboards</text>
-<text x="200" y="791.0" class="s">GRAFANA</text>
+<rect x="4" y="750" width="170" height="60" rx="10"/>
+<text x="18" y="774.0" class="t">One clear alert</text>
+<text x="18" y="791.0" class="s">EVIDENCE · TO MY PHONE</text>
 </g>
 <g class="nd calm ">
-<rect x="186" y="828" width="170" height="60" rx="10"/>
-<text x="200" y="852.0" class="t">Silence</text>
-<text x="200" y="869.0" class="s">WHEN ALL IS WELL</text>
+<rect x="186" y="750" width="170" height="60" rx="10"/>
+<text x="200" y="774.0" class="t">Silence</text>
+<text x="200" y="791.0" class="s">WHEN ALL IS WELL</text>
 </g>
 <g class="nd dog ">
-<rect x="40" y="930" width="280" height="60" rx="10"/>
-<text x="54" y="954.0" class="t">Watchdogs on 2 other machines</text>
-<text x="54" y="971.0" class="s">A DEAD-MAN CHECK WATCHES THE WATCHER</text>
+<rect x="40" y="852" width="280" height="60" rx="10"/>
+<text x="54" y="876.0" class="t">Watchdogs on 2 other machines</text>
+<text x="54" y="893.0" class="s">A DEAD-MAN CHECK WATCHES THE WATCHER</text>
 </g>
 </svg>
 <!-- /FLOW:sentinel -->
@@ -358,7 +342,7 @@
           <div><h4>Watches</h4><ul><li>Servers and VMs: CPU, memory, disks</li><li>Gateway, switch and Wi-Fi access points</li><li>Every service: is it up, and is it right?</li><li>The internet link</li><li>Logins, accounts and file changes</li></ul></div>
           <div><h4>Listens</h4><ul><li>Metrics over time (Prometheus)</li><li>Network flow and SNMP: who talks to whom</li><li>Disk health and service probes, inside and by public name</li><li>Searchable log history (Loki)</li></ul></div>
           <div><h4>Decides</h4><ul><li>Alert rules for every machine, service and the internet link</li><li>Raw alerts become one incident</li><li>The evidence is attached to it</li></ul></div>
-          <div><h4>Delivers</h4><ul><li>One clear alert, with evidence, to my phone</li><li>Dashboards: everything at a glance (Grafana)</li><li>Silence, when all is well</li></ul></div>
+          <div><h4>Delivers</h4><ul><li>One clear alert, with evidence, to my phone</li><li>Silence, when all is well</li></ul></div>
         </div>
       </section>
 
@@ -369,7 +353,6 @@
           <div class="tool"><b>Prometheus</b><span>metrics over time</span></div>
           <div class="tool"><b>Alertmanager</b><span>alert routing and grouping</span></div>
           <div class="tool"><b>Loki</b><span>log collection and search</span></div>
-          <div class="tool"><b>Grafana</b><span>dashboards</span></div>
           <div class="tool"><b>Flow export + SNMP</b><span>network traffic and devices</span></div>
           <div class="tool"><b>Health probes</b><span>inside and by public name</span></div>
           <div class="tool"><b>Linux + containers</b><span>about 20 on the box, with the control plane</span></div>
@@ -445,7 +428,7 @@
           </div>
           <figcaption><span class="lg"><i style="background:#5fd4f0"></i>data</span><span class="lg"><i style="background:#9d84ff"></i>telemetry into SENTINEL</span><span class="lg"><i style="background:#5fe0a0"></i>backups</span><span class="hint">Swipe sideways, or tap Enlarge</span></figcaption>
         </figure>
-        <p style="margin-top:1.2rem;font-size:.9rem;color:var(--ink-faint)">The live dashboards stay private: they show machine names and addresses. This diagram is from the anonymized <a href="../../systems/" style="color:var(--amber)">network case study</a>, shown by role.</p>
+        <p style="margin-top:1.2rem;font-size:.9rem;color:var(--ink-faint)">The live system stays private: it shows machine names and addresses. This diagram is from the anonymized <a href="../../systems/" style="color:var(--amber)">network case study</a>, shown by role.</p>
       </section>
 
       <section class="sec rv" id="run">
@@ -464,7 +447,7 @@
         <span class="proposed">Proposed · not built</span>
         <h2>Make the config code, then share it.</h2>
         <ul class="list">
-          <li>Keep the alert rules, dashboards and host setup in version-controlled configuration, deployed with Ansible: the same 18 hosts, no drift.</li>
+          <li>Keep the alert rules and host setup in version-controlled configuration, deployed with Ansible: the same 18 hosts, no drift.</li>
           <li>Publish a cleaned-up copy of the rule set, so others can run the same quiet setup.</li>
         </ul>
       </section>
@@ -473,7 +456,7 @@
         <span class="k"><b>08</b>Skill tags</span>
         <div class="tags" style="gap:.5rem">
           <a class="tag" href="../../?skill=Monitoring#work">Monitoring</a><a class="tag" href="../../?skill=Security#work">Security</a>
-          <span class="tag">Prometheus</span><span class="tag">Alertmanager</span><span class="tag">Loki</span><span class="tag">Grafana</span>
+          <span class="tag">Prometheus</span><span class="tag">Alertmanager</span><span class="tag">Loki</span>
           <span class="tag">SNMP</span><span class="tag">Linux</span><span class="tag">Containers</span><span class="tag">Incident response</span><span class="tag">AI-assisted build</span>
         </div>
         <div class="pager" style="margin-top:2.4rem">

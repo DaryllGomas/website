@@ -193,7 +193,7 @@
       return [
         { g: 'Go to', t: 'Home', k: 'Page', ic: 'home', href: ROOT, w: 'start front all projects work' },
         { g: 'Go to', t: 'Résumé', k: 'Page', ic: 'doc', href: resumeHref(), w: 'resume cv experience' },
-        { g: 'Systems & security', t: 'SENTINEL: monitoring', k: 'Project', ic: 'dot', href: ROOT + 'projects/monitoring/', w: 'sentinel prometheus grafana loki alerts incidents' },
+        { g: 'Systems & security', t: 'SENTINEL: monitoring', k: 'Project', ic: 'dot', href: ROOT + 'projects/monitoring/', w: 'sentinel prometheus loki alerts incidents' },
         { g: 'Systems & security', t: 'Network & systems build-out', k: 'Case study', ic: 'doc', href: ROOT + 'systems/', w: 'network vlan firewall virtualization server room' },
         { g: 'Systems & security', t: 'Security audit', k: 'Project', ic: 'dot', href: ROOT + 'projects/security-audit/', w: 'security assessment sweep report findings' },
         { g: 'Systems & security', t: 'Backup that proves itself', k: 'Case study', ic: 'doc', href: ROOT + 'systems/', w: 'backup restore hash nightly' },

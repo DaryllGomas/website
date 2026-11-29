@@ -313,11 +313,11 @@
         <div class="shelf-h"><span class="num">01</span><h3>Systems &amp; security</h3><span class="k">Infrastructure I build and run</span></div>
         <div class="grid four">
 
-        <a class="card feat rv" href="projects/monitoring/" data-tags="Monitoring,Security" data-q="sentinel prometheus grafana loki alertmanager observability alerts incidents snmp linux containers detection">
+        <a class="card feat rv" href="projects/monitoring/" data-tags="Monitoring,Security" data-q="sentinel prometheus loki alertmanager observability alerts incidents snmp linux containers detection">
           <div class="shot live-diagram" data-morph="monitoring-pic">
 <!-- FLOW:sentinel -->
 <svg class="flow wide" viewBox="0 0 940 560" role="img" aria-labelledby="home-sentinel-t">
-<title id="home-sentinel-t">How SENTINEL works: machines and services send signals; SENTINEL collects them, turns raw alerts into one incident with evidence, and sends one clear alert, dashboards, or silence.</title>
+<title id="home-sentinel-t">How SENTINEL works: machines and services send signals; SENTINEL collects them, turns raw alerts into one incident with evidence, and sends one clear alert or stays silent.</title>
 <text x="8" y="22" class="col">WHAT IT WATCHES</text>
 <text x="255" y="22" class="col">HOW IT LISTENS</text>
 <text x="482" y="22" class="col">WHAT IT DECIDES</text>
@@ -350,15 +350,12 @@
 <path id="home-sentinel-wide-p9" d="M431,400 C456,400 456,250 482,250" class="ln core"/>
 <circle r="2.6" class="pk core"><animateMotion dur="2.6s" begin="-0.73s" repeatCount="indefinite" rotate="auto"><mpath href="#home-sentinel-wide-p9"/></animateMotion></circle>
 <circle r="2.6" class="pk core"><animateMotion dur="2.6s" begin="-2.03s" repeatCount="indefinite" rotate="auto"><mpath href="#home-sentinel-wide-p9"/></animateMotion></circle>
-<path id="home-sentinel-wide-p10" d="M698,250 C727,250 727,150 756,150" class="ln out"/>
+<path id="home-sentinel-wide-p10" d="M698,250 C727,250 727,180 756,180" class="ln out"/>
 <circle r="3.4" class="pk out"><animateMotion dur="3.0s" begin="-0.70s" repeatCount="indefinite" rotate="auto"><mpath href="#home-sentinel-wide-p10"/></animateMotion></circle>
-<path id="home-sentinel-wide-p11" d="M698,250 C727,250 727,250 756,250" class="ln core"/>
-<circle r="2.6" class="pk core"><animateMotion dur="2.6s" begin="-1.47s" repeatCount="indefinite" rotate="auto"><mpath href="#home-sentinel-wide-p11"/></animateMotion></circle>
-<circle r="2.6" class="pk core"><animateMotion dur="2.6s" begin="-0.17s" repeatCount="indefinite" rotate="auto"><mpath href="#home-sentinel-wide-p11"/></animateMotion></circle>
-<path id="home-sentinel-wide-p12" d="M698,250 C727,250 727,350 756,350" class="ln quiet"/>
-<circle r="2.6" class="pk quiet"><animateMotion dur="7.5s" begin="-4.44s" repeatCount="indefinite" rotate="auto"><mpath href="#home-sentinel-wide-p12"/></animateMotion></circle>
-<path id="home-sentinel-wide-p13" d="M590,470 C590,410 590,410 590,350" class="ln dog"/>
-<circle r="2.6" class="pk dog"><animateMotion dur="4s" begin="-0.81s" repeatCount="indefinite" rotate="auto"><mpath href="#home-sentinel-wide-p13"/></animateMotion></circle></g>
+<path id="home-sentinel-wide-p11" d="M698,250 C727,250 727,320 756,320" class="ln quiet"/>
+<circle r="2.6" class="pk quiet"><animateMotion dur="7.5s" begin="-4.07s" repeatCount="indefinite" rotate="auto"><mpath href="#home-sentinel-wide-p11"/></animateMotion></circle>
+<path id="home-sentinel-wide-p12" d="M590,470 C590,410 590,410 590,350" class="ln dog"/>
+<circle r="2.6" class="pk dog"><animateMotion dur="4s" begin="-0.44s" repeatCount="indefinite" rotate="auto"><mpath href="#home-sentinel-wide-p12"/></animateMotion></circle></g>
 <g class="nd  ">
 <rect x="8" y="44" width="190" height="60" rx="10"/>
 <text x="22" y="68.0" class="t">Servers &amp; VMs</text>
@@ -414,19 +411,14 @@
 <text x="502" y="271" class="it">explains, then stays quiet</text>
 </g>
 <g class="nd hot ">
-<rect x="756" y="120" width="176" height="60" rx="10"/>
-<text x="770" y="144.0" class="t">One clear alert</text>
-<text x="770" y="161.0" class="s">EVIDENCE · TO MY PHONE</text>
-</g>
-<g class="nd  ">
-<rect x="756" y="220" width="176" height="60" rx="10"/>
-<text x="770" y="244.0" class="t">Dashboards</text>
-<text x="770" y="261.0" class="s">GRAFANA</text>
+<rect x="756" y="150" width="176" height="60" rx="10"/>
+<text x="770" y="174.0" class="t">One clear alert</text>
+<text x="770" y="191.0" class="s">EVIDENCE · TO MY PHONE</text>
 </g>
 <g class="nd calm ">
-<rect x="756" y="320" width="176" height="60" rx="10"/>
-<text x="770" y="344.0" class="t">Silence</text>
-<text x="770" y="361.0" class="s">WHEN ALL IS WELL</text>
+<rect x="756" y="290" width="176" height="60" rx="10"/>
+<text x="770" y="314.0" class="t">Silence</text>
+<text x="770" y="331.0" class="s">WHEN ALL IS WELL</text>
 </g>
 <g class="nd dog ">
 <rect x="458" y="470" width="264" height="60" rx="10"/>
@@ -434,8 +426,8 @@
 <text x="472" y="511.0" class="s">A DEAD-MAN CHECK WATCHES THE WATCHER</text>
 </g>
 </svg>
-<svg class="flow tall" viewBox="0 0 360 1000" role="img" aria-labelledby="home-sentinelm-t">
-<title id="home-sentinelm-t">How SENTINEL works: machines and services send signals; SENTINEL collects them, turns raw alerts into one incident with evidence, and sends one clear alert, dashboards, or silence.</title>
+<svg class="flow tall" viewBox="0 0 360 922" role="img" aria-labelledby="home-sentinelm-t">
+<title id="home-sentinelm-t">How SENTINEL works: machines and services send signals; SENTINEL collects them, turns raw alerts into one incident with evidence, and sends one clear alert or stays silent.</title>
 <text x="4" y="16" class="col">WHAT IT WATCHES</text>
 <text x="4" y="312" class="col">HOW IT LISTENS</text>
 <text x="4" y="506" class="col">WHAT IT DECIDES</text>
@@ -470,13 +462,10 @@
 <circle r="2.6" class="pk core"><animateMotion dur="2.6s" begin="-2.03s" repeatCount="indefinite" rotate="auto"><mpath href="#home-sentinelm-tall-p9"/></animateMotion></circle>
 <path id="home-sentinelm-tall-p10" d="M180,694 C180,722 89,722 89,750" class="ln out"/>
 <circle r="3.4" class="pk out"><animateMotion dur="3.0s" begin="-0.70s" repeatCount="indefinite" rotate="auto"><mpath href="#home-sentinelm-tall-p10"/></animateMotion></circle>
-<path id="home-sentinelm-tall-p11" d="M180,694 C180,722 271,722 271,750" class="ln core"/>
-<circle r="2.6" class="pk core"><animateMotion dur="2.6s" begin="-1.47s" repeatCount="indefinite" rotate="auto"><mpath href="#home-sentinelm-tall-p11"/></animateMotion></circle>
-<circle r="2.6" class="pk core"><animateMotion dur="2.6s" begin="-0.17s" repeatCount="indefinite" rotate="auto"><mpath href="#home-sentinelm-tall-p11"/></animateMotion></circle>
-<path id="home-sentinelm-tall-p12" d="M180,694 C180,761 271,761 271,828" class="ln quiet"/>
-<circle r="2.6" class="pk quiet"><animateMotion dur="7.5s" begin="-4.44s" repeatCount="indefinite" rotate="auto"><mpath href="#home-sentinelm-tall-p12"/></animateMotion></circle>
-<path id="home-sentinelm-tall-p13" d="M180,930 C180,812 180,812 180,694" class="ln dog"/>
-<circle r="2.6" class="pk dog"><animateMotion dur="4s" begin="-0.81s" repeatCount="indefinite" rotate="auto"><mpath href="#home-sentinelm-tall-p13"/></animateMotion></circle></g>
+<path id="home-sentinelm-tall-p11" d="M180,694 C180,722 271,722 271,750" class="ln quiet"/>
+<circle r="2.6" class="pk quiet"><animateMotion dur="7.5s" begin="-4.07s" repeatCount="indefinite" rotate="auto"><mpath href="#home-sentinelm-tall-p11"/></animateMotion></circle>
+<path id="home-sentinelm-tall-p12" d="M180,852 C180,773 180,773 180,694" class="ln dog"/>
+<circle r="2.6" class="pk dog"><animateMotion dur="4s" begin="-0.44s" repeatCount="indefinite" rotate="auto"><mpath href="#home-sentinelm-tall-p12"/></animateMotion></circle></g>
 <g class="nd  ">
 <rect x="4" y="30" width="170" height="60" rx="10"/>
 <text x="18" y="54.0" class="t">Servers &amp; VMs</text>
@@ -532,24 +521,19 @@
 <text x="69" y="643" class="it">explains, then stays quiet</text>
 </g>
 <g class="nd hot ">
-<rect x="4" y="750" width="170" height="138" rx="10"/>
-<text x="18" y="813.0" class="t">One clear alert</text>
-<text x="18" y="830.0" class="s">EVIDENCE · TO MY PHONE</text>
-</g>
-<g class="nd  ">
-<rect x="186" y="750" width="170" height="60" rx="10"/>
-<text x="200" y="774.0" class="t">Dashboards</text>
-<text x="200" y="791.0" class="s">GRAFANA</text>
+<rect x="4" y="750" width="170" height="60" rx="10"/>
+<text x="18" y="774.0" class="t">One clear alert</text>
+<text x="18" y="791.0" class="s">EVIDENCE · TO MY PHONE</text>
 </g>
 <g class="nd calm ">
-<rect x="186" y="828" width="170" height="60" rx="10"/>
-<text x="200" y="852.0" class="t">Silence</text>
-<text x="200" y="869.0" class="s">WHEN ALL IS WELL</text>
+<rect x="186" y="750" width="170" height="60" rx="10"/>
+<text x="200" y="774.0" class="t">Silence</text>
+<text x="200" y="791.0" class="s">WHEN ALL IS WELL</text>
 </g>
 <g class="nd dog ">
-<rect x="40" y="930" width="280" height="60" rx="10"/>
-<text x="54" y="954.0" class="t">Watchdogs on 2 other machines</text>
-<text x="54" y="971.0" class="s">A DEAD-MAN CHECK WATCHES THE WATCHER</text>
+<rect x="40" y="852" width="280" height="60" rx="10"/>
+<text x="54" y="876.0" class="t">Watchdogs on 2 other machines</text>
+<text x="54" y="893.0" class="s">A DEAD-MAN CHECK WATCHES THE WATCHER</text>
 </g>
 </svg>
 <!-- /FLOW:sentinel -->
@@ -560,7 +544,7 @@
             <p class="tagline">It explains, then stays quiet.</p>
             <p>A low-power appliance that watches the machines and services, and the internet link, turns raw alerts into one incident with the evidence attached, and flags new devices, logins, accounts and open ports.</p>
             <div class="stats"><div><b>18</b><span>hosts</span></div><div><b>29</b><span>services</span></div><div><b>6</b><span>security checks</span></div></div>
-            <div class="go"><div class="tags"><span class="tag">Prometheus</span><span class="tag">Grafana</span><span class="tag">Loki</span><span class="tag">Alertmanager</span></div><span>Full breakdown <span class="arrow">→</span></span></div>
+            <div class="go"><div class="tags"><span class="tag">Prometheus</span><span class="tag">Loki</span><span class="tag">Alertmanager</span></div><span>Full breakdown <span class="arrow">→</span></span></div>
           </div>
         </a>
 

@@ -274,7 +274,7 @@
         <h2>How SENTINEL listens</h2>
         <div class="legend"><span><i style="background:var(--cyan)"></i>signals</span><span><i style="background:var(--violet)"></i>collected</span><span><i style="background:var(--amber)"></i>decided</span></div>
       </div>
-      <div class="topo-scroll"><svg class="map" viewBox="0 0 1100 420" role="img" aria-label="SENTINEL: five kinds of signals from machines, network, services, the internet and logs are collected as metrics, flows, probes and logs, turned into one incident with evidence, and sent as one clear alert, a dashboard, or silence. Watchdogs on two other machines watch SENTINEL itself.">
+      <div class="topo-scroll"><svg class="map" viewBox="0 0 1100 420" role="img" aria-label="SENTINEL: five kinds of signals from machines, network, services, the internet and logs are collected as metrics, flows, probes and logs, turned into one incident with evidence, and sent as one clear alert or kept silent. Watchdogs on two other machines watch SENTINEL itself.">
         <defs>
           <linearGradient id="s-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16203a"/><stop offset="1" stop-color="#0b1020"/></linearGradient>
           <filter id="s-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
@@ -284,7 +284,6 @@
         </g>
         <g fill="none" stroke-width="2"><path d="M240 94 H300" stroke="#5fd4f0" class="flow"/><path d="M240 156 H300" stroke="#5fd4f0" class="flow"/><path d="M240 218 H300" stroke="#5fd4f0" class="flow"/><path d="M240 280 H300" stroke="#5fd4f0" class="flow"/><path d="M240 342 H300" stroke="#5fd4f0" class="flow"/><path d="M510 94 C 560 94, 560 230, 600 230" stroke="#9d84ff" class="flow slow" fill="none"/><path d="M510 156 C 560 156, 560 230, 600 230" stroke="#9d84ff" class="flow slow" fill="none"/><path d="M510 218 C 560 218, 560 230, 600 230" stroke="#9d84ff" class="flow slow" fill="none"/><path d="M510 280 C 560 280, 560 230, 600 230" stroke="#9d84ff" class="flow slow" fill="none"/><path d="M510 342 C 560 342, 560 230, 600 230" stroke="#9d84ff" class="flow slow" fill="none"/>
           <path d="M800 230 C 830 230, 830 128, 860 128" stroke="#e0a45c" class="flow"/>
-          <path d="M800 230 H860" stroke="#e0a45c" class="flow slow"/>
           <path d="M800 230 C 830 230, 830 332, 860 332" stroke="#e0a45c" class="flow slow" opacity=".5"/>
           <path d="M690 392 V300" stroke="#5fe0a0" class="flow slow" stroke-dasharray="2 8"/>
         </g>
@@ -297,7 +296,6 @@
           <text x="620" y="258" fill="rgba(238,242,248,.62)" font-family="IBM Plex Mono, monospace" font-size="9.5" letter-spacing="1">EVIDENCE ATTACHED</text>
           <text x="620" y="282" fill="#e0a45c" font-family="Fraunces, serif" font-style="italic" font-size="13">explains, then stays quiet</text></g>
         <g class="node"><rect x="860" y="104" width="220" height="48" rx="10" fill="url(#s-card)" stroke="rgba(224,164,92,.6)"/><text x="874" y="126" fill="#eef2f8" font-family="Fraunces, serif" font-size="15">One clear alert</text><text x="874" y="143" fill="rgba(238,242,248,.55)" font-family="IBM Plex Mono, monospace" font-size="9" letter-spacing="1">WITH THE EVIDENCE · TO MY PHONE</text></g>
-        <g class="node"><rect x="860" y="206" width="220" height="48" rx="10" fill="url(#s-card)" stroke="rgba(224,164,92,.45)"/><text x="874" y="228" fill="#eef2f8" font-family="Fraunces, serif" font-size="15">Dashboards</text><text x="874" y="245" fill="rgba(238,242,248,.55)" font-family="IBM Plex Mono, monospace" font-size="9" letter-spacing="1">EVERYTHING AT A GLANCE</text></g>
         <g class="node"><rect x="860" y="308" width="220" height="48" rx="10" fill="url(#s-card)" stroke="rgba(224,164,92,.3)"/><text x="874" y="330" fill="#eef2f8" font-family="Fraunces, serif" font-size="15">Silence</text><text x="874" y="347" fill="rgba(238,242,248,.55)" font-family="IBM Plex Mono, monospace" font-size="9" letter-spacing="1">WHEN ALL IS WELL</text></g>
         <g class="node"><rect x="600" y="372" width="200" height="40" rx="10" fill="url(#s-card)" stroke="rgba(95,224,160,.55)"/>
           <text x="700" y="397" text-anchor="middle" fill="#eef2f8" font-family="IBM Plex Mono, monospace" font-size="9.5" letter-spacing="1">WATCHDOGS ON 2 OTHER MACHINES</text></g>
@@ -306,7 +304,7 @@
     </div>
     <div class="cards">
       <div class="card" style="--accent:var(--violet)"><h3>The stack</h3>
-        <ul><li>Metrics, logs, alerts and dashboards in one appliance</li><li>Network flow, SNMP, disk health and service probes</li><li>Alert rules for every machine, service and the internet link</li></ul></div>
+        <ul><li>Metrics, logs and alerts in one appliance</li><li>Network flow, SNMP, disk health and service probes</li><li>Alert rules for every machine, service and the internet link</li></ul></div>
       <div class="card" style="--accent:var(--violet)"><h3>Incidents, not noise</h3>
         <ul><li>Raw alerts become one incident, with the evidence attached</li><li>A dead-man check on two other machines watches the watcher</li><li>The dead-man alarm passed a 19-case test before it went live</li></ul></div>
       <div class="card" style="--accent:var(--violet)"><h3>Security checks</h3>
