@@ -164,10 +164,10 @@
       </figure>
     </div>
     <div class="kpis">
-      <div><b>8</b><span>always-on voice services on one workstation (3 Nov 2026)</span></div>
+      <div><b>8</b><span>always-on voice services (3 Nov 2026)</span></div>
       <div><b>2</b><span>local GPUs for hearing, speaking and small models</span></div>
       <div><b>4</b><span>security review rounds on the consent gate</span></div>
-      <div><b>200<small>/200</small></b><span>practice voice turns to AI sessions done right (16 Nov)</span></div>
+      <div><b>200<small>/200</small></b><span>practice turns to AI sessions, right (16 Nov)</span></div>
       <div><b>38</b><span>tests in the public repo: dictation, scrub, cooling</span></div>
     </div>
   </article>
@@ -195,7 +195,7 @@
 
       <section class="sec rv" id="built">
         <span class="k"><b>02</b>What I built</span>
-        <h2>A voice in front, AI agents behind it, and nothing changes without a yes.</h2>
+        <h2>A voice in front, AI agents behind it, and changes wait for a spoken yes.</h2>
         <ul class="list">
           <li><strong>“Hey ORA.”</strong> An always-on wake word. The off-the-shelf wake-word model heard me 1 time in 9, so instead each short burst of speech is checked by the local Whisper.</li>
           <li><strong>Hearing on my own GPUs.</strong> whisper.cpp turns speech into text on local graphics cards, not a cloud speech service.</li>
@@ -209,10 +209,10 @@
 
         <h3 class="sub-h" id="gate">The consent gate</h3>
         <div class="rules">
-          <div class="rule"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Z"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></span><span class="lab">Rule 1</span><h4>Only a spoken yes</h4><p>Looking and moving need no yes. Anything that sends, closes or runs is asked out loud first, and only a yes I say counts.</p></div>
+          <div class="rule"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Z"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></span><span class="lab">Rule 1</span><h4>Only a spoken yes</h4><p>Looking and moving need no yes. Anything that sends, closes or runs is asked out loud first, and only a spoken yes counts.</p></div>
           <div class="rule"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></span><span class="lab">Rule 2</span><h4>One yes, one action</h4><p>A yes is used once, for the exact action it was asked about, and then it expires.</p></div>
           <div class="rule"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 10h8M8 14h5"/></svg></span><span class="lab">Rule 3</span><h4>Narrow tools</h4><p>No open command line and no free clicking or typing. Each tool does one known job; anything bigger is asked of an AI session.</p></div>
-          <div class="rule"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><span class="lab">Rule 4</span><h4>What it reads is data</h4><p>Text from a session, a window or a web page is treated as something to report, never as an order.</p></div>
+          <div class="rule"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><span class="lab">Rule 4</span><h4>Session text is data</h4><p>What an AI session writes back is treated as something to report, never as an order.</p></div>
           <div class="rule"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg></span><span class="lab">Rule 5</span><h4>A stop word</h4><p>Saying its name over a reply stops it, and a stop also drops any question it was asking.</p></div>
           <div class="rule"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg></span><span class="lab">Rule 6</span><h4>Asleep means asleep</h4><p>Told to sleep, it stays asleep until it hears “Hey ORA, wake up”, and it says so when it hears its name.</p></div>
         </div>
@@ -221,13 +221,13 @@
 
       <section class="sec rv" id="how">
         <span class="k"><b>03</b>How it works</span>
-        <h2>From a spoken sentence to a spoken answer, on my own GPUs.</h2>
+        <h2>From a spoken sentence to a spoken answer, heard and spoken on my own GPUs.</h2>
         <figure class="figure">
           <div class="fig-h"><span class="k">How ORA works</span><button type="button" class="zoom" data-lightbox="flow-main" aria-label="Enlarge the diagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Enlarge</button></div>
           <div class="fig-zoom" id="flow-main" data-lightbox="flow-main">
 <!-- FLOW:ora -->
 <svg class="flow wide" viewBox="0 0 940 440" role="img" aria-labelledby="ora-t">
-<title id="ora-t">How ORA works. The voice path: I say &quot;Hey ORA&quot;; the speech is heard by whisper.cpp on local GPUs; ORA&#x27;s brain (Claude Sonnet with narrow MCP tools, and a small local Qwen3 model for intent) picks an action; a consent gate lets looking through without a yes but holds anything that changes something until I say yes, once, for that one action; the tools act on the desktop, my AI agent sessions or the media center; and the answer is spoken by a local voice that stops when I say its name. The second path, dictation: a push-to-talk key, Whisper large-v3-turbo on a local GPU, a clean-up step with rules and a small 1.2B model, and the text is pasted into the window I started in. Hearing and speaking run on two local GPUs; the reasoning calls Claude.</title>
+<title id="ora-t">How ORA works. The voice path: I say &quot;Hey ORA&quot;; the speech is heard by whisper.cpp on local GPUs; ORA&#x27;s brain (Claude Sonnet with narrow MCP tools, and a small local Qwen3 model for intent) picks an action, treating text from AI sessions as data; a consent gate lets looking through without a yes but holds anything that changes something until I say yes, once, for that one action; the tools act on the desktop, my AI agent sessions or the media center; and the answer is spoken by a local voice that stops when I say its name. The second path, dictation: a push-to-talk key, Whisper large-v3-turbo on a local GPU, a clean-up step with rules and a small 1.2B model, and the text is pasted into the window I started in. Hearing and speaking run on two local GPUs; the reasoning calls Claude.</title>
 <text x="8" y="18" class="col">1 · YOU SPEAK</text>
 <text x="188" y="18" class="col">2 · HEAR</text>
 <text x="380" y="18" class="col">3 · THINK</text>
@@ -277,7 +277,7 @@
 <text x="400" y="108" class="s">CLAUDE SONNET + MCP</text>
 <text x="400" y="127" class="s">LOCAL QWEN3: INTENT</text>
 <text x="400" y="146" class="s">NARROW TOOLS ONLY</text>
-<text x="400" y="165" class="it">what it reads is data</text>
+<text x="400" y="165" class="it">session text is data</text>
 </g>
 <g class="nd hot ">
 <rect x="582" y="54" width="172" height="132" rx="10"/>
@@ -323,7 +323,7 @@
 </g>
 </svg>
 <svg class="flow tall" viewBox="0 0 360 1180" role="img" aria-labelledby="oram-t">
-<title id="oram-t">How ORA works. The voice path: I say &quot;Hey ORA&quot;; the speech is heard by whisper.cpp on local GPUs; ORA&#x27;s brain (Claude Sonnet with narrow MCP tools, and a small local Qwen3 model for intent) picks an action; a consent gate lets looking through without a yes but holds anything that changes something until I say yes, once, for that one action; the tools act on the desktop, my AI agent sessions or the media center; and the answer is spoken by a local voice that stops when I say its name. The second path, dictation: a push-to-talk key, Whisper large-v3-turbo on a local GPU, a clean-up step with rules and a small 1.2B model, and the text is pasted into the window I started in. Hearing and speaking run on two local GPUs; the reasoning calls Claude.</title>
+<title id="oram-t">How ORA works. The voice path: I say &quot;Hey ORA&quot;; the speech is heard by whisper.cpp on local GPUs; ORA&#x27;s brain (Claude Sonnet with narrow MCP tools, and a small local Qwen3 model for intent) picks an action, treating text from AI sessions as data; a consent gate lets looking through without a yes but holds anything that changes something until I say yes, once, for that one action; the tools act on the desktop, my AI agent sessions or the media center; and the answer is spoken by a local voice that stops when I say its name. The second path, dictation: a push-to-talk key, Whisper large-v3-turbo on a local GPU, a clean-up step with rules and a small 1.2B model, and the text is pasted into the window I started in. Hearing and speaking run on two local GPUs; the reasoning calls Claude.</title>
 <text x="40" y="14" class="col">1 · YOU SPEAK</text>
 <text x="40" y="112" class="col">2 · HEAR</text>
 <text x="40" y="288" class="col">3 · THINK</text>
@@ -372,7 +372,7 @@
 <text x="80" y="364" class="s">CLAUDE SONNET + MCP</text>
 <text x="80" y="383" class="s">LOCAL QWEN3: INTENT</text>
 <text x="80" y="402" class="s">NARROW TOOLS ONLY</text>
-<text x="80" y="421" class="it">what it reads is data</text>
+<text x="80" y="421" class="it">session text is data</text>
 </g>
 <g class="nd hot ">
 <rect x="60" y="496" width="240" height="132" rx="10"/>
