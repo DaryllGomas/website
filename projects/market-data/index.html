@@ -204,7 +204,7 @@
     <div class="kpis">
       <div><b>20.1<small>M</small></b><span>price bars across 2,372 symbols (30 Nov 2026)</span></div>
       <div><b>15.4<small>M</small></b><span>options open-interest snapshots, in November alone</span></div>
-      <div><b>213,973</b><span>stored signals tested against chance</span></div>
+      <div><b>365,868</b><span>rule variants tested against chance in one run</span></div>
       <div><b>54,779</b><span>data gaps logged and left empty, never filled in</span></div>
       <div><b>70<small>+</small></b><span>live dashboard screens across four apps</span></div>
     </div>
@@ -234,12 +234,12 @@
         <span class="k"><b>02</b>What I built</span>
         <h2>Collectors, stores, analytics and dashboards, and every number gets graded.</h2>
         <ul class="list">
-          <li><strong>Collectors.</strong> A live brokerage stream of quotes and options chains, shared on the network through one connection; daily price history back to 1990; rates, ETF flows and company filings (SEC EDGAR); 37,256 news articles, 350,922 social posts and 6,111 video transcripts, summarized by a local model; 599,749 prediction-market snapshots since September 2026.</li>
+          <li><strong>Collectors.</strong> A live brokerage stream of quotes and options chains, shared on the network through one connection; daily price history back to 1990; rates, ETF flows and company filings (SEC EDGAR); 37,256 news articles, plus social posts and video transcripts summarized by a local model; 599,749 prediction-market snapshots since September 2026.</li>
           <li><strong>Time-series stores.</strong> 14 SQLite databases on two servers: 20.1 million price bars across 2,372 symbols, 15.4 million options open-interest snapshots in November alone, and 10.1 million ten-second quote observations from a live recorder.</li>
           <li><strong>Options analytics.</strong> Gamma exposure by strike, the gamma flip, call and put walls, expected move, IV percentile, and options flow: call and put volume, net premium, unusual strikes.</li>
           <li><strong>A market regime score.</strong> One number built from weighted components, saved 14,451 times since June 2026, with the volatility term structure beside it.</li>
           <li><strong>Scanners and one alert gate.</strong> Seven scanners on the automation server watch opportunities, pre-market gaps, earnings, flow and market internals every few minutes in market hours. Every alert passes one gate: a de-duplication key, a daily cap per type, a kill switch, and a logged reason for every decision, about 700,000 so far. New signals run silent until they pass, and alert types that a study of 9,576 alerts found told me nothing stay logged but stop reaching my phone.</li>
-          <li><strong>Scorecards.</strong> 79,929 signals and 168,850 social-media calls, each graded at 1, 5 and 20 trading days against the index, with a lower confidence bound so a short lucky streak doesn't look like skill. Alerts and pre-trade decisions are graded the same way.</li>
+          <li><strong>Scorecards.</strong> 79,929 signals, each graded at 1, 5 and 20 trading days against the index, with a lower confidence bound so a short lucky streak doesn't look like skill. Alerts and pre-trade decisions are graded the same way.</li>
           <li><strong>Dashboards.</strong> More than 70 live screens across four apps: 50 data-platform pages (market regime, options and flow, news and social, scorecards, research, system health), a 15-tab React options app, and a full-screen terminal desk on my workstation with candles, volume, gamma by strike and ranges against ATR. Design options were mocked up side by side before one shipped.</li>
           <li><strong>APIs.</strong> About 600 routes on the data platform with OpenAPI (Swagger) docs, 144 on the options backend, and one brokerage stream fanned out over a WebSocket. A gateway in front of the scanners adds concurrency limits and circuit breakers.</li>
           <li><strong>A daily brief.</strong> From February to October 2026, a pre-market briefing built each morning from quotes, rates, 26 news feeds and an economic calendar, with a source-health log, published to my research site.</li>
@@ -251,8 +251,8 @@
           <div class="rule"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg></span><span class="lab">Rule 2</span><h4>No hindsight</h4><p>A test only uses what was known at the time. Entries come at the next bar's open, never the bar that fired the signal.</p></div>
           <div class="rule"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16M7 15l3-4 3 2 4-6"/></svg></span><span class="lab">Rule 3</span><h4>Beat chance, not zero</h4><p>Every rule is compared with random entries from the same symbols, period, hold and market regime.</p></div>
           <div class="rule"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M8 8h6a2 2 0 0 1 0 4h-4a2 2 0 0 0 0 4h6"/></svg></span><span class="lab">Rule 4</span><h4>Costs count</h4><p>Trading costs, set by how liquid each symbol is, come off before anything is compared.</p></div>
-          <div class="rule"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><path d="m14 16.5 2 2 4-4"/></svg></span><span class="lab">Rule 5</span><h4>Many tries, one correction</h4><p>Test thousands of rules and some pass by luck. A false-discovery correction (Benjamini–Hochberg) accounts for every try.</p></div>
-          <div class="rule"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></span><span class="lab">Rule 6</span><h4>Grade every call</h4><p>Signals and social-media calls are scored as they resolve, so a source earns trust by its record, not its confidence.</p></div>
+          <div class="rule"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><path d="m14 16.5 2 2 4-4"/></svg></span><span class="lab">Rule 5</span><h4>Many tries, one correction</h4><p>Test thousands of rules and some pass by luck. A false-discovery correction accounts for every try, not just the winners.</p></div>
+          <div class="rule"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></span><span class="lab">Rule 6</span><h4>Grade every call</h4><p>Every signal is scored as it resolves, so it earns trust by its record, not by the confidence printed next to it.</p></div>
         </div>
         <p class="sec-note">Personal research: not advice, and not for sale. This page shows how the platform works, not positions, balances or results, and the market data itself stays private.</p>
       </section>
@@ -494,7 +494,7 @@
         </div>
 
         <h3 class="sub-h">The second path: testing every signal against chance</h3>
-        <p>A research harness takes every stored signal (213,973 of them, from 2,401 symbols) and asks whether it predicted anything. Each rule is found on the first 60% of its history and tested on the last 40%, on 4-hour, daily and weekly bars, against random entries drawn from the same symbols, hold and market regime, with costs taken off and a false-discovery correction across every rule tested. Its 28 November 2026 run took five and a half hours.</p>
+        <p>A research harness takes the platform's stored signals, 213,973 of them, and asks whether each one predicted anything. Each rule is found on the first 60% of its history and tested on the last 40%, on 4-hour, daily and weekly bars, against random entries drawn from the same symbols, hold and market regime, with costs taken off and a false-discovery correction across every rule tested. Its 28 November 2026 run took five and a half hours.</p>
         <div class="dict">
           <div><b>365,868</b><span>rule variants tested in one run; 143,343 had enough events to judge.</span></div>
           <div><b>100,000</b><span>random draws, at most, for a rule that looks strong, before the result is believed.</span></div>
@@ -540,7 +540,7 @@
           <li><time datetime="2026-09-01">Sep</time><div class="ev"><b>More sources</b><span>Prediction-market odds from 1 Sep and an exchange liquidation feed from 4 Sep.</span></div></li>
           <li class="big"><time datetime="2026-10-03">3 Oct</time><div class="ev"><b>The audit, then the harness</b><span>The scanner's tiers measured against what happened, and the same day, the harness that tests every signal against chance.</span></div></li>
           <li><time datetime="2026-10-16">16–20 Oct</time><div class="ev"><b>A terminal desk and a recorder</b><span>A full-screen market desk on the workstation, and a live recorder that labels every minute and logs every gap.</span></div></li>
-          <li class="big"><time datetime="2026-11-28">28 Nov</time><div class="ev"><b>Every signal, tested</b><span>365,868 rule variants on 213,973 signals in one run, each one measured against chance.</span></div></li>
+          <li class="big"><time datetime="2026-11-28">28 Nov</time><div class="ev"><b>Every signal, tested</b><span>365,868 rule variants built from 213,973 stored signals in one run, each one measured against chance.</span></div></li>
         </ol>
         <p class="tl-note">About 2,550 commits across the four main repositories, November 2025 to November 2026, not counting automated data commits. The code stays private.</p>
       </section>
@@ -561,12 +561,11 @@
       <section class="sec rv" id="next">
         <span class="k"><b>07</b>What I'd do next</span>
         <span class="proposed">Planned · not live yet</span>
-        <h2>Write it down, open a view, keep re-testing.</h2>
+        <h2>One calendar, honest health checks, a runbook.</h2>
         <ul class="list">
+          <li>One calendar: about nine separate stores of dates folded into one table behind one API. Specified in June 2026, not built yet.</li>
+          <li>Health checks that can't hide an outage: freshness measured per symbol, after a check that took the newest bar from any symbol hid a three-week gap.</li>
           <li>A one-page runbook for every collector: the source, the schedule, the store and the checks.</li>
-          <li>A BI view over a read-only copy of the scorecards (Metabase, open source), beside the hand-built dashboards.</li>
-          <li>Re-test the survivors on new data each month before trusting any of them.</li>
-          <li>A public demo on synthetic data, so anyone can try the dashboards.</li>
         </ul>
       </section>
 
