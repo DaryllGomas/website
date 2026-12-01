@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ORA: voice and AI agents · Daryll Gomas</title>
+<link rel="canonical" href="https://daryllgomas.com/projects/ora/">
+<meta property="og:url" content="https://daryllgomas.com/projects/ora/">
+<meta name="description" content="ORA: running a computer by voice. Local GPUs hear the request, an AI agent with narrow tools does the work, nothing changes without a spoken yes, and the answer comes back out loud.">
+<!-- Project page: same sections as every project page. The conversation in the hero is a made-up example. -->
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/project.css">
+<style>
+  /* page-only styles (shared CSS untouched) */
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  .motto { margin-top: -.2rem; font-family: var(--mono); font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-faint); }
+  .kpis b small { font-size: .5em; color: var(--ink-faint); margin-left: .1em; letter-spacing: 0; }
+
+  /* ---------- hero: a drawn ORA voice console (invented exchange) ---------- */
+  .ora-stage { position: relative; display: flex; align-items: center; gap: 1rem; padding: .95rem 1rem .85rem; border-bottom: 1px solid var(--line);
+    background: radial-gradient(60% 120% at 12% 50%, rgba(224,164,92,.1), transparent 70%), radial-gradient(50% 120% at 90% 0%, rgba(150,130,255,.08), transparent 70%); }
+  .orb { position: relative; width: 66px; height: 66px; flex: none; }
+  .orb .core { position: absolute; inset: 15px; border-radius: 50%;
+    background: radial-gradient(circle at 34% 30%, #fff4e2 0, #f6cf98 16%, #e0a45c 38%, #9a78f2 74%, #3b2d7c 100%);
+    box-shadow: 0 0 20px rgba(224,164,92,.55), 0 0 46px rgba(150,130,255,.35); animation: orbbreath 3.2s ease-in-out infinite; }
+  .orb .ring { position: absolute; inset: 4px; border-radius: 50%; border: 1px solid rgba(224,164,92,.5); opacity: 0; animation: orbring 3.2s ease-out infinite; }
+  .orb .ring.r2 { animation-delay: 1.07s; border-color: rgba(170,150,255,.5); } .orb .ring.r3 { animation-delay: 2.13s; }
+  @keyframes orbbreath { 50% { transform: scale(1.07); box-shadow: 0 0 28px rgba(224,164,92,.7), 0 0 60px rgba(150,130,255,.45); } }
+  @keyframes orbring { from { transform: scale(.5); opacity: .9; } to { transform: scale(1.3); opacity: 0; } }
+  .ora-state { flex: 1; min-width: 0; display: grid; gap: .45rem; }
+  .ora-state .lab { display: flex; justify-content: space-between; gap: .6rem; font: 500 .6rem var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--amber-hi); }
+  .ora-state .lab span:last-child { color: var(--ink-faint); letter-spacing: .1em; }
+  .wave { display: flex; align-items: center; gap: 3px; height: 30px; }
+  .wave i { flex: 1; max-width: 6px; height: 100%; border-radius: 3px; transform-origin: center; transform: scaleY(.18);
+    background: linear-gradient(180deg, #f6cf98, #9a78f2); opacity: .85; animation: wv 1.25s ease-in-out infinite; }
+  .wave i:nth-child(3n) { animation-duration: 1.05s; } .wave i:nth-child(4n+1) { animation-duration: 1.45s; } .wave i:nth-child(5n+2) { animation-duration: .9s; }
+  .wave i:nth-child(2) { animation-delay: -.1s; } .wave i:nth-child(3) { animation-delay: -.5s; } .wave i:nth-child(4) { animation-delay: -.25s; }
+  .wave i:nth-child(5) { animation-delay: -.8s; } .wave i:nth-child(6) { animation-delay: -.35s; } .wave i:nth-child(7) { animation-delay: -.65s; }
+  .wave i:nth-child(8) { animation-delay: -.15s; } .wave i:nth-child(9) { animation-delay: -.9s; } .wave i:nth-child(10) { animation-delay: -.45s; }
+  .wave i:nth-child(11) { animation-delay: -.7s; } .wave i:nth-child(12) { animation-delay: -.2s; } .wave i:nth-child(13) { animation-delay: -.55s; }
+  .wave i:nth-child(14) { animation-delay: -.3s; } .wave i:nth-child(15) { animation-delay: -.85s; } .wave i:nth-child(16) { animation-delay: -.05s; }
+  .wave i:nth-child(17) { animation-delay: -.6s; } .wave i:nth-child(18) { animation-delay: -.4s; } .wave i:nth-child(19) { animation-delay: -.75s; }
+  .wave i:nth-child(20) { animation-delay: -.12s; } .wave i:nth-child(21) { animation-delay: -.95s; } .wave i:nth-child(22) { animation-delay: -.28s; }
+  @keyframes wv { 0%, 100% { transform: scaleY(.18); } 30% { transform: scaleY(.9); } 55% { transform: scaleY(.4); } 75% { transform: scaleY(.7); } }
+  .convo { list-style: none; display: grid; gap: .5rem; padding: .85rem 1rem .9rem; }
+  .convo li { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); gap: .55rem; align-items: start; }
+  .convo .who { padding-top: .42rem; font: 500 .56rem var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-faint); }
+  .convo .ora .who { color: #c9bcff; }
+  .convo .say { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .5rem; padding: .42rem .65rem; border-radius: 10px; font-size: .82rem; line-height: 1.38;
+    color: var(--ink); background: rgba(255,255,255,.035); border: 1px solid var(--line); }
+  .convo .ora .say { background: rgba(150,130,255,.07); border-color: rgba(170,150,255,.28); }
+  .convo .ask .say { background: linear-gradient(90deg, rgba(224,164,92,.13), rgba(224,164,92,.04)); border-color: rgba(224,164,92,.55); box-shadow: 0 0 18px rgba(224,164,92,.12); }
+  .convo .tg { font: 500 .52rem var(--mono); font-style: normal; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; padding: .12rem .42rem; border-radius: 999px;
+    border: 1px solid var(--line-2); color: var(--ink-faint); }
+  .convo .tg.look { color: #c9d5ff; border-color: rgba(143,168,232,.45); }
+  .convo .tg.gate { color: var(--amber-hi); border-color: rgba(224,164,92,.6); }
+  .convo .tg.ok { color: #9fe3b4; border-color: rgba(127,212,154,.45); }
+  .pipe { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .3rem; padding: .7rem 1rem .85rem; border-top: 1px solid var(--line); counter-reset: p; }
+  .pipe span { counter-increment: p; position: relative; text-align: center; font: 500 .54rem var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-faint);
+    padding: .32rem .2rem; border-radius: 7px; border: 1px solid var(--line); background: rgba(255,255,255,.02); animation: pipeon 6s ease-in-out infinite; }
+  .pipe span::before { content: counter(p) " "; color: var(--amber); opacity: .7; }
+  .pipe span:nth-child(2) { animation-delay: 1.2s; } .pipe span:nth-child(3) { animation-delay: 2.4s; } .pipe span:nth-child(4) { animation-delay: 3.6s; } .pipe span:nth-child(5) { animation-delay: 4.8s; }
+  @keyframes pipeon { 0%, 22%, 100% { color: var(--ink-faint); border-color: var(--line); background: rgba(255,255,255,.02); box-shadow: none; }
+    6%, 16% { color: var(--ink); border-color: rgba(224,164,92,.6); background: rgba(224,164,92,.1); box-shadow: 0 0 14px rgba(224,164,92,.18); } }
+  /* arrives like a conversation: the window, then each line */
+  .js .pcard.in .convo li { animation: oraline .5s cubic-bezier(.2,.7,.2,1) backwards; }
+  .js .pcard.in .convo li:nth-child(1) { animation-delay: .5s; } .js .pcard.in .convo li:nth-child(2) { animation-delay: .75s; }
+  .js .pcard.in .convo li:nth-child(3) { animation-delay: 1s; } .js .pcard.in .convo li:nth-child(4) { animation-delay: 1.25s; }
+  .js .pcard.in .convo li:nth-child(5) { animation-delay: 1.5s; } .js .pcard.in .convo li:nth-child(6) { animation-delay: 1.75s; }
+  @keyframes oraline { from { opacity: 0; transform: translateY(6px); } }
+  html.vt-in .pcard .convo li { animation: none !important; }
+
+  /* ---------- 03: the five steps side by side on wide screens ---------- */
+  @media (min-width: 1181px) { #how .break { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+  @media (min-width: 961px) and (max-width: 1180px) { #how .break { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+  /* dictation numbers, one row */
+  .dict { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem; max-width: 46rem; margin-top: 1rem; }
+  .dict div { border: 1px solid var(--line); border-radius: 12px; padding: .95rem 1rem 1rem; background: rgba(255,255,255,.018); }
+  .dict b { display: flex; align-items: baseline; gap: .45rem; font-family: var(--serif); font-weight: 400; font-size: 1.9rem; letter-spacing: -.03em; line-height: 1; color: var(--amber-hi); }
+  .dict b s { font-size: 1.2rem; color: var(--ink-faint); text-decoration-thickness: 1px; }
+  .dict b small { font-family: var(--mono); font-size: .58rem; letter-spacing: .1em; color: var(--ink-faint); }
+  .dict span { display: block; margin-top: .5rem; font-size: .85rem; line-height: 1.45; color: var(--ink-dim); }
+
+  @media (max-width: 560px) {
+    .ora-stage { padding: .8rem .85rem .75rem; gap: .8rem; }
+    .orb { width: 56px; height: 56px; } .orb .core { inset: 13px; }
+    .convo { padding: .75rem .8rem .8rem; }
+    .convo li { grid-template-columns: 2.1rem minmax(0, 1fr); gap: .45rem; }
+    .convo .say { font-size: .8rem; }
+    .pipe { padding: .6rem .8rem .75rem; gap: .25rem; }
+    .pipe span { font-size: .5rem; letter-spacing: .06em; }
+    .pipe span::before { content: ""; }
+    .dict { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .orb .core, .orb .ring, .wave i, .pipe span, .js .pcard.in .convo li { animation: none; }
+    .orb .ring { opacity: .35; } .wave i { transform: scaleY(.3); }
+    .wave i:nth-child(3n) { transform: scaleY(.75); } .wave i:nth-child(4n+1) { transform: scaleY(.5); }
+    .wave i:nth-child(5n+2) { transform: scaleY(.95); } .wave i:nth-child(7n) { transform: scaleY(.6); }
+  }
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><span class="stars"></span></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../"><img src="../../assets/img/daryll.jpg" alt="" width="28" height="28">Daryll Gomas</a>
+    <nav class="nav" aria-label="Main">
+      <a class="nav-home" href="../../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.2 12 4.5l8 6.7"/><path d="M6.5 9.5V19.5h4v-5h3v5h4V9.5"/></svg><span>Home</span></a>
+      <a class="hide-s" href="../../#work">Work</a>
+      <a href="../../resume/">Résumé</a>
+      <button type="button" class="btn-sm" data-talk="talkTop">Contact</button>
+    </nav>
+  </div>
+  <div class="talk-box pop" id="talkTop" hidden>
+    <span class="talk-mail"></span>
+    <button type="button" class="talk-copy">Copy</button>
+    <span class="talk-note">Write me about what you're working on. I read every message.</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="../../#work">Projects</a><span class="mid">/</span><span class="mid">Systems &amp; security</span><span>/</span><span style="color:var(--ink-dim)">ORA</span></nav>
+
+  <!-- HERO CARD -->
+  <article class="pcard rv">
+    <div class="pcard-in">
+      <div>
+        <span class="status"><i></i>Running privately · in progress</span>
+        <h1 data-morph="ora-title">ORA</h1>
+        <p class="tagline">Talk instead of type. Listen instead of read.</p>
+        <p class="motto">Written ORA, said “aura”</p>
+        <p class="sum">A voice-first way to run a computer. Say “Hey ORA”: my own GPUs hear it, an AI agent with narrow tools does the work, and anything that would change something waits for a spoken yes. The answer comes back out loud. Push-to-talk dictation types into any app.</p>
+        <div class="hero-cta">
+          <a class="btn primary" href="#how">How it works <span class="arrow">↓</span></a>
+          <a class="btn ghost" href="#gate">The consent gate</a>
+        </div>
+      </div>
+      <!-- Drawn console: the layout follows ORA's real states (listening, asking, done); every line is invented. -->
+      <figure class="demo" data-morph="ora-pic" aria-label="Example ORA exchange, invented: a question needs no yes, a message to an AI session waits for one">
+        <div class="demo-win">
+          <div class="demo-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="app">ORA · voice</span><span class="ex-chip">Example · invented</span></div>
+          <div class="ora-stage">
+            <div class="orb" aria-hidden="true"><i class="ring"></i><i class="ring r2"></i><i class="ring r3"></i><span class="core"></span></div>
+            <div class="ora-state">
+              <div class="lab"><span>Listening</span><span>local GPU</span></div>
+              <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+          </div>
+          <ol class="convo">
+            <li><span class="who">You</span><span class="say">“Hey ORA, what's running?”<em class="tg look">Looking · no yes</em></span></li>
+            <li class="ora"><span class="who">ORA</span><span class="say">“Two sessions. Build is running its tests. Docs needs you.”</span></li>
+            <li><span class="who">You</span><span class="say">“Tell Docs to use the short version.”</span></li>
+            <li class="ora ask"><span class="who">ORA</span><span class="say">“To Docs: ‘use the short version.’ Send it?”<em class="tg gate">Needs your yes</em></span></li>
+            <li><span class="who">You</span><span class="say">“Yes.”</span></li>
+            <li class="ora"><span class="who">ORA</span><span class="say">“Sent to Docs.”<em class="tg ok">One yes, used</em></span></li>
+          </ol>
+          <div class="pipe" aria-hidden="true"><span>Hear</span><span>Think</span><span>Ask</span><span>Act</span><span>Speak</span></div>
+        </div>
+        <figcaption>Example · invented exchange</figcaption>
+      </figure>
+    </div>
+    <div class="kpis">
+      <div><b>8</b><span>always-on voice services on one workstation (3 Nov 2026)</span></div>
+      <div><b>2</b><span>local GPUs for hearing, speaking and small models</span></div>
+      <div><b>4</b><span>security review rounds on the consent gate</span></div>
+      <div><b>200<small>/200</small></b><span>practice voice turns to AI sessions done right (16 Nov)</span></div>
+      <div><b>38</b><span>tests in the public repo: dictation, scrub, cooling</span></div>
+    </div>
+  </article>
+
+  <div class="doc">
+    <nav class="toc" aria-label="On this page">
+      <a href="#problem"><b>01</b>Problem</a>
+      <a href="#built"><b>02</b>What I built</a>
+      <a href="#how"><b>03</b>How it works</a>
+      <a href="#tools"><b>04</b>Tools</a>
+      <a href="#proof"><b>05</b>Proof</a>
+      <a href="#run"><b>06</b>Tested &amp; run</a>
+      <a href="#next"><b>07</b>Next</a>
+      <a href="#skills"><b>08</b>Skills</a>
+    </nav>
+
+    <div>
+      <section class="sec rv" id="problem">
+        <span class="k"><b>01</b>The problem</span>
+        <h2>AI agents can do the work. Talking to them still means typing and reading.</h2>
+        <p>A computer is still run by keyboard, mouse and screen: click, type, read. AI agents can now do real work on a computer, but you still type them instructions and read back their answers. Phone and speaker assistants talk, but they don't run the computer in front of you.</p>
+        <p>And an AI that can act on a computer brings a new risk. It reads web pages, windows and other sessions, and text it reads can try to give it orders. Before it gets tools, it needs a brake that only its owner can press.</p>
+        <p class="quote">"Typing is on its way out."</p>
+      </section>
+
+      <section class="sec rv" id="built">
+        <span class="k"><b>02</b>What I built</span>
+        <h2>A voice in front, AI agents behind it, and nothing changes without a yes.</h2>
+        <ul class="list">
+          <li><strong>“Hey ORA.”</strong> An always-on wake word. The off-the-shelf wake-word model heard me 1 time in 9, so instead each short burst of speech is checked by the local Whisper.</li>
+          <li><strong>Hearing on my own GPUs.</strong> whisper.cpp turns speech into text on local graphics cards, not a cloud speech service.</li>
+          <li><strong>A brain with narrow tools.</strong> Claude Sonnet decides what to do, through MCP tools that each do one known job. A small local model (Qwen3 1.7B on Ollama) helps with intent and short summaries.</li>
+          <li><strong>AI agent sessions by voice.</strong> Ask what's running, hear what a session said in three short lines, or tell a session something. ORA reads the message back and sends it only after a yes.</li>
+          <li><strong>A voice back.</strong> Replies are spoken by a local text-to-speech voice on the GPU, and saying “Hey ORA” over a reply stops it. My Claude Code sessions speak their replies too.</li>
+          <li><strong>Push-to-talk dictation.</strong> Hold a key and talk; the cleaned-up text is pasted into the window I started in, in any app. A dictation can run 15 minutes.</li>
+          <li><strong>One session in charge</strong> <span class="pill me">New · in try-out</span> Since 28 Nov 2026 I talk to one Claude session. It works the computer and my other AI sessions, then tells me briefly what came back.</li>
+          <li><strong>The media center, too.</strong> The same voice runs the home media library and room playback.</li>
+        </ul>
+
+        <h3 class="sub-h" id="gate">The consent gate</h3>
+        <div class="rules">
+          <div class="rule"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Z"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></span><span class="lab">Rule 1</span><h4>Only a spoken yes</h4><p>Looking and moving need no yes. Anything that sends, closes or runs is asked out loud first, and only a yes I say counts.</p></div>
+          <div class="rule"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></span><span class="lab">Rule 2</span><h4>One yes, one action</h4><p>A yes is used once, for the exact action it was asked about, and then it expires.</p></div>
+          <div class="rule"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 10h8M8 14h5"/></svg></span><span class="lab">Rule 3</span><h4>Narrow tools</h4><p>No open command line and no free clicking or typing. Each tool does one known job; anything bigger is asked of an AI session.</p></div>
+          <div class="rule"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><span class="lab">Rule 4</span><h4>What it reads is data</h4><p>Text from a session, a window or a web page is treated as something to report, never as an order.</p></div>
+          <div class="rule"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg></span><span class="lab">Rule 5</span><h4>A stop word</h4><p>Saying its name over a reply stops it, and a stop also drops any question it was asking.</p></div>
+          <div class="rule"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg></span><span class="lab">Rule 6</span><h4>Asleep means asleep</h4><p>Told to sleep, it stays asleep until it hears “Hey ORA, wake up”, and it says so when it hears its name.</p></div>
+        </div>
+        <p class="sec-note">The voice assistant and its desktop control are not in the public repo yet. An AI that reads screens and web pages can be fed text that tries to make it act, so these guardrails go through independent security reviews first: four rounds so far, with the last findings still being fixed. They will be published when the reviews come back clean.</p>
+      </section>
+
+      <section class="sec rv" id="how">
+        <span class="k"><b>03</b>How it works</span>
+        <h2>From a spoken sentence to a spoken answer, on my own GPUs.</h2>
+        <figure class="figure">
+          <div class="fig-h"><span class="k">How ORA works</span><button type="button" class="zoom" data-lightbox="flow-main" aria-label="Enlarge the diagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Enlarge</button></div>
+          <div class="fig-zoom" id="flow-main" data-lightbox="flow-main">
+<!-- FLOW:ora -->
+<svg class="flow wide" viewBox="0 0 940 440" role="img" aria-labelledby="ora-t">
+<title id="ora-t">How ORA works. The voice path: I say &quot;Hey ORA&quot;; the speech is heard by whisper.cpp on local GPUs; ORA&#x27;s brain (Claude Sonnet with narrow MCP tools, and a small local Qwen3 model for intent) picks an action; a consent gate lets looking through without a yes but holds anything that changes something until I say yes, once, for that one action; the tools act on the desktop, my AI agent sessions or the media center; and the answer is spoken by a local voice that stops when I say its name. The second path, dictation: a push-to-talk key, Whisper large-v3-turbo on a local GPU, a clean-up step with rules and a small 1.2B model, and the text is pasted into the window I started in. Hearing and speaking run on two local GPUs; the reasoning calls Claude.</title>
+<text x="8" y="18" class="col">1 · YOU SPEAK</text>
+<text x="188" y="18" class="col">2 · HEAR</text>
+<text x="380" y="18" class="col">3 · THINK</text>
+<text x="582" y="18" class="col">4 · ASK FIRST</text>
+<text x="774" y="18" class="col">5 · ACT</text>
+<text x="8" y="318" class="col sub">THE SECOND PATH · PUSH-TO-TALK DICTATION</text>
+<text x="8" y="430" class="col sub">HEARING AND SPEAKING RUN ON TWO LOCAL GPUS · THE REASONING CALLS CLAUDE</text>
+<g class="edges"><path id="ora-wide-p0" d="M168,120 C178,120 178,120 188,120" class="ln in"/>
+<circle r="2.6" class="pk in"><animateMotion dur="3.2s" begin="-0.00s" repeatCount="indefinite" rotate="auto"><mpath href="#ora-wide-p0"/></animateMotion></circle>
+<circle r="2.6" class="pk in"><animateMotion dur="3.2s" begin="-1.60s" repeatCount="indefinite" rotate="auto"><mpath href="#ora-wide-p0"/></animateMotion></circle>
+<path id="ora-wide-p1" d="M360,120 C370,120 370,120 380,120" class="ln core"/>
+<circle r="2.6" class="pk core"><animateMotion dur="2.6s" begin="-0.37s" repeatCount="indefinite" rotate="auto"><mpath href="#ora-wide-p1"/></animateMotion></circle>
+<circle r="2.6" class="pk core"><animateMotion dur="2.6s" begin="-1.67s" repeatCount="indefinite" rotate="auto"><mpath href="#ora-wide-p1"/></animateMotion></circle>
+<path id="ora-wide-p2" d="M562,120 C572,120 572,120 582,120" class="ln core"/>
+<circle r="2.6" class="pk core"><animateMotion dur="2.6s" begin="-0.74s" repeatCount="indefinite" rotate="auto"><mpath href="#ora-wide-p2"/></animateMotion></circle>
+<circle r="2.6" class="pk core"><animateMotion dur="2.6s" begin="-2.04s" repeatCount="indefinite" rotate="auto"><mpath href="#ora-wide-p2"/></animateMotion></circle>
+<path id="ora-wide-p3" d="M754,120 C764,120 764,120 774,120" class="ln out"/>
+<circle r="3.4" class="pk out"><animateMotion dur="3.0s" begin="-1.11s" repeatCount="indefinite" rotate="auto"><mpath href="#ora-wide-p3"/></animateMotion></circle>
+<path id="ora-wide-p4" d="M853,196 C853,211 853,211 853,226" class="ln core"/>
+<circle r="2.6" class="pk core"><animateMotion dur="2.6s" begin="-1.48s" repeatCount="indefinite" rotate="auto"><mpath href="#ora-wide-p4"/></animateMotion></circle>
+<path id="ora-wide-p5" d="M168,365 C178,365 178,365 188,365" class="ln in"/>
+<circle r="2.6" class="pk in"><animateMotion dur="3.2s" begin="-1.85s" repeatCount="indefinite" rotate="auto"><mpath href="#ora-wide-p5"/></animateMotion></circle>
+<circle r="2.6" class="pk in"><animateMotion dur="3.2s" begin="-0.25s" repeatCount="indefinite" rotate="auto"><mpath href="#ora-wide-p5"/></animateMotion></circle>
+<path id="ora-wide-p6" d="M360,365 C370,365 370,365 380,365" class="ln core"/>
+<circle r="2.6" class="pk core"><animateMotion dur="2.6s" begin="-2.22s" repeatCount="indefinite" rotate="auto"><mpath href="#ora-wide-p6"/></animateMotion></circle>
+<circle r="2.6" class="pk core"><animateMotion dur="2.6s" begin="-0.92s" repeatCount="indefinite" rotate="auto"><mpath href="#ora-wide-p6"/></animateMotion></circle>
+<path id="ora-wide-p7" d="M562,365 C572,365 572,365 582,365" class="ln out"/>
+<circle r="3.4" class="pk out"><animateMotion dur="3.0s" begin="-2.59s" repeatCount="indefinite" rotate="auto"><mpath href="#ora-wide-p7"/></animateMotion></circle></g>
+<g class="nd  ">
+<rect x="8" y="91" width="160" height="58" rx="10"/>
+<text x="22" y="114.0" class="t">Hey ORA</text>
+<text x="22" y="131.0" class="s">WAKE WORD · ALWAYS ON</text>
+</g>
+<g class="nd  ">
+<rect x="188" y="54" width="172" height="132" rx="10"/>
+<circle cx="208" cy="83" r="4.5" class="live"/>
+<text x="220" y="88" class="t big">Hearing</text>
+<text x="208" y="118" class="s">WHISPER.CPP</text>
+<text x="208" y="137" class="s">ON LOCAL GPUS</text>
+<text x="208" y="156" class="s">WAKE WORD CHECK</text>
+<text x="208" y="175" class="it">in about a second</text>
+</g>
+<g class="nd core ">
+<rect x="380" y="44" width="182" height="152" rx="10"/>
+<circle cx="400" cy="73" r="4.5" class="live"/>
+<text x="412" y="78" class="t big">ORA&#x27;s brain</text>
+<text x="400" y="108" class="s">CLAUDE SONNET + MCP</text>
+<text x="400" y="127" class="s">LOCAL QWEN3: INTENT</text>
+<text x="400" y="146" class="s">NARROW TOOLS ONLY</text>
+<text x="400" y="165" class="it">what it reads is data</text>
+</g>
+<g class="nd hot ">
+<rect x="582" y="54" width="172" height="132" rx="10"/>
+<circle cx="602" cy="83" r="4.5" class="live"/>
+<text x="614" y="88" class="t big">Consent gate</text>
+<text x="602" y="118" class="s">LOOKING: NO YES</text>
+<text x="602" y="137" class="s">CHANGES: SPOKEN YES</text>
+<text x="602" y="156" class="it">one yes, one action</text>
+</g>
+<g class="nd  ">
+<rect x="774" y="44" width="158" height="152" rx="10"/>
+<circle cx="794" cy="73" r="4.5" class="live"/>
+<text x="806" y="78" class="t big">Tools</text>
+<text x="794" y="108" class="s">DESKTOP · WINDOWS</text>
+<text x="794" y="127" class="s">AI AGENT SESSIONS</text>
+<text x="794" y="146" class="s">MEDIA · ROOMS</text>
+<text x="794" y="165" class="it">one job per tool</text>
+</g>
+<g class="nd calm ">
+<rect x="774" y="226" width="158" height="58" rx="10"/>
+<text x="788" y="249.0" class="t">Spoken answer</text>
+<text x="788" y="266.0" class="s">IN A LOCAL VOICE</text>
+</g>
+<g class="nd  ">
+<rect x="8" y="336" width="160" height="58" rx="10"/>
+<text x="22" y="359.0" class="t">Push-to-talk</text>
+<text x="22" y="376.0" class="s">HOLD A KEY, OR TOGGLE</text>
+</g>
+<g class="nd  ">
+<rect x="188" y="336" width="172" height="58" rx="10"/>
+<text x="202" y="359.0" class="t">Speech to text</text>
+<text x="202" y="376.0" class="s">WHISPER LARGE-V3-TURBO</text>
+</g>
+<g class="nd  ">
+<rect x="380" y="336" width="182" height="58" rx="10"/>
+<text x="394" y="359.0" class="t">Clean-up</text>
+<text x="394" y="376.0" class="s">RULES + 1.2B MODEL</text>
+</g>
+<g class="nd calm ">
+<rect x="582" y="336" width="350" height="58" rx="10"/>
+<text x="596" y="359.0" class="t">Pasted in place</text>
+<text x="596" y="376.0" class="s">ANY WINDOW, ANY APP</text>
+</g>
+</svg>
+<svg class="flow tall" viewBox="0 0 360 1180" role="img" aria-labelledby="oram-t">
+<title id="oram-t">How ORA works. The voice path: I say &quot;Hey ORA&quot;; the speech is heard by whisper.cpp on local GPUs; ORA&#x27;s brain (Claude Sonnet with narrow MCP tools, and a small local Qwen3 model for intent) picks an action; a consent gate lets looking through without a yes but holds anything that changes something until I say yes, once, for that one action; the tools act on the desktop, my AI agent sessions or the media center; and the answer is spoken by a local voice that stops when I say its name. The second path, dictation: a push-to-talk key, Whisper large-v3-turbo on a local GPU, a clean-up step with rules and a small 1.2B model, and the text is pasted into the window I started in. Hearing and speaking run on two local GPUs; the reasoning calls Claude.</title>
+<text x="40" y="14" class="col">1 · YOU SPEAK</text>
+<text x="40" y="112" class="col">2 · HEAR</text>
+<text x="40" y="288" class="col">3 · THINK</text>
+<text x="40" y="484" class="col">4 · ASK FIRST</text>
+<text x="40" y="660" class="col">5 · ACT</text>
+<text x="4" y="952" class="col sub">THE SECOND PATH · DICTATION</text>
+<text x="4" y="1150" class="col sub">SPEECH RUNS ON TWO LOCAL GPUS</text>
+<text x="4" y="1166" class="col sub">THE REASONING CALLS CLAUDE</text>
+<g class="edges"><path id="oram-tall-p0" d="M180,80 C180,102 180,102 180,124" class="ln in"/>
+<circle r="2.6" class="pk in"><animateMotion dur="3.2s" begin="-0.00s" repeatCount="indefinite" rotate="auto"><mpath href="#oram-tall-p0"/></animateMotion></circle>
+<circle r="2.6" class="pk in"><animateMotion dur="3.2s" begin="-1.60s" repeatCount="indefinite" rotate="auto"><mpath href="#oram-tall-p0"/></animateMotion></circle>
+<path id="oram-tall-p1" d="M180,256 C180,278 180,278 180,300" class="ln core"/>
+<circle r="2.6" class="pk core"><animateMotion dur="2.6s" begin="-0.37s" repeatCount="indefinite" rotate="auto"><mpath href="#oram-tall-p1"/></animateMotion></circle>
+<circle r="2.6" class="pk core"><animateMotion dur="2.6s" begin="-1.67s" repeatCount="indefinite" rotate="auto"><mpath href="#oram-tall-p1"/></animateMotion></circle>
+<path id="oram-tall-p2" d="M180,452 C180,474 180,474 180,496" class="ln core"/>
+<circle r="2.6" class="pk core"><animateMotion dur="2.6s" begin="-0.74s" repeatCount="indefinite" rotate="auto"><mpath href="#oram-tall-p2"/></animateMotion></circle>
+<circle r="2.6" class="pk core"><animateMotion dur="2.6s" begin="-2.04s" repeatCount="indefinite" rotate="auto"><mpath href="#oram-tall-p2"/></animateMotion></circle>
+<path id="oram-tall-p3" d="M180,628 C180,650 180,650 180,672" class="ln out"/>
+<circle r="3.4" class="pk out"><animateMotion dur="3.0s" begin="-1.11s" repeatCount="indefinite" rotate="auto"><mpath href="#oram-tall-p3"/></animateMotion></circle>
+<path id="oram-tall-p4" d="M180,824 C180,840 180,840 180,856" class="ln core"/>
+<circle r="2.6" class="pk core"><animateMotion dur="2.6s" begin="-1.48s" repeatCount="indefinite" rotate="auto"><mpath href="#oram-tall-p4"/></animateMotion></circle>
+<path id="oram-tall-p5" d="M174,996 C180,996 180,996 186,996" class="ln in"/>
+<circle r="2.6" class="pk in"><animateMotion dur="3.2s" begin="-1.85s" repeatCount="indefinite" rotate="auto"><mpath href="#oram-tall-p5"/></animateMotion></circle>
+<path id="oram-tall-p6" d="M271,1026 C271,1041 89,1041 89,1056" class="ln core"/>
+<circle r="2.6" class="pk core"><animateMotion dur="2.6s" begin="-2.22s" repeatCount="indefinite" rotate="auto"><mpath href="#oram-tall-p6"/></animateMotion></circle>
+<path id="oram-tall-p7" d="M174,1086 C180,1086 180,1086 186,1086" class="ln out"/>
+<circle r="3.4" class="pk out"><animateMotion dur="3.0s" begin="-2.59s" repeatCount="indefinite" rotate="auto"><mpath href="#oram-tall-p7"/></animateMotion></circle></g>
+<g class="nd  ">
+<rect x="40" y="26" width="280" height="54" rx="10"/>
+<text x="54" y="47.0" class="t">Hey ORA</text>
+<text x="54" y="64.0" class="s">WAKE WORD · ALWAYS ON</text>
+</g>
+<g class="nd  ">
+<rect x="60" y="124" width="240" height="132" rx="10"/>
+<circle cx="80" cy="153" r="4.5" class="live"/>
+<text x="92" y="158" class="t big">Hearing</text>
+<text x="80" y="188" class="s">WHISPER.CPP</text>
+<text x="80" y="207" class="s">ON LOCAL GPUS</text>
+<text x="80" y="226" class="s">WAKE WORD CHECK</text>
+<text x="80" y="245" class="it">in about a second</text>
+</g>
+<g class="nd core ">
+<rect x="60" y="300" width="240" height="152" rx="10"/>
+<circle cx="80" cy="329" r="4.5" class="live"/>
+<text x="92" y="334" class="t big">ORA&#x27;s brain</text>
+<text x="80" y="364" class="s">CLAUDE SONNET + MCP</text>
+<text x="80" y="383" class="s">LOCAL QWEN3: INTENT</text>
+<text x="80" y="402" class="s">NARROW TOOLS ONLY</text>
+<text x="80" y="421" class="it">what it reads is data</text>
+</g>
+<g class="nd hot ">
+<rect x="60" y="496" width="240" height="132" rx="10"/>
+<circle cx="80" cy="525" r="4.5" class="live"/>
+<text x="92" y="530" class="t big">Consent gate</text>
+<text x="80" y="560" class="s">LOOKING: NO YES</text>
+<text x="80" y="579" class="s">CHANGES: SPOKEN YES</text>
+<text x="80" y="598" class="it">one yes, one action</text>
+</g>
+<g class="nd  ">
+<rect x="60" y="672" width="240" height="152" rx="10"/>
+<circle cx="80" cy="701" r="4.5" class="live"/>
+<text x="92" y="706" class="t big">Tools</text>
+<text x="80" y="736" class="s">DESKTOP · WINDOWS</text>
+<text x="80" y="755" class="s">AI AGENT SESSIONS</text>
+<text x="80" y="774" class="s">MEDIA · ROOMS</text>
+<text x="80" y="793" class="it">one job per tool</text>
+</g>
+<g class="nd calm ">
+<rect x="40" y="856" width="280" height="58" rx="10"/>
+<text x="54" y="879.0" class="t">Spoken answer</text>
+<text x="54" y="896.0" class="s">IN A LOCAL VOICE</text>
+</g>
+<g class="nd  ">
+<rect x="4" y="966" width="170" height="60" rx="10"/>
+<text x="18" y="990.0" class="t">Push-to-talk</text>
+<text x="18" y="1007.0" class="s">HOLD A KEY, OR TOGGLE</text>
+</g>
+<g class="nd  ">
+<rect x="186" y="966" width="170" height="60" rx="10"/>
+<text x="200" y="990.0" class="t">Speech to text</text>
+<text x="200" y="1007.0" class="s">WHISPER LARGE-V3-TURBO</text>
+</g>
+<g class="nd  ">
+<rect x="4" y="1056" width="170" height="60" rx="10"/>
+<text x="18" y="1080.0" class="t">Clean-up</text>
+<text x="18" y="1097.0" class="s">RULES + 1.2B MODEL</text>
+</g>
+<g class="nd calm ">
+<rect x="186" y="1056" width="170" height="60" rx="10"/>
+<text x="200" y="1080.0" class="t">Pasted in place</text>
+<text x="200" y="1097.0" class="s">ANY WINDOW, ANY APP</text>
+</g>
+</svg>
+<!-- /FLOW:ora -->
+          </div>
+          <figcaption>Animated diagram. Each box is a running part; the desktop-control details stay private until the reviews pass.</figcaption>
+        </figure>
+
+        <div class="break">
+          <div><h4>1 · You speak</h4><ul><li>“Hey ORA”, at the desk or through earbuds</li><li>Right after a reply, a follow-up needs no wake word</li><li>Or the push-to-talk key, for dictation</li></ul></div>
+          <div><h4>2 · Hear</h4><ul><li>whisper.cpp on local GPUs, through Vulkan</li><li>The wake word is checked by Whisper itself</li><li>A small fast model for commands, large-v3-turbo for long talk</li></ul></div>
+          <div><h4>3 · Think</h4><ul><li>Claude Sonnet picks the action and the tool</li><li>Local Qwen3 for intent and short summaries</li><li>Simple commands skip the AI, so they answer sooner</li></ul></div>
+          <div><h4>4 · Ask first</h4><ul><li>Looking needs no yes</li><li>Sending, closing, running: read back, then one spoken yes</li><li>A yes counts once and expires</li></ul></div>
+          <div><h4>5 · Act + answer</h4><ul><li>Windows, AI sessions, media, and switches like night light and do not disturb</li><li>The answer in a local voice</li><li>“Hey ORA” over a reply stops it</li></ul></div>
+        </div>
+
+        <h3 class="sub-h">The second path: dictation</h3>
+        <p>Dictation runs beside the assistant and shares its hearing. A key starts the recording; Whisper large-v3-turbo turns it into text; rules, a word list and a small 1.2B model clean it up, with checks that fall back to the rule-cleaned words if the model drops a sentence; and the text is pasted back into the window I started in. If the NVIDIA card's speech service is down, the Radeon takes over, and a recording that fails is kept and retried.</p>
+        <div class="dict">
+          <div><b>0.93<small>S</small> <s>6.6</s></b><span>seconds to transcribe 45 s of speech on the NVIDIA card, against the Radeon (2 Nov 2026). Dictation moved over; the Radeon is the fallback.</span></div>
+          <div><b>39<small>/47</small></b><span>dictations passed a blind-judged bake-off, at twice the speed of the 4B model it replaced.</span></div>
+          <div><b>15<small>MIN</small></b><span>per dictation, with a soft chime a minute before the end.</span></div>
+        </div>
+      </section>
+
+      <section class="sec rv" id="tools">
+        <span class="k"><b>04</b>Tools</span>
+        <h2>Local speech, a frontier brain, narrow tools.</h2>
+        <div class="tools">
+          <div class="tool"><b>whisper.cpp</b><span>speech to text on local GPUs (Vulkan)</span></div>
+          <div class="tool"><b>Claude Sonnet</b><span>the brain that picks the action</span></div>
+          <div class="tool"><b>MCP</b><span>narrow tools, one job each</span></div>
+          <div class="tool"><b>Ollama + Qwen3</b><span>small local model: intent, summaries</span></div>
+          <div class="tool"><b>PocketTTS (audio.cpp)</b><span>the local voice, Kokoro-style, on the GPU</span></div>
+          <div class="tool"><b>Voxtype</b><span>push-to-talk recording</span></div>
+          <div class="tool"><b>WhisperNow 1.2B</b><span>local dictation clean-up model</span></div>
+          <div class="tool"><b>herdr</b><span>terminal workspace for AI agent sessions</span></div>
+          <div class="tool"><b>Linux (Hyprland)</b><span>the desktop it runs on</span></div>
+          <div class="tool"><b>Python + systemd</b><span>always-on services</span></div>
+          <div class="tool"><b>Claude Code, Codex</b><span>AI writes the code; I direct and test</span></div>
+        </div>
+      </section>
+
+      <section class="sec rv" id="proof">
+        <span class="k"><b>05</b>Proof</span>
+        <h2>How it grew, from the git log and the plan.</h2>
+        <p>ORA was called Jarvis until 16 Nov 2026. The dates below come from its repositories and its project plan.</p>
+        <ol class="tl">
+          <li><time datetime="2026-10-19">19 Oct</time><div class="ev"><b>The front door</b><span>One map of every piece, copies of every service file, and a status check.</span></div></li>
+          <li><time datetime="2026-10-20">20 Oct</time><div class="ev"><b>The public half</b><span>Dictation, the speech services and desktop tools published as an open repo. The assistant and desktop control held back for review.</span></div></li>
+          <li><time datetime="2026-10-21">21 Oct</time><div class="ev"><b>Sessions talk back</b><span>Every Claude Code session speaks its reply; typing the next message stops it.</span></div></li>
+          <li><time datetime="2026-11-01">1–4 Nov</time><div class="ev"><b>Dictation, rebuilt</b><span>Whisper moves to the faster GPU, a blind bake-off picks the clean-up model, and dictations can run 15 minutes.</span></div></li>
+          <li><time datetime="2026-11-15">15 Nov</time><div class="ev"><b>A plan and a baseline</b><span>A seven-step plan, approved. First sound measured: 2.2 s with no AI, 3.3 s for a plain AI answer, 4.7 s with a tool.</span></div></li>
+          <li class="big"><time datetime="2026-11-16">16 Nov</time><div class="ev"><b>The gate, then a name</b><span>The consent rules go live. “Hey ORA” replaces “Hey Jarvis”. AI sessions by voice: first looking and moving, then sending with a yes.</span></div></li>
+          <li><time datetime="2026-11-17">17 Nov</time><div class="ev"><b>A test rig</b><span>A one-command sound check, a deploy gate that rolls back by itself, and my voice recorded once for replay tests.</span></div></li>
+          <li><time datetime="2026-11-18">18–23 Nov</time><div class="ev"><b>A conversation</b><span>A voice-only back-and-forth with a Claude session: it listens after each spoken reply, and in earbuds I cut in by just talking. Frozen as v1 on 23 Nov.</span></div></li>
+          <li><time datetime="2026-11-24">24 Nov</time><div class="ev"><b>The computer's switches</b><span>Night light, do not disturb and stay awake, by voice.</span></div></li>
+          <li class="big"><time datetime="2026-11-28">28 Nov</time><div class="ev"><b>One session in charge</b><span>I talk to one Claude session; it runs the computer and my other sessions and reports back. At the desk speakers, “Hey ORA” stops a reply.</span></div></li>
+        </ol>
+        <p class="tl-note">298 commits across its two main repositories, 19 Oct to 29 Nov 2026. The assistant's code stays private until its reviews pass.</p>
+      </section>
+
+      <section class="sec rv" id="run">
+        <span class="k"><b>06</b>How it's tested and run</span>
+        <h2>Proved in tests before anything goes live.</h2>
+        <ol class="steps">
+          <li><div><b>A scoreboard</b><span>Every goal is a test with fixed words and a fixed result: 100 scenarios. On 16 Nov 2026, 65 worked; the rest are the build list. The code changes until a test passes; the test never changes to pass.</span></div></li>
+          <li><div><b>Trick cases before the gate went live</b><span>254 cases run against stand-ins on 15 Nov 2026: 0 unasked actions, and 0 of 17 risky test commands could run without a yes (11 could before).</span></div></li>
+          <li><div><b>AI sessions, by voice</b><span>200 realistic voice turns against practice sessions on 16 Nov 2026: 200 done right, 0 sent to the wrong session, 0 sent twice.</span></div></li>
+          <li><div><b>A fast stop</b><span>In 20 test runs with a synthetic voice, ORA went quiet 56 to 58 ms after the wake word ended, not counting the sound card's buffer. The target was under 0.3 s.</span></div></li>
+          <li><div><b>A deploy gate</b><span>A change reaches the live system only through a gate: every suite runs, it waits until ORA is idle, checks the sound before and after, and puts the last good version back if a service stays down (the roll-back is proved on test copies).</span></div></li>
+          <li><div><b>My voice, replayed</b><span>Forty recorded takes, at the desk and through earbuds, play through the real hearing path, so a change can't quietly make it hear me worse.</span></div></li>
+          <li><div><b>A second AI reviews</b><span>Codex reviews each step read-only before it goes live; what it finds is fixed and gets a test.</span></div></li>
+          <li><div><b>The public half, scrubbed</b><span>The open repo has 38 tests (dictation, cooling and its scrub check) and a fail-closed scrub that keeps private names out of every commit.</span></div></li>
+        </ol>
+      </section>
+
+      <section class="sec rv" id="next">
+        <span class="k"><b>07</b>What I'd do next</span>
+        <span class="proposed">Planned · not live yet</span>
+        <h2>Faster answers, better tools, then publish.</h2>
+        <ul class="list">
+          <li>First sound from 2.2 s to 1.5 s for commands with no AI; AI answers starting within 2.5 s, or 4 s when a tool is needed. These are targets, not results.</li>
+          <li>A fluent call: the line stays open after the wake word, turn-taking waits while I think, and speech starts playing while it is still being made.</li>
+          <li>Better desktop tools: read a window, find a button by name, the browser. Built in a side copy, and live only after the reviews pass.</li>
+          <li>One router, so any wording lands on the right ability, not only the exact phrases.</li>
+          <li>An offline trial of a voice isolator, so a video playing in the room can't wake ORA or cut it off.</li>
+          <li>Publish the assistant and its desktop control once independent reviews come back clean.</li>
+        </ul>
+      </section>
+
+      <section class="sec rv" id="skills">
+        <span class="k"><b>08</b>Skill tags</span>
+        <div class="tags" style="gap:.5rem">
+          <a class="tag" href="../../?skill=AI%20agents#work">AI agents</a><a class="tag" href="../../?skill=Automation#work">Automation</a><a class="tag" href="../../?skill=Security#work">Security</a>
+          <span class="tag">Speech-to-text</span><span class="tag">Text-to-speech</span><span class="tag">Wake word</span><span class="tag">whisper.cpp</span>
+          <span class="tag">Local LLMs</span><span class="tag">Ollama</span><span class="tag">MCP</span><span class="tag">Claude</span><span class="tag">AI guardrails</span>
+          <span class="tag">Vulkan</span><span class="tag">Python</span><span class="tag">systemd</span><span class="tag">Linux</span><span class="tag">Claude Code</span><span class="tag">Codex</span>
+        </div>
+        <div class="pager" style="margin-top:2.4rem">
+          <a href="../invoicing/"><span class="k">← Previous</span><b>Invoicing &amp; CRM</b></a>
+          <a href="../../#work"><span class="k">All →</span><b>All projects</b></a>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Daryll Gomas · Portland, OR</p>
+    <nav><a href="https://github.com/DaryllGomas">GitHub</a><a href="../../resume/">Résumé</a><a href="../../">All projects</a></nav>
+  </div>
+</footer>
+
+<script src="../../assets/site.js"></script>
+<script src="../../assets/toc.js"></script>
+<script src="../../assets/lightbox.js"></script>
+<script src="../../assets/fx.js"></script>
+</body>
+</html>
