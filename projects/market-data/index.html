@@ -206,7 +206,7 @@
       <div><b>15.4<small>M</small></b><span>options open-interest snapshots, in November alone</span></div>
       <div><b>213,973</b><span>stored signals tested against chance</span></div>
       <div><b>54,779</b><span>data gaps logged and left empty, never filled in</span></div>
-      <div><b>~80</b><span>dashboard and tool pages I designed</span></div>
+      <div><b>70<small>+</small></b><span>live dashboard screens across four apps</span></div>
     </div>
   </article>
 
@@ -237,11 +237,12 @@
           <li><strong>Collectors.</strong> A live brokerage stream of quotes and options chains, shared on the network through one connection; daily price history back to 1990; rates, ETF flows and company filings (SEC EDGAR); 37,256 news articles, 350,922 social posts and 6,111 video transcripts, summarized by a local model; 599,749 prediction-market snapshots since September 2026.</li>
           <li><strong>Time-series stores.</strong> 14 SQLite databases on two servers: 20.1 million price bars across 2,372 symbols, 15.4 million options open-interest snapshots in November alone, and 10.1 million ten-second quote observations from a live recorder.</li>
           <li><strong>Options analytics.</strong> Gamma exposure by strike, the gamma flip, call and put walls, expected move, IV percentile, and options flow: call and put volume, net premium, unusual strikes.</li>
-          <li><strong>A market regime score.</strong> One number built from weighted components, saved 14,451 times since June 2026, with volatility term structure and breadth beside it.</li>
-          <li><strong>Scanners and one alert gate.</strong> Fifteen processes on the automation server watch gaps, flow, earnings and market internals every few minutes in market hours. Alerts reach my phone through one gate.</li>
-          <li><strong>Scorecards.</strong> 79,929 signals and 168,850 social-media calls, each graded at 1, 5 and 20 trading days against the index, with a lower confidence bound so a short lucky streak doesn't look like skill.</li>
-          <li><strong>Dashboards.</strong> About 80 web pages of dashboards and tools, a React options app, and a full-screen terminal desk on my workstation: candles, volume, gamma by strike, ranges against ATR.</li>
-          <li><strong>A daily brief.</strong> A pre-market briefing built each morning from quotes, rates, 26 news feeds and an economic calendar, with a source-health log.</li>
+          <li><strong>A market regime score.</strong> One number built from weighted components, saved 14,451 times since June 2026, with the volatility term structure beside it.</li>
+          <li><strong>Scanners and one alert gate.</strong> Seven scanners on the automation server watch opportunities, pre-market gaps, earnings, flow and market internals every few minutes in market hours. Every alert passes one gate: a de-duplication key, a daily cap per type, a kill switch, and a logged reason for every decision, about 700,000 so far. New signals run silent until they pass, and alert types that a study of 9,576 alerts found told me nothing stay logged but stop reaching my phone.</li>
+          <li><strong>Scorecards.</strong> 79,929 signals and 168,850 social-media calls, each graded at 1, 5 and 20 trading days against the index, with a lower confidence bound so a short lucky streak doesn't look like skill. Alerts and pre-trade decisions are graded the same way.</li>
+          <li><strong>Dashboards.</strong> More than 70 live screens across four apps: 50 data-platform pages (market regime, options and flow, news and social, scorecards, research, system health), a 15-tab React options app, and a full-screen terminal desk on my workstation with candles, volume, gamma by strike and ranges against ATR. Design options were mocked up side by side before one shipped.</li>
+          <li><strong>APIs.</strong> About 600 routes on the data platform with OpenAPI (Swagger) docs, 144 on the options backend, and one brokerage stream fanned out over a WebSocket. A gateway in front of the scanners adds concurrency limits and circuit breakers.</li>
+          <li><strong>A daily brief.</strong> From February to October 2026, a pre-market briefing built each morning from quotes, rates, 26 news feeds and an economic calendar, with a source-health log, published to my research site.</li>
         </ul>
 
         <h3 class="sub-h" id="rules">The trust rules</h3>
@@ -354,7 +355,7 @@
 <rect x="774" y="70" width="158" height="152" rx="10"/>
 <circle cx="794" cy="99" r="4.5" class="live"/>
 <text x="806" y="104" class="t big">Dashboards</text>
-<text x="794" y="134" class="s">80 WEB PAGES</text>
+<text x="794" y="134" class="s">70+ LIVE SCREENS</text>
 <text x="794" y="153" class="s">REACT OPTIONS APP</text>
 <text x="794" y="172" class="s">TERMINAL DESK</text>
 <text x="794" y="191" class="it">what I read each day</text>
@@ -453,7 +454,7 @@
 <rect x="60" y="910" width="240" height="152" rx="10"/>
 <circle cx="80" cy="939" r="4.5" class="live"/>
 <text x="92" y="944" class="t big">Dashboards</text>
-<text x="80" y="974" class="s">80 WEB PAGES</text>
+<text x="80" y="974" class="s">70+ LIVE SCREENS</text>
 <text x="80" y="993" class="s">REACT OPTIONS APP</text>
 <text x="80" y="1012" class="s">TERMINAL DESK</text>
 <text x="80" y="1031" class="it">what I read each day</text>
@@ -489,14 +490,14 @@
           <div><h4>2 · Store</h4><ul><li>SQLite stores, one per job</li><li>Every minute labelled: complete, sparse, stale or gap</li><li>Missing prices stay empty</li></ul></div>
           <div><h4>3 · Compute</h4><ul><li>Options levels and flow</li><li>A regime score from weighted parts</li><li>Scanners every few minutes in market hours</li></ul></div>
           <div><h4>4 · Grade</h4><ul><li>What happened 1, 5 and 20 trading days later</li><li>Measured against the index</li><li>Per signal type and per source</li></ul></div>
-          <div><h4>5 · Show</h4><ul><li>About 80 dashboard and tool pages</li><li>A React options app and a terminal desk</li><li>Alerts through one gate</li></ul></div>
+          <div><h4>5 · Show</h4><ul><li>70+ live dashboard screens</li><li>A React options app and a terminal desk</li><li>Alerts through one gate</li></ul></div>
         </div>
 
         <h3 class="sub-h">The second path: testing every signal against chance</h3>
         <p>A research harness takes every stored signal (213,973 of them, from 2,401 symbols) and asks whether it predicted anything. Each rule is found on the first 60% of its history and tested on the last 40%, on 4-hour, daily and weekly bars, against random entries drawn from the same symbols, hold and market regime, with costs taken off and a false-discovery correction across every rule tested. Its 28 November 2026 run took five and a half hours.</p>
         <div class="dict">
           <div><b>365,868</b><span>rule variants tested in one run; 143,343 had enough events to judge.</span></div>
-          <div><b>1<small>IN</small> 1,000</b><span>survived. Passing once makes a rule a candidate to watch, not a strategy.</span></div>
+          <div><b>100,000</b><span>random draws, at most, for a rule that looks strong, before the result is believed.</span></div>
           <div><b>23</b><span>test cases on the harness itself, from the control draw to the correction.</span></div>
         </div>
 
@@ -516,8 +517,9 @@
           <div class="tool"><b>SQLite</b><span>time-series stores; research reads them read-only</span></div>
           <div class="tool"><b>Python · NumPy · pandas</b><span>statistics and research harnesses</span></div>
           <div class="tool"><b>TypeScript + Node</b><span>the data platform and its API</span></div>
-          <div class="tool"><b>React</b><span>the options dashboard</span></div>
-          <div class="tool"><b>REST APIs</b><span>the options API feeds every other system</span></div>
+          <div class="tool"><b>React</b><span>the 15-tab options dashboard</span></div>
+          <div class="tool"><b>FastAPI + Express</b><span>REST APIs, about 750 routes, OpenAPI docs</span></div>
+          <div class="tool"><b>WebSocket + SSE</b><span>one live stream shared on the network</span></div>
           <div class="tool"><b>systemd + pm2</b><span>supervised services, market-time schedules</span></div>
           <div class="tool"><b>Telegram</b><span>alerts to my phone, through one gate</span></div>
           <div class="tool"><b>Ollama</b><span>local model for transcript summaries</span></div>
@@ -538,7 +540,7 @@
           <li><time datetime="2026-09-01">Sep</time><div class="ev"><b>More sources</b><span>Prediction-market odds from 1 Sep and an exchange liquidation feed from 4 Sep.</span></div></li>
           <li class="big"><time datetime="2026-10-03">3 Oct</time><div class="ev"><b>The audit, then the harness</b><span>The scanner's tiers measured against what happened, and the same day, the harness that tests every signal against chance.</span></div></li>
           <li><time datetime="2026-10-16">16–20 Oct</time><div class="ev"><b>A terminal desk and a recorder</b><span>A full-screen market desk on the workstation, and a live recorder that labels every minute and logs every gap.</span></div></li>
-          <li class="big"><time datetime="2026-11-28">28 Nov</time><div class="ev"><b>Every signal, tested</b><span>365,868 rule variants on 213,973 signals in one run; about 1 in 1,000 survived.</span></div></li>
+          <li class="big"><time datetime="2026-11-28">28 Nov</time><div class="ev"><b>Every signal, tested</b><span>365,868 rule variants on 213,973 signals in one run, each one measured against chance.</span></div></li>
         </ol>
         <p class="tl-note">About 2,550 commits across the four main repositories, November 2025 to November 2026, not counting automated data commits. The code stays private.</p>
       </section>
@@ -548,9 +550,9 @@
         <h2>Supervised, logged, and checked against itself.</h2>
         <ol class="steps">
           <li><div><b>Tests in the code</b><span>The options platform carries 1,005 Python and about 5,180 JavaScript and TypeScript test cases; the live recorder 206; the signal harness 23.</span></div></li>
-          <li><div><b>Supervised services</b><span>About 30 services run supervised under systemd and pm2, and scheduled jobs run on New York market time.</span></div></li>
+          <li><div><b>Supervised and scheduled</b><span>15 always-on services under systemd and 15 pm2 processes, plus about 100 scheduled jobs. Market jobs pass a New York-time gate that survives daylight-saving changes, fails closed and logs every decision.</span></div></li>
           <li><div><b>Gaps logged, not hidden</b><span>The recorder writes a health row and labels every minute; 54,779 gaps logged since 20 Oct 2026. Rollups and gap logs are saved together, so one never exists without the other.</span></div></li>
-          <li><div><b>Source health</b><span>The daily brief records the health of every source it reads, so a stale feed shows up as stale instead of as a number.</span></div></li>
+          <li><div><b>Health checks</b><span>A platform watchdog every 5 minutes, freshness guards that compare chart bars with the last completed session, and a source-health table, so a stale feed shows up as stale instead of as a number.</span></div></li>
           <li><div><b>A price check on reports</b><span>A report can't print a price that isn't in the verified quote record.</span></div></li>
           <li><div><b>Research you can re-run</b><span>Each study is a chain of scripts, from building the dataset to writing the report, and the recorder keeps its inputs so a day can be replayed.</span></div></li>
         </ol>
