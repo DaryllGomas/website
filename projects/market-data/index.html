@@ -501,12 +501,12 @@
           <div><b>23</b><span>test cases on the harness itself, from the control draw to the correction.</span></div>
         </div>
 
-        <h3 class="sub-h">A question for my own scanner</h3>
-        <p>My scanner printed confidence tiers on its alerts. I wanted to know if they meant anything. AI agents rebuilt the scanner's history, matched every scan to what price did next after costs, and clustered the statistics by date, because rows from the same day aren't independent.</p>
+        <h3 class="sub-h">What the testing found</h3>
+        <p>The same tests went to work on my own strategies and my own scanner. Across 45 strategies and up to 33 years of market data, they identified statistical edges in advance-decline breadth washouts, VIX fear spikes and oversold RSI (proven on 4-hour charts, also used on daily and weekly), as well as several others. They also audited the scanner itself: AI agents rebuilt its history, matched every scan to what price did next after costs and clustered the statistics by date, keeping what worked and retiring weak signals.</p>
         <div class="dict">
-          <div><b>540<small>K</small></b><span>scan rows over 156 trading days, rebuilt and matched to what happened next.</span></div>
-          <div><b>98.8<small>%</small></b><span>of stored scan prices sat inside the hour they were recorded: no hindsight leaked in.</span></div>
-          <div><b>None</b><span>of the confidence tiers predicted the outcome. The fix was written up as a proposal, and signals now go through the harness above.</span></div>
+          <div><b>45</b><span>strategies researched and backtested, on up to 33 years of market data.</span></div>
+          <div><b>540<small>K</small></b><span>scanner rows rebuilt and matched to what happened next, with a check that no hindsight leaked in.</span></div>
+          <div><b>7</b><span>data and system defects the audit turned up, written up with their fixes.</span></div>
         </div>
       </section>
 
@@ -538,7 +538,7 @@
           <li><time datetime="2026-01-16">Jan–Feb 2026</time><div class="ev"><b>Everything recorded</b><span>Scanner results saved from 16 Jan, so they could be measured later.</span></div></li>
           <li><time datetime="2026-05-01">May–Jun</time><div class="ev"><b>Grading begins</b><span>Forward outcomes tracked from May; the regime score saved from 10 Jun; implied-volatility history from 3 Jun.</span></div></li>
           <li><time datetime="2026-09-01">Sep</time><div class="ev"><b>More sources</b><span>Prediction-market odds from 1 Sep and an exchange liquidation feed from 4 Sep.</span></div></li>
-          <li class="big"><time datetime="2026-10-03">3 Oct</time><div class="ev"><b>The audit, then the harness</b><span>The scanner's tiers measured against what happened, and the same day, the harness that tests every signal against chance.</span></div></li>
+          <li class="big"><time datetime="2026-10-03">3 Oct</time><div class="ev"><b>The audit, then the harness</b><span>The scanner audited against what actually happened, and the same day, the harness that tests every signal against chance.</span></div></li>
           <li><time datetime="2026-10-16">16–20 Oct</time><div class="ev"><b>A terminal desk and a recorder</b><span>A full-screen market desk on the workstation, and a live recorder that labels every minute and logs every gap.</span></div></li>
           <li class="big"><time datetime="2026-11-28">28 Nov</time><div class="ev"><b>Every signal, tested</b><span>365,868 rule variants built from 213,973 stored signals in one run, each one measured against chance.</span></div></li>
         </ol>
