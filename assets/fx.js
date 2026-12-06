@@ -199,6 +199,7 @@
         { g: 'Systems & security', t: 'Backup that proves itself', k: 'Case study', ic: 'doc', href: ROOT + 'systems/', w: 'backup restore hash nightly' },
         { g: 'Systems & security', t: 'Life OS: Life Control', k: 'Project', ic: 'dot', href: ROOT + 'projects/life-os/', w: 'life os tasks board evidence hermes agents walled boards' },
         { g: 'Systems & security', t: 'Heimdall: remote support', k: 'Project', ic: 'dot', href: ROOT + 'projects/heimdall/', w: 'heimdall remote support rustdesk hardened server passkey approval code tunnel security screen sharing' },
+        { g: 'Systems & security', t: 'Tech Watch', k: 'Project', ic: 'dot', href: ROOT + 'projects/tech-watch/', w: 'tech watch security news cve patch stories sentinel task board rust' },
         { g: 'Systems & security', t: 'Invoicing & CRM', k: 'Project', ic: 'dot', href: ROOT + 'projects/invoicing/', w: 'invoicing invoice crm clients billing stripe payments ai agent claude code wrap it up business' },
         { g: 'Design & products', t: 'Swarm AI', k: 'Live site', ic: 'out', href: 'https://swarm.bigpicsolutions.com', w: 'swarm agents mcp' },
         { g: 'Design & products', t: 'Town Hall', k: 'Live site', ic: 'out', href: 'https://townhall.bigpicsolutions.com', w: 'town hall civic' },
