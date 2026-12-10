@@ -4,10 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Invoicing &amp; CRM · Daryll Gomas</title>
-<meta name="description" content="Invoicing &amp; CRM: the app behind a one-person IT business, run with an AI session that drafts, checks and files each invoice while a person approves what goes out.">
+<meta name="description" content="Invoicing &amp; CRM for a one-person IT business: an AI session drafts, checks and files invoices while a person approves what goes out.">
 <!-- Project page: same sections as every project page. Every screen on this page is an invented example. -->
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://daryllgomas.com/projects/invoicing/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Daryll Gomas">
+<meta property="og:title" content="Invoicing &amp; CRM · Daryll Gomas">
+<meta property="og:description" content="Invoicing &amp; CRM for a one-person IT business: an AI session drafts, checks and files invoices while a person approves what goes out.">
+<meta property="og:image" content="https://daryllgomas.com/assets/img/share/invoicing.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Invoicing &amp; CRM · Daryll Gomas">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://daryllgomas.com/projects/invoicing/">
 <link rel="stylesheet" href="../../assets/site.css">
 <link rel="stylesheet" href="../../assets/project.css">
@@ -48,7 +57,7 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="../../"><img src="../../assets/img/daryll.jpg" alt="" width="28" height="28">Daryll Gomas</a>
+    <a class="brand" href="../../"><img src="../../assets/img/daryll-56.jpg" alt="" width="28" height="28">Daryll Gomas</a>
     <nav class="nav" aria-label="Main">
       <a class="nav-home" href="../../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.2 12 4.5l8 6.7"/><path d="M6.5 9.5V19.5h4v-5h3v5h4V9.5"/></svg><span>Home</span></a>
       <a class="hide-s" href="../../#work">Work</a>
@@ -308,20 +317,20 @@
         </figure>
 
         <div class="break">
-          <div><h4>1 · Me</h4><ul><li>Prep the night before</li><li>Do the work and talk it through</li><li>Approve the notes and the email text</li></ul></div>
-          <div><h4>2 · The AI</h4><ul><li>A Claude Code session in my terminal</li><li>My signed-in browser and the app's own API</li><li>Every step read back, then logged with undo steps</li></ul></div>
-          <div><h4>3 · What it makes</h4><ul><li>The invoice and its PDF, in the app</li><li>Notes and PDF filed in the client's folder</li><li>An email draft in Gmail, not sent</li></ul></div>
-          <div><h4>4 · Send + get paid</h4><ul><li>I preview it and press Send</li><li>Marked sent only after I say it's gone</li><li>Card or check: the payment is counted once</li></ul></div>
+          <div><h4 aria-level="3">1 · Me</h4><ul><li>Prep the night before</li><li>Do the work and talk it through</li><li>Approve the notes and the email text</li></ul></div>
+          <div><h4 aria-level="3">2 · The AI</h4><ul><li>A Claude Code session in my terminal</li><li>My signed-in browser and the app's own API</li><li>Every step read back, then logged with undo steps</li></ul></div>
+          <div><h4 aria-level="3">3 · What it makes</h4><ul><li>The invoice and its PDF, in the app</li><li>Notes and PDF filed in the client's folder</li><li>An email draft in Gmail, not sent</li></ul></div>
+          <div><h4 aria-level="3">4 · Send + get paid</h4><ul><li>I preview it and press Send</li><li>Marked sent only after I say it's gone</li><li>Card or check: the payment is counted once</li></ul></div>
         </div>
 
         <h3 class="sub-h" id="guards">The guardrails</h3>
         <div class="rules">
-          <div class="rule"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><span class="lab">Routine</span><h4>The same front door</h4><p>For invoices and payments the AI uses the app's own API from my signed-in browser, so every rule the app applies to me applies to it.</p></div>
-          <div class="rule"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span class="lab">Routine</span><h4>Nothing reaches a client unchecked</h4><p>I approve the notes and the email text first. The email lands in my drafts, and I send it myself.</p></div>
-          <div class="rule"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="lab">App rule</span><h4>Sent means locked</h4><p>A sent or paid invoice can't be edited or deleted. Taking one back needs an explicit unlock, and every change of state is written to an audit trail.</p></div>
-          <div class="rule"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4v6h6"/><path d="M5 15a8 8 0 1 0 2-8.5L4 10"/></svg></span><span class="lab">Routine + app rule</span><h4>Logged, with undo steps</h4><p>Each wrap-up is logged with the exact steps to reverse it. A mistaken payment is voided with a reason, never deleted.</p></div>
-          <div class="rule"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5c0-1.4 1.1-2 2.5-2s2.5.7 2.5 2-1.2 1.8-2.5 2.2-2.5.9-2.5 2.3 1.1 2 2.5 2 2.5-.6 2.5-2"/></svg></span><span class="lab">App rule</span><h4>Money counted once</h4><p>Card payment notices are accepted only with Stripe's signature, and a repeated notice can't record the same payment twice.</p></div>
-          <div class="rule"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l2 2"/></svg></span><span class="lab">App rule</span><h4>One owner, one network</h4><p>One owner login, with wrong guesses limited. Changes are only accepted from the app's own pages. The app isn't on the public internet, and it's backed up nightly.</p></div>
+          <div class="rule"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><span class="lab">Routine</span><h4 aria-level="3">The same front door</h4><p>For invoices and payments the AI uses the app's own API from my signed-in browser, so every rule the app applies to me applies to it.</p></div>
+          <div class="rule"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span class="lab">Routine</span><h4 aria-level="3">Nothing reaches a client unchecked</h4><p>I approve the notes and the email text first. The email lands in my drafts, and I send it myself.</p></div>
+          <div class="rule"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="lab">App rule</span><h4 aria-level="3">Sent means locked</h4><p>A sent or paid invoice can't be edited or deleted. Taking one back needs an explicit unlock, and every change of state is written to an audit trail.</p></div>
+          <div class="rule"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4v6h6"/><path d="M5 15a8 8 0 1 0 2-8.5L4 10"/></svg></span><span class="lab">Routine + app rule</span><h4 aria-level="3">Logged, with undo steps</h4><p>Each wrap-up is logged with the exact steps to reverse it. A mistaken payment is voided with a reason, never deleted.</p></div>
+          <div class="rule"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5c0-1.4 1.1-2 2.5-2s2.5.7 2.5 2-1.2 1.8-2.5 2.2-2.5.9-2.5 2.3 1.1 2 2.5 2 2.5-.6 2.5-2"/></svg></span><span class="lab">App rule</span><h4 aria-level="3">Money counted once</h4><p>Card payment notices are accepted only with Stripe's signature, and a repeated notice can't record the same payment twice.</p></div>
+          <div class="rule"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l2 2"/></svg></span><span class="lab">App rule</span><h4 aria-level="3">One owner, one network</h4><p>One owner login, with wrong guesses limited. Changes are only accepted from the app's own pages. The app isn't on the public internet, and it's backed up nightly.</p></div>
         </div>
         <p class="sec-note">"App rule" means the app enforces it for anyone, AI or me. "Routine" means it is how every wrap-up is run.</p>
 
@@ -416,7 +425,7 @@
 
 <footer class="foot">
   <div class="wrap">
-    <p>Daryll Gomas · Portland, OR</p>
+    <p>Daryll Gomas · daryllgomas.com · Portland, OR</p>
     <nav><a href="https://github.com/DaryllGomas">GitHub</a><a href="../../resume/">Résumé</a><a href="../../">All projects</a></nav>
   </div>
 </footer>

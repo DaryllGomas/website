@@ -27,7 +27,7 @@
 .doc { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); margin-top: 4rem; }
 .toc { position: sticky; top: 92px; align-self: start; display: flex; flex-direction: column; gap: .15rem; }
 .toc a { font-family: var(--mono); font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); padding: .4rem .6rem; border-left: 1px solid var(--line); transition: color .2s, border-color .2s; }
-.toc a b { color: var(--amber); font-weight: 500; margin-right: .5rem; opacity: .6; }
+.toc a b { color: var(--amber); font-weight: 500; margin-right: .5rem; opacity: .8; }
 .toc a:hover, .toc a.on { color: var(--ink); border-left-color: var(--amber); }
 .toc a.on b { opacity: 1; }
 .sec { padding-bottom: 3.6rem; margin-bottom: 3.6rem; border-bottom: 1px solid var(--line); scroll-margin-top: 84px; }

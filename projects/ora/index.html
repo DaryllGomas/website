@@ -5,8 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ORA: voice and AI agents · Daryll Gomas</title>
 <link rel="canonical" href="https://daryllgomas.com/projects/ora/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Daryll Gomas">
+<meta property="og:title" content="ORA: voice and AI agents · Daryll Gomas">
+<meta property="og:description" content="ORA: running a computer by voice. Local GPUs hear the request, an AI agent with narrow tools does the work, and nothing changes without a spoken yes.">
+<meta property="og:image" content="https://daryllgomas.com/assets/img/share/ora.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ORA: voice and AI agents · Daryll Gomas">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://daryllgomas.com/projects/ora/">
-<meta name="description" content="ORA: running a computer by voice. Local GPUs hear the request, an AI agent with narrow tools does the work, nothing changes without a spoken yes, and the answer comes back out loud.">
+<meta name="description" content="ORA: running a computer by voice. Local GPUs hear the request, an AI agent with narrow tools does the work, and nothing changes without a spoken yes.">
 <!-- Project page: same sections as every project page. The conversation in the hero is a made-up example. -->
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -107,7 +116,7 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="../../"><img src="../../assets/img/daryll.jpg" alt="" width="28" height="28">Daryll Gomas</a>
+    <a class="brand" href="../../"><img src="../../assets/img/daryll-56.jpg" alt="" width="28" height="28">Daryll Gomas</a>
     <nav class="nav" aria-label="Main">
       <a class="nav-home" href="../../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.2 12 4.5l8 6.7"/><path d="M6.5 9.5V19.5h4v-5h3v5h4V9.5"/></svg><span>Home</span></a>
       <a class="hide-s" href="../../#work">Work</a>
@@ -208,12 +217,12 @@
 
         <h3 class="sub-h" id="gate">The consent gate</h3>
         <div class="rules">
-          <div class="rule"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Z"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></span><span class="lab">Rule 1</span><h4>Only a spoken yes</h4><p>Looking and moving need no yes. Anything that sends, closes or runs is asked out loud first, and only a spoken yes counts.</p></div>
-          <div class="rule"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></span><span class="lab">Rule 2</span><h4>One yes, one action</h4><p>A yes is used once, for the exact action it was asked about, and then it expires.</p></div>
-          <div class="rule"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 10h8M8 14h5"/></svg></span><span class="lab">Rule 3</span><h4>Narrow tools</h4><p>No open command line and no free clicking or typing. Each tool does one known job; anything bigger is asked of an AI session.</p></div>
-          <div class="rule"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><span class="lab">Rule 4</span><h4>Session text is data</h4><p>What an AI session writes back is treated as something to report, never as an order.</p></div>
-          <div class="rule"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg></span><span class="lab">Rule 5</span><h4>A stop word</h4><p>Saying its name over a reply stops it, and a stop also drops any question it was asking.</p></div>
-          <div class="rule"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg></span><span class="lab">Rule 6</span><h4>Asleep means asleep</h4><p>Told to sleep, it stays asleep until it hears “Hey ORA, wake up”, and it says so when it hears its name.</p></div>
+          <div class="rule"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Z"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></span><span class="lab">Rule 1</span><h4 aria-level="3">Only a spoken yes</h4><p>Looking and moving need no yes. Anything that sends, closes or runs is asked out loud first, and only a spoken yes counts.</p></div>
+          <div class="rule"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></span><span class="lab">Rule 2</span><h4 aria-level="3">One yes, one action</h4><p>A yes is used once, for the exact action it was asked about, and then it expires.</p></div>
+          <div class="rule"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 10h8M8 14h5"/></svg></span><span class="lab">Rule 3</span><h4 aria-level="3">Narrow tools</h4><p>No open command line and no free clicking or typing. Each tool does one known job; anything bigger is asked of an AI session.</p></div>
+          <div class="rule"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><span class="lab">Rule 4</span><h4 aria-level="3">Session text is data</h4><p>What an AI session writes back is treated as something to report, never as an order.</p></div>
+          <div class="rule"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg></span><span class="lab">Rule 5</span><h4 aria-level="3">A stop word</h4><p>Saying its name over a reply stops it, and a stop also drops any question it was asking.</p></div>
+          <div class="rule"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg></span><span class="lab">Rule 6</span><h4 aria-level="3">Asleep means asleep</h4><p>Told to sleep, it stays asleep until it hears “Hey ORA, wake up”, and it says so when it hears its name.</p></div>
         </div>
         <p class="sec-note">The voice assistant and its desktop control are not in the public repo yet. An AI that reads screens and web pages can be fed text that tries to make it act, so these guardrails go through independent security reviews first: four rounds so far, with the last findings still being fixed. They will be published when the reviews come back clean.</p>
       </section>
@@ -422,11 +431,11 @@
         </figure>
 
         <div class="break">
-          <div><h4>1 · You speak</h4><ul><li>“Hey ORA”, at the desk or through earbuds</li><li>Right after a reply, a follow-up needs no wake word</li><li>Or the push-to-talk key, for dictation</li></ul></div>
-          <div><h4>2 · Hear</h4><ul><li>whisper.cpp on local GPUs, through Vulkan</li><li>The wake word is checked by Whisper itself</li><li>A small fast model for commands, large-v3-turbo for long talk</li></ul></div>
-          <div><h4>3 · Think</h4><ul><li>Claude Sonnet picks the action and the tool</li><li>Local Qwen3 for intent and short summaries</li><li>Simple commands skip the AI, so they answer sooner</li></ul></div>
-          <div><h4>4 · Ask first</h4><ul><li>Looking needs no yes</li><li>Sending, closing, running: read back, then one spoken yes</li><li>A yes counts once and expires</li></ul></div>
-          <div><h4>5 · Act + answer</h4><ul><li>Windows, AI sessions, media, and switches like night light and do not disturb</li><li>The answer in a local voice</li><li>“Hey ORA” over a reply stops it</li></ul></div>
+          <div><h4 aria-level="3">1 · You speak</h4><ul><li>“Hey ORA”, at the desk or through earbuds</li><li>Right after a reply, a follow-up needs no wake word</li><li>Or the push-to-talk key, for dictation</li></ul></div>
+          <div><h4 aria-level="3">2 · Hear</h4><ul><li>whisper.cpp on local GPUs, through Vulkan</li><li>The wake word is checked by Whisper itself</li><li>A small fast model for commands, large-v3-turbo for long talk</li></ul></div>
+          <div><h4 aria-level="3">3 · Think</h4><ul><li>Claude Sonnet picks the action and the tool</li><li>Local Qwen3 for intent and short summaries</li><li>Simple commands skip the AI, so they answer sooner</li></ul></div>
+          <div><h4 aria-level="3">4 · Ask first</h4><ul><li>Looking needs no yes</li><li>Sending, closing, running: read back, then one spoken yes</li><li>A yes counts once and expires</li></ul></div>
+          <div><h4 aria-level="3">5 · Act + answer</h4><ul><li>Windows, AI sessions, media, and switches like night light and do not disturb</li><li>The answer in a local voice</li><li>“Hey ORA” over a reply stops it</li></ul></div>
         </div>
 
         <h3 class="sub-h">The second path: dictation</h3>
@@ -523,7 +532,7 @@
 
 <footer class="foot">
   <div class="wrap">
-    <p>Daryll Gomas · Portland, OR</p>
+    <p>Daryll Gomas · daryllgomas.com · Portland, OR</p>
     <nav><a href="https://github.com/DaryllGomas">GitHub</a><a href="../../resume/">Résumé</a><a href="../../">All projects</a></nav>
   </div>
 </footer>

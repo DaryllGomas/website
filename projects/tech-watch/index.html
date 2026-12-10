@@ -4,12 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tech Watch · Daryll Gomas</title>
-<meta name="description" content="Tech Watch: security and AI news grouped into stories and scored against what we run, beside SENTINEL's daily report of the bugs on our own machines; either becomes a Saturday maintenance task.">
+<meta name="description" content="Tech Watch: security and AI news grouped into stories and scored against what we run, beside the bugs on our own machines; either becomes a Saturday task.">
 <!-- PROJECT PAGE TEMPLATE: every project page keeps the same sections: hero card, 01 problem, 02 what I built,
      03 how it works (diagram + breakdown), 04 tools, 05 proof, 06 how it's tested and run, 07 what I'd do next, 08 skill tags.
      All example data is invented (web-01, db-01, CVE-2099-*). -->
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://daryllgomas.com/projects/tech-watch/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Daryll Gomas">
+<meta property="og:title" content="Tech Watch · Daryll Gomas">
+<meta property="og:description" content="Tech Watch: security and AI news grouped into stories and scored against what we run, beside the bugs on our own machines; either becomes a Saturday task.">
+<meta property="og:image" content="https://daryllgomas.com/assets/img/share/tech-watch.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tech Watch · Daryll Gomas">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://daryllgomas.com/projects/tech-watch/">
 <link rel="stylesheet" href="../../assets/site.css">
 <link rel="stylesheet" href="../../assets/project.css">
@@ -56,7 +65,7 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="../../"><img src="../../assets/img/daryll.jpg" alt="" width="28" height="28">Daryll Gomas</a>
+    <a class="brand" href="../../"><img src="../../assets/img/daryll-56.jpg" alt="" width="28" height="28">Daryll Gomas</a>
     <nav class="nav" aria-label="Main">
       <a class="nav-home" href="../../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.2 12 4.5l8 6.7"/><path d="M6.5 9.5V19.5h4v-5h3v5h4V9.5"/></svg><span>Home</span></a>
       <a class="hide-s" href="../../#work">Work</a>
@@ -89,7 +98,7 @@
         <span class="tw-ex">Example · two ways in, one task board</span>
         <div class="tw-c s">
           <div class="tw-k"><b>1 · A news story</b><span>score 5 of 5</span></div>
-          <h3>Critical flaw in a common TLS library; fix released</h3>
+          <h3 aria-level="2">Critical flaw in a common TLS library; fix released</h3>
           <div class="tw-row"><span>4 articles</span><span>3 sources</span><span class="hot">CVE-2099-9001</span><span>on CISA's exploited list</span></div>
         </div>
         <div class="tw-and">and, beside the news</div>
@@ -296,10 +305,10 @@
           <figcaption>Animated diagram. Dashed = proposed, not built yet.</figcaption>
         </figure>
         <div class="break">
-          <div><h4>Detect</h4><ul><li>22 news sources: security feeds, AI and agent blogs, Hacker News, YouTube</li><li>Status pages of 18 services, and internet outage data</li><li>CISA's list of exploited bugs, NVD and EPSS</li><li>SENTINEL's daily patch report on our machines</li></ul></div>
-          <div><h4>Decide</h4><ul><li>Every new item scored 1 to 5 against a written list of what we run and watch</li><li>Related articles grouped into one story</li><li>Fixes grouped by package and system release, reboots by machine</li></ul></div>
-          <div><h4>Queue</h4><ul><li>The exact task shown first; Enter adds it</li><li>A duplicate check by a marker in the task</li><li>Due next Saturday, on the Tech board</li></ul></div>
-          <div><h4>Fix</h4><ul><li>By hand, at Saturday maintenance</li><li>Proposed: close the task with proof when the patch report no longer lists the bug</li></ul></div>
+          <div><h4 aria-level="3">Detect</h4><ul><li>22 news sources: security feeds, AI and agent blogs, Hacker News, YouTube</li><li>Status pages of 18 services, and internet outage data</li><li>CISA's list of exploited bugs, NVD and EPSS</li><li>SENTINEL's daily patch report on our machines</li></ul></div>
+          <div><h4 aria-level="3">Decide</h4><ul><li>Every new item scored 1 to 5 against a written list of what we run and watch</li><li>Related articles grouped into one story</li><li>Fixes grouped by package and system release, reboots by machine</li></ul></div>
+          <div><h4 aria-level="3">Queue</h4><ul><li>The exact task shown first; Enter adds it</li><li>A duplicate check by a marker in the task</li><li>Due next Saturday, on the Tech board</li></ul></div>
+          <div><h4 aria-level="3">Fix</h4><ul><li>By hand, at Saturday maintenance</li><li>Proposed: close the task with proof when the patch report no longer lists the bug</li></ul></div>
         </div>
       </section>
 
@@ -374,7 +383,7 @@
 
 <footer class="foot">
   <div class="wrap">
-    <p>Daryll Gomas · Portland, OR</p>
+    <p>Daryll Gomas · daryllgomas.com · Portland, OR</p>
     <nav><a href="https://github.com/DaryllGomas">GitHub</a><a href="../../resume/">Résumé</a><a href="../../">All projects</a></nav>
   </div>
 </footer>

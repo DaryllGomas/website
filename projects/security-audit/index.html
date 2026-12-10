@@ -4,10 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Security audit · Daryll Gomas</title>
-<meta name="description" content="A read-only security sweep (Linux or Windows) that ends in a report an owner can read: a verdict, every finding ranked, and a numbered fix for each. Sample report for a fictional dental office.">
+<meta name="description" content="A read-only security sweep (Linux or Windows) that ends in a report an owner can read: a verdict, every finding ranked, and a numbered fix for each.">
 <!-- Project page: same sections as every project page. The sample report and its crops are for a fictional business. -->
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://daryllgomas.com/projects/security-audit/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Daryll Gomas">
+<meta property="og:title" content="Security audit · Daryll Gomas">
+<meta property="og:description" content="A read-only security sweep (Linux or Windows) that ends in a report an owner can read: a verdict, every finding ranked, and a numbered fix for each.">
+<meta property="og:image" content="https://daryllgomas.com/assets/img/share/security-audit.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Security audit · Daryll Gomas">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://daryllgomas.com/projects/security-audit/">
 <link rel="stylesheet" href="../../assets/site.css">
 <link rel="stylesheet" href="../../assets/project.css">
@@ -90,7 +99,7 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="../../"><img src="../../assets/img/daryll.jpg" alt="" width="28" height="28">Daryll Gomas</a>
+    <a class="brand" href="../../"><img src="../../assets/img/daryll-56.jpg" alt="" width="28" height="28">Daryll Gomas</a>
     <nav class="nav" aria-label="Main">
       <a class="nav-home" href="../../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.2 12 4.5l8 6.7"/><path d="M6.5 9.5V19.5h4v-5h3v5h4V9.5"/></svg><span>Home</span></a>
       <a class="hide-s" href="../../#work">Work</a>
@@ -372,10 +381,10 @@
         <p class="cov-note">The Linux sweep is a port of the Windows sweep's network checks. The Windows endpoint checks stay in the PowerShell version for now.</p>
 
         <div class="break">
-          <div><h4>2 · Score</h4><ul><li>Every finding gets a severity and an ID</li><li>Sorted worst first</li><li>Critical: fix today. High: this week. Medium: this month.</li></ul></div>
-          <div><h4>3 · Save</h4><ul><li>One JSON run file: findings, counts, evidence</li><li>Never overwritten: each run keeps its own file</li><li>What couldn't be checked is listed, not hidden</li></ul></div>
-          <div><h4>4 · Report</h4><ul><li>Each finding ID maps to a numbered fix and its action</li><li>One self-contained HTML file: no outside requests</li><li>Refuses to overwrite an earlier report</li></ul></div>
-          <div><h4>5 · Fix &amp; re-scan</h4><ul><li>Fixes follow numbered procedures, each with its own check</li><li>Next run compared with the last: fixed, still open, or can't check</li><li>Plus a then-to-now scoreboard and what's new</li></ul></div>
+          <div><h4 aria-level="3">2 · Score</h4><ul><li>Every finding gets a severity and an ID</li><li>Sorted worst first</li><li>Critical: fix today. High: this week. Medium: this month.</li></ul></div>
+          <div><h4 aria-level="3">3 · Save</h4><ul><li>One JSON run file: findings, counts, evidence</li><li>Never overwritten: each run keeps its own file</li><li>What couldn't be checked is listed, not hidden</li></ul></div>
+          <div><h4 aria-level="3">4 · Report</h4><ul><li>Each finding ID maps to a numbered fix and its action</li><li>One self-contained HTML file: no outside requests</li><li>Refuses to overwrite an earlier report</li></ul></div>
+          <div><h4 aria-level="3">5 · Fix &amp; re-scan</h4><ul><li>Fixes follow numbered procedures, each with its own check</li><li>Next run compared with the last: fixed, still open, or can't check</li><li>Plus a then-to-now scoreboard and what's new</li></ul></div>
         </div>
 
         <h3 class="cov-h">The verdict is a rule, not a judgment call</h3>
@@ -472,7 +481,7 @@
 
 <footer class="foot">
   <div class="wrap">
-    <p>Daryll Gomas · Portland, OR</p>
+    <p>Daryll Gomas · daryllgomas.com · Portland, OR</p>
     <nav><a href="https://github.com/DaryllGomas">GitHub</a><a href="../../resume/">Résumé</a><a href="../../">All projects</a></nav>
   </div>
 </footer>

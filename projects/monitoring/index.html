@@ -9,6 +9,15 @@
      03 how it works (diagram + breakdown), 04 tools, 05 proof, 06 how it's tested and run, 07 what I'd do next, 08 skill tags. -->
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://daryllgomas.com/projects/monitoring/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Daryll Gomas">
+<meta property="og:title" content="SENTINEL: monitoring · Daryll Gomas">
+<meta property="og:description" content="SENTINEL, a low-power monitoring appliance: 18 hosts and 29 services watched, raw alerts turned into one incident with the evidence attached.">
+<meta property="og:image" content="https://daryllgomas.com/assets/img/share/monitoring.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SENTINEL: monitoring · Daryll Gomas">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://daryllgomas.com/projects/monitoring/">
 <link rel="stylesheet" href="../../assets/site.css">
 <link rel="stylesheet" href="../../assets/project.css">
@@ -18,7 +27,7 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="../../"><img src="../../assets/img/daryll.jpg" alt="" width="28" height="28">Daryll Gomas</a>
+    <a class="brand" href="../../"><img src="../../assets/img/daryll-56.jpg" alt="" width="28" height="28">Daryll Gomas</a>
     <nav class="nav" aria-label="Main">
       <a class="nav-home" href="../../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.2 12 4.5l8 6.7"/><path d="M6.5 9.5V19.5h4v-5h3v5h4V9.5"/></svg><span>Home</span></a>
       <a class="hide-s" href="../../#work">Work</a>
@@ -52,7 +61,7 @@
           <span class="inc-ex">Example alert</span>
           <div class="inc-top"><span class="inc-app"><i></i>SENTINEL · incident</span><span class="inc-open">3m open</span></div>
           <div class="inc-h"><span class="sev crit">Critical</span><span class="conf">Confidence: high</span></div>
-          <h3>Virtualization host is down. 4 machines affected.</h3>
+          <h3 aria-level="2">Virtualization host is down. 4 machines affected.</h3>
           <p class="inc-story">Virtualization host stopped answering at 10:14 AM. Market-data VM, Automation VM, Development VM and Windows VM depend on it, so they went down with it. The rest of the network is fine.</p>
           <div class="inc-aff" aria-label="Affected"><span>Market-data VM</span><span>Automation VM</span><span>Development VM</span><span>Windows VM</span></div>
           <div class="inc-ev">
@@ -339,10 +348,10 @@
           <figcaption>Animated diagram. Machines are shown by role: no names, addresses or accounts.</figcaption>
         </figure>
         <div class="break">
-          <div><h4>Watches</h4><ul><li>Servers and VMs: CPU, memory, disks</li><li>Gateway, switch and Wi-Fi access points</li><li>Every service: is it up, and is it right?</li><li>The internet link</li><li>Logins, accounts and file changes</li></ul></div>
-          <div><h4>Listens</h4><ul><li>Metrics over time (Prometheus)</li><li>Network flow and SNMP: who talks to whom</li><li>Disk health and service probes, inside and by public name</li><li>Searchable log history (Loki)</li></ul></div>
-          <div><h4>Decides</h4><ul><li>Alert rules for every machine, service and the internet link</li><li>Raw alerts become one incident</li><li>The evidence is attached to it</li></ul></div>
-          <div><h4>Delivers</h4><ul><li>One clear alert, with evidence, to my phone</li><li>Silence, when all is well</li></ul></div>
+          <div><h4 aria-level="3">Watches</h4><ul><li>Servers and VMs: CPU, memory, disks</li><li>Gateway, switch and Wi-Fi access points</li><li>Every service: is it up, and is it right?</li><li>The internet link</li><li>Logins, accounts and file changes</li></ul></div>
+          <div><h4 aria-level="3">Listens</h4><ul><li>Metrics over time (Prometheus)</li><li>Network flow and SNMP: who talks to whom</li><li>Disk health and service probes, inside and by public name</li><li>Searchable log history (Loki)</li></ul></div>
+          <div><h4 aria-level="3">Decides</h4><ul><li>Alert rules for every machine, service and the internet link</li><li>Raw alerts become one incident</li><li>The evidence is attached to it</li></ul></div>
+          <div><h4 aria-level="3">Delivers</h4><ul><li>One clear alert, with evidence, to my phone</li><li>Silence, when all is well</li></ul></div>
         </div>
       </section>
 
@@ -470,7 +479,7 @@
 
 <footer class="foot">
   <div class="wrap">
-    <p>Daryll Gomas · Portland, OR</p>
+    <p>Daryll Gomas · daryllgomas.com · Portland, OR</p>
     <nav><a href="https://github.com/DaryllGomas">GitHub</a><a href="../../resume/">Résumé</a><a href="../../">All projects</a></nav>
   </div>
 </footer>

@@ -4,10 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Heimdall: remote support · Daryll Gomas</title>
-<meta name="description" content="Heimdall: remote support built on open-source RustDesk, then locked down: a hardened server, approval codes, passkey sign-in, no port forwarding and a log of every connection.">
+<meta name="description" content="Heimdall: remote support built on open-source RustDesk, then locked down: a hardened server, approval codes, passkey sign-in and a log of every connection.">
 <!-- Project page: same sections as every project page. The approval card in the hero is an invented example. -->
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://daryllgomas.com/projects/heimdall/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Daryll Gomas">
+<meta property="og:title" content="Heimdall: remote support · Daryll Gomas">
+<meta property="og:description" content="Heimdall: remote support built on open-source RustDesk, then locked down: a hardened server, approval codes, passkey sign-in and a log of every connection.">
+<meta property="og:image" content="https://daryllgomas.com/assets/img/share/heimdall.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Heimdall: remote support · Daryll Gomas">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://daryllgomas.com/projects/heimdall/">
 <link rel="stylesheet" href="../../assets/site.css">
 <link rel="stylesheet" href="../../assets/project.css">
@@ -57,7 +66,7 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="../../"><img src="../../assets/img/daryll.jpg" alt="" width="28" height="28">Daryll Gomas</a>
+    <a class="brand" href="../../"><img src="../../assets/img/daryll-56.jpg" alt="" width="28" height="28">Daryll Gomas</a>
     <nav class="nav" aria-label="Main">
       <a class="nav-home" href="../../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.2 12 4.5l8 6.7"/><path d="M6.5 9.5V19.5h4v-5h3v5h4V9.5"/></svg><span>Home</span></a>
       <a class="hide-s" href="../../#work">Work</a>
@@ -95,7 +104,7 @@
           <div class="ap-body">
             <div class="ap-who">
               <span class="pc" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>
-              <div><h3>Front desk PC</h3><small>Checked in just now · link used once</small></div>
+              <div><h3 aria-level="2">Front desk PC</h3><small>Checked in just now · link used once</small></div>
               <span class="pill me">Waiting</span>
             </div>
             <div>
@@ -321,10 +330,10 @@
         </figure>
 
         <div class="break">
-          <div><h4>1 · Client PC</h4><ul><li>Official, signed RustDesk app</li><li>Connects outward only, over an encrypted WebSocket</li><li>No port forwarding needed on the client's router</li></ul></div>
-          <div><h4>2 · One door</h4><ul><li>A Cloudflare Tunnel, started from inside</li><li>Exposes a short list of paths; everything else is refused</li><li>No ports opened on the home router</li></ul></div>
-          <div><h4>3 · Server</h4><ul><li>Hardened RustDesk server: allowlist, pinning, limits</li><li>Heimdall console: invites, approvals, removal</li><li>Its own firewall blocks everything else, in and out</li></ul></div>
-          <div><h4>4 · My side</h4><ul><li>Console behind a passkey</li><li>Invoicing app: Add a PC, Connect</li><li>An alert on every session request, and a 12-month connection log</li></ul></div>
+          <div><h4 aria-level="3">1 · Client PC</h4><ul><li>Official, signed RustDesk app</li><li>Connects outward only, over an encrypted WebSocket</li><li>No port forwarding needed on the client's router</li></ul></div>
+          <div><h4 aria-level="3">2 · One door</h4><ul><li>A Cloudflare Tunnel, started from inside</li><li>Exposes a short list of paths; everything else is refused</li><li>No ports opened on the home router</li></ul></div>
+          <div><h4 aria-level="3">3 · Server</h4><ul><li>Hardened RustDesk server: allowlist, pinning, limits</li><li>Heimdall console: invites, approvals, removal</li><li>Its own firewall blocks everything else, in and out</li></ul></div>
+          <div><h4 aria-level="3">4 · My side</h4><ul><li>Console behind a passkey</li><li>Invoicing app: Add a PC, Connect</li><li>An alert on every session request, and a 12-month connection log</li></ul></div>
         </div>
 
         <h3 class="sub-h">Adding a PC, step by step</h3>
@@ -342,9 +351,9 @@
 
         <h3 class="sub-h" id="locks">How access is locked down</h3>
         <div class="rules">
-          <div class="rule"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="lab">Lock 1 · adding a PC</span><h4>A code only the client sees</h4><p>No PC joins until the client reads me the 7-digit code from their own screen. A stranger's machine doesn't get that approval.</p></div>
-          <div class="rule"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l2 2"/></svg></span><span class="lab">Lock 2 · the console</span><h4>A passkey, not a password</h4><p>Approving and removing PCs sit behind my passkey. The console has no password to phish, guess or reuse.</p></div>
-          <div class="rule"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8.5 7 10 4-1.5 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="lab">Lock 3 · every session</span><h4>The client says yes</h4><p>Every session needs the client to click Accept on their own screen, unless they chose to set up unattended access with a password. Either way, an alert fires and the connection is logged.</p></div>
+          <div class="rule"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="lab">Lock 1 · adding a PC</span><h4 aria-level="3">A code only the client sees</h4><p>No PC joins until the client reads me the 7-digit code from their own screen. A stranger's machine doesn't get that approval.</p></div>
+          <div class="rule"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l2 2"/></svg></span><span class="lab">Lock 2 · the console</span><h4 aria-level="3">A passkey, not a password</h4><p>Approving and removing PCs sit behind my passkey. The console has no password to phish, guess or reuse.</p></div>
+          <div class="rule"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8.5 7 10 4-1.5 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="lab">Lock 3 · every session</span><h4 aria-level="3">The client says yes</h4><p>Every session needs the client to click Accept on their own screen, unless they chose to set up unattended access with a password. Either way, an alert fires and the connection is logged.</p></div>
         </div>
 
         <h3 class="sub-h">Walls inside walls</h3>
@@ -444,7 +453,7 @@
 
 <footer class="foot">
   <div class="wrap">
-    <p>Daryll Gomas · Portland, OR</p>
+    <p>Daryll Gomas · daryllgomas.com · Portland, OR</p>
     <nav><a href="https://github.com/DaryllGomas">GitHub</a><a href="../../resume/">Résumé</a><a href="../../">All projects</a></nav>
   </div>
 </footer>

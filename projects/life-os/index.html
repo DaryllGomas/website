@@ -5,8 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Life OS: Life Control · Daryll Gomas</title>
 <link rel="canonical" href="https://daryllgomas.com/projects/life-os/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Daryll Gomas">
+<meta property="og:title" content="Life OS: Life Control · Daryll Gomas">
+<meta property="og:description" content="Life OS: one control plane for life and business: six boards, narrow doors for AI agents, and a database that refuses to mark a task done without evidence.">
+<meta property="og:image" content="https://daryllgomas.com/assets/img/share/life-os.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Life OS: Life Control · Daryll Gomas">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://daryllgomas.com/projects/life-os/">
-<meta name="description" content="Life OS: one control plane for life and business, with six separate boards, narrow doors for AI agents, and a database that refuses to mark a task done without evidence.">
+<meta name="description" content="Life OS: one control plane for life and business: six boards, narrow doors for AI agents, and a database that refuses to mark a task done without evidence.">
 <!-- Project page: same sections as every project page. Every task shown here is a made-up example. -->
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -187,7 +196,7 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="../../"><img src="../../assets/img/daryll.jpg" alt="" width="28" height="28">Daryll Gomas</a>
+    <a class="brand" href="../../"><img src="../../assets/img/daryll-56.jpg" alt="" width="28" height="28">Daryll Gomas</a>
     <nav class="nav" aria-label="Main">
       <a class="nav-home" href="../../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.2 12 4.5l8 6.7"/><path d="M6.5 9.5V19.5h4v-5h3v5h4V9.5"/></svg><span>Home</span></a>
       <a class="hide-s" href="../../#work">Work</a>
@@ -226,14 +235,14 @@
           <div class="lc-body">
             <div class="lc-now">
               <div class="lab"><span>Now</span><span>one thing</span></div>
-              <h3>Renew the domain</h3>
+              <h3 aria-level="2">Renew the domain</h3>
               <dl><dt>Next</dt><dd>Pay the renewal on the registrar's site</dd><dt>Done when</dt><dd>The receipt is saved</dd></dl>
             </div>
             <div class="lc-cols">
-              <div class="lc-col"><h4>Sends <b>1</b></h4><div class="lc-it">Send invoice 12<small>preview, then send</small></div></div>
-              <div class="lc-col"><h4>Decide <b>1</b></h4><div class="lc-it">Keep the old monitor?<div class="yn"><i>Yes</i><i>No</i></div></div></div>
-              <div class="lc-col"><h4>Next <b>2</b></h4><div class="lc-it">Book the dentist</div><div class="lc-it">Back up the photos</div></div>
-              <div class="lc-col"><h4>Waiting <b>1</b></h4><div class="lc-it">Quote from the printer<small>since Tue</small></div></div>
+              <div class="lc-col"><h4 aria-level="3">Sends <b>1</b></h4><div class="lc-it">Send invoice 12<small>preview, then send</small></div></div>
+              <div class="lc-col"><h4 aria-level="3">Decide <b>1</b></h4><div class="lc-it">Keep the old monitor?<div class="yn"><i>Yes</i><i>No</i></div></div></div>
+              <div class="lc-col"><h4 aria-level="3">Next <b>2</b></h4><div class="lc-it">Book the dentist</div><div class="lc-it">Back up the photos</div></div>
+              <div class="lc-col"><h4 aria-level="3">Waiting <b>1</b></h4><div class="lc-it">Quote from the printer<small>since Tue</small></div></div>
             </div>
             <div class="lc-done"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg></span><span>Done today: <b>Pay the water bill</b></span><em>evidence: receipt saved</em></div>
           </div>
@@ -486,11 +495,11 @@
         </figure>
 
         <div class="break">
-          <div><h4>1 · Ask</h4><ul><li>Me, on the page: quick add or the task panel</li><li>An AI session, through the CLI</li><li>Hermes, through its eight tools</li><li>The household bot: its own short list of routes</li></ul></div>
-          <div><h4>2 · Doors</h4><ul><li>The CLI names a board on every change; a mismatch is refused</li><li>The CLI refuses a task with no next action or no done-when</li><li>No SQL, no shell: predefined routes only</li></ul></div>
-          <div><h4>3 · Work</h4><ul><li>FastAPI on SQLite, plus a separate AI runner</li><li>One NOW, then sends, decisions, next, waiting</li><li>Normal task actions are recorded as events</li></ul></div>
-          <div><h4>4 · Close</h4><ul><li>Done needs evidence, or the server answers 400</li><li>A database CHECK backs it up</li><li>Defer needs a date and a reason; blocked needs a reason</li></ul></div>
-          <div><h4>5 · Keep</h4><ul><li>No delete or archive in the CLI or the task bridge</li><li>A task with a recorded send is never deleted</li><li>Reopening clears the evidence; nightly backup keeps 14</li></ul></div>
+          <div><h4 aria-level="3">1 · Ask</h4><ul><li>Me, on the page: quick add or the task panel</li><li>An AI session, through the CLI</li><li>Hermes, through its eight tools</li><li>The household bot: its own short list of routes</li></ul></div>
+          <div><h4 aria-level="3">2 · Doors</h4><ul><li>The CLI names a board on every change; a mismatch is refused</li><li>The CLI refuses a task with no next action or no done-when</li><li>No SQL, no shell: predefined routes only</li></ul></div>
+          <div><h4 aria-level="3">3 · Work</h4><ul><li>FastAPI on SQLite, plus a separate AI runner</li><li>One NOW, then sends, decisions, next, waiting</li><li>Normal task actions are recorded as events</li></ul></div>
+          <div><h4 aria-level="3">4 · Close</h4><ul><li>Done needs evidence, or the server answers 400</li><li>A database CHECK backs it up</li><li>Defer needs a date and a reason; blocked needs a reason</li></ul></div>
+          <div><h4 aria-level="3">5 · Keep</h4><ul><li>No delete or archive in the CLI or the task bridge</li><li>A task with a recorded send is never deleted</li><li>Reopening clears the evidence; nightly backup keeps 14</li></ul></div>
         </div>
 
         <h3 class="sub-h" id="hermes">How Hermes plugs in</h3>
@@ -511,9 +520,9 @@
             <div class="hz-box core"><b>Life OS</b><span>The tools target the Life board; the server checks the board on each change.</span></div>
           </div>
           <div class="hz-rules">
-            <div><h4>What the bridge can't do</h4><p>No SQL, no shell, no routes of the caller's choosing: the tools use predefined Life OS routes. Who it acts as comes from its settings, not from the model. A real email needs a matching preview token, valid for 15 minutes.</p></div>
-            <div><h4>Chat, the other way</h4><p>Built 5 Oct 2026: chat with Hermes inside Life Control, picking the model per message (Claude, Grok, GPT or local Qwen). The original chat service is retired and its replacement is not set up, so the panel stays hidden.</p><span class="st">Hidden by default since 29 Oct</span></div>
-            <div><h4>Same agent, other walls</h4><p>The Slack household bot is Hermes in its own profile, held to household routes by Life OS. A private profile's credential is limited to 13 allowlist patterns; everything else answers 403, and its decisions need a one-time confirm token.</p><span class="st">Private profile: manual start</span></div>
+            <div><h4 aria-level="3">What the bridge can't do</h4><p>No SQL, no shell, no routes of the caller's choosing: the tools use predefined Life OS routes. Who it acts as comes from its settings, not from the model. A real email needs a matching preview token, valid for 15 minutes.</p></div>
+            <div><h4 aria-level="3">Chat, the other way</h4><p>Built 5 Oct 2026: chat with Hermes inside Life Control, picking the model per message (Claude, Grok, GPT or local Qwen). The original chat service is retired and its replacement is not set up, so the panel stays hidden.</p><span class="st">Hidden by default since 29 Oct</span></div>
+            <div><h4 aria-level="3">Same agent, other walls</h4><p>The Slack household bot is Hermes in its own profile, held to household routes by Life OS. A private profile's credential is limited to 13 allowlist patterns; everything else answers 403, and its decisions need a one-time confirm token.</p><span class="st">Private profile: manual start</span></div>
           </div>
           <div class="hz-watt">
             <span class="w"><s>208</s><span class="to">→</span>54 <small>WATTS · 3 GPUS</small></span>
@@ -601,7 +610,7 @@
 
 <footer class="foot">
   <div class="wrap">
-    <p>Daryll Gomas · Portland, OR</p>
+    <p>Daryll Gomas · daryllgomas.com · Portland, OR</p>
     <nav><a href="https://github.com/DaryllGomas">GitHub</a><a href="../../resume/">Résumé</a><a href="../../">All projects</a></nav>
   </div>
 </footer>

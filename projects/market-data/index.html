@@ -5,8 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Market data platform · Daryll Gomas</title>
 <link rel="canonical" href="https://daryllgomas.com/projects/market-data/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Daryll Gomas">
+<meta property="og:title" content="Market data platform · Daryll Gomas">
+<meta property="og:description" content="A personal market-data platform on two home servers: collectors, options analytics and dashboards, with every signal graded against what happened next.">
+<meta property="og:image" content="https://daryllgomas.com/assets/img/share/market-data.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Market data platform · Daryll Gomas">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://daryllgomas.com/projects/market-data/">
-<meta name="description" content="A personal market-data platform on two home servers: collectors, time-series stores, options analytics and dashboards, with every signal graded against what happened next and tested against chance.">
+<meta name="description" content="A personal market-data platform on two home servers: collectors, options analytics and dashboards, with every signal graded against what happened next.">
 <!-- Project page: same sections as every project page. The desk in the hero is drawn; its rules, levels and verdicts are invented. -->
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -124,7 +133,7 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="../../"><img src="../../assets/img/daryll.jpg" alt="" width="28" height="28">Daryll Gomas</a>
+    <a class="brand" href="../../"><img src="../../assets/img/daryll-56.jpg" alt="" width="28" height="28">Daryll Gomas</a>
     <nav class="nav" aria-label="Main">
       <a class="nav-home" href="../../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.2 12 4.5l8 6.7"/><path d="M6.5 9.5V19.5h4v-5h3v5h4V9.5"/></svg><span>Home</span></a>
       <a class="hide-s" href="../../#work">Work</a>
@@ -247,12 +256,12 @@
 
         <h3 class="sub-h" id="rules">The trust rules</h3>
         <div class="rules">
-          <div class="rule"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M9 12h6" stroke-dasharray="2 2"/></svg></span><span class="lab">Rule 1</span><h4>Missing stays missing</h4><p>A minute with no price stays empty. Every minute is labelled complete, sparse, stale or gap, and every gap is logged.</p></div>
-          <div class="rule"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg></span><span class="lab">Rule 2</span><h4>No hindsight</h4><p>A test only uses what was known at the time. Entries come at the next bar's open, never the bar that fired the signal.</p></div>
-          <div class="rule"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16M7 15l3-4 3 2 4-6"/></svg></span><span class="lab">Rule 3</span><h4>Beat chance, not zero</h4><p>Every rule is compared with random entries from the same symbols, period, hold and market regime.</p></div>
-          <div class="rule"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M8 8h6a2 2 0 0 1 0 4h-4a2 2 0 0 0 0 4h6"/></svg></span><span class="lab">Rule 4</span><h4>Costs count</h4><p>Trading costs, set by how liquid each symbol is, come off before anything is compared.</p></div>
-          <div class="rule"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><path d="m14 16.5 2 2 4-4"/></svg></span><span class="lab">Rule 5</span><h4>Many tries, one correction</h4><p>Test thousands of rules and some pass by luck. A false-discovery correction accounts for every try, not just the winners.</p></div>
-          <div class="rule"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></span><span class="lab">Rule 6</span><h4>Grade every call</h4><p>Every signal is scored as it resolves, so it earns trust by its record, not by the confidence printed next to it.</p></div>
+          <div class="rule"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M9 12h6" stroke-dasharray="2 2"/></svg></span><span class="lab">Rule 1</span><h4 aria-level="3">Missing stays missing</h4><p>A minute with no price stays empty. Every minute is labelled complete, sparse, stale or gap, and every gap is logged.</p></div>
+          <div class="rule"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg></span><span class="lab">Rule 2</span><h4 aria-level="3">No hindsight</h4><p>A test only uses what was known at the time. Entries come at the next bar's open, never the bar that fired the signal.</p></div>
+          <div class="rule"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16M7 15l3-4 3 2 4-6"/></svg></span><span class="lab">Rule 3</span><h4 aria-level="3">Beat chance, not zero</h4><p>Every rule is compared with random entries from the same symbols, period, hold and market regime.</p></div>
+          <div class="rule"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M8 8h6a2 2 0 0 1 0 4h-4a2 2 0 0 0 0 4h6"/></svg></span><span class="lab">Rule 4</span><h4 aria-level="3">Costs count</h4><p>Trading costs, set by how liquid each symbol is, come off before anything is compared.</p></div>
+          <div class="rule"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><path d="m14 16.5 2 2 4-4"/></svg></span><span class="lab">Rule 5</span><h4 aria-level="3">Many tries, one correction</h4><p>Test thousands of rules and some pass by luck. A false-discovery correction accounts for every try, not just the winners.</p></div>
+          <div class="rule"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></span><span class="lab">Rule 6</span><h4 aria-level="3">Grade every call</h4><p>Every signal is scored as it resolves, so it earns trust by its record, not by the confidence printed next to it.</p></div>
         </div>
         <p class="sec-note">Personal research: not advice, and not for sale. This page shows how the platform works, not positions, balances or results, and the market data itself stays private.</p>
       </section>
@@ -486,11 +495,11 @@
         </figure>
 
         <div class="break">
-          <div><h4>1 · Collect</h4><ul><li>One brokerage stream, shared on the network</li><li>Scheduled collectors on New York market time</li><li>News, social posts, transcripts and event odds</li></ul></div>
-          <div><h4>2 · Store</h4><ul><li>SQLite stores, one per job</li><li>Every minute labelled: complete, sparse, stale or gap</li><li>Missing prices stay empty</li></ul></div>
-          <div><h4>3 · Compute</h4><ul><li>Options levels and flow</li><li>A regime score from weighted parts</li><li>Scanners every few minutes in market hours</li></ul></div>
-          <div><h4>4 · Grade</h4><ul><li>What happened 1, 5 and 20 trading days later</li><li>Measured against the index</li><li>Per signal type and per source</li></ul></div>
-          <div><h4>5 · Show</h4><ul><li>70+ live dashboard screens</li><li>A React options app and a terminal desk</li><li>Alerts through one gate</li></ul></div>
+          <div><h4 aria-level="3">1 · Collect</h4><ul><li>One brokerage stream, shared on the network</li><li>Scheduled collectors on New York market time</li><li>News, social posts, transcripts and event odds</li></ul></div>
+          <div><h4 aria-level="3">2 · Store</h4><ul><li>SQLite stores, one per job</li><li>Every minute labelled: complete, sparse, stale or gap</li><li>Missing prices stay empty</li></ul></div>
+          <div><h4 aria-level="3">3 · Compute</h4><ul><li>Options levels and flow</li><li>A regime score from weighted parts</li><li>Scanners every few minutes in market hours</li></ul></div>
+          <div><h4 aria-level="3">4 · Grade</h4><ul><li>What happened 1, 5 and 20 trading days later</li><li>Measured against the index</li><li>Per signal type and per source</li></ul></div>
+          <div><h4 aria-level="3">5 · Show</h4><ul><li>70+ live dashboard screens</li><li>A React options app and a terminal desk</li><li>Alerts through one gate</li></ul></div>
         </div>
 
         <h3 class="sub-h">The second path: testing every signal against chance</h3>
@@ -589,7 +598,7 @@
 
 <footer class="foot">
   <div class="wrap">
-    <p>Daryll Gomas · Portland, OR</p>
+    <p>Daryll Gomas · daryllgomas.com · Portland, OR</p>
     <nav><a href="https://github.com/DaryllGomas">GitHub</a><a href="../../resume/">Résumé</a><a href="../../">All projects</a></nav>
   </div>
 </footer>
