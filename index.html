@@ -263,7 +263,7 @@
   .tl span { display: block; font-size: .78rem; color: var(--ink-faint); line-height: 1.4; }
   @media (max-width: 900px) {
     .tl { grid-template-columns: 1fr; border-top: 0; border-left: 1px solid var(--line-2); margin-left: 4px; }
-    .tl { row-gap: 0; }
+    .tl { row-gap: 0; display: flex; flex-direction: column-reverse; }
     .tl li { padding: 0 0 1.2rem 1.3rem; border-top: 0; }
     .tl li::before { top: 4px; left: -4px; }
   }
@@ -776,14 +776,14 @@
         <a class="btn ghost" href="resume/">Full résumé <span class="arrow">→</span></a>
       </div>
       <ol class="tl rv">
-        <li class="now"><span class="yr">2025 – now</span><b>BigPic Solutions</b><span>AI systems &amp; automation engineer (founder)</span></li>
-        <li><span class="yr">2023 – 2025</span><b>MacForce</b><span>Senior Engineer: Microsoft 365, Entra ID, Apple &amp; Windows fleets</span></li>
-        <li><span class="yr">2020 – 2023</span><b>BigPic Solutions</b><span>IT Consultant, Portland</span></li>
-        <li><span class="yr">2018 – 2020</span><b>DenTech LLC</b><span>IT Field Technician: medical &amp; dental (HIPAA)</span></li>
-        <li><span class="yr">2015 – 2018</span><b>BigPic Solutions</b><span>Founded the practice, Buffalo</span></li>
-        <li><span class="yr">2013 – 2014</span><b>Felines Pride</b><span>Vice President of Operations, Buffalo</span></li>
-        <li><span class="yr">2012 – 2013</span><b>TransWorld Network</b><span>NOC Technician, ISP</span></li>
         <li><span class="yr">2001 – 2012</span><b>Earlier</b><span>Knight Enterprises, Field Services Engineer · Time Warner Cable, Support Specialist L3</span></li>
+        <li><span class="yr">2012 – 2013</span><b>TransWorld Network</b><span>NOC Technician, ISP</span></li>
+        <li><span class="yr">2013 – 2014</span><b>Felines Pride</b><span>Vice President of Operations, Buffalo</span></li>
+        <li><span class="yr">2015 – 2018</span><b>BigPic Solutions</b><span>Founded the practice, Buffalo</span></li>
+        <li><span class="yr">2018 – 2020</span><b>DenTech LLC</b><span>IT Field Technician: medical &amp; dental (HIPAA)</span></li>
+        <li><span class="yr">2020 – 2023</span><b>BigPic Solutions</b><span>IT Consultant, Portland</span></li>
+        <li><span class="yr">2023 – 2025</span><b>MacForce</b><span>Senior Engineer: Microsoft 365, Entra ID, Apple &amp; Windows fleets</span></li>
+        <li class="now"><span class="yr">2025 – now</span><b>BigPic Solutions</b><span>AI systems &amp; automation engineer (founder)</span></li>
       </ol>
     </div>
   </section>
