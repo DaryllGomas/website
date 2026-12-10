@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tech Watch · Daryll Gomas</title>
-<meta name="description" content="Tech Watch: security and AI news grouped into stories and scored against what we run, beside the bugs on our own machines; either becomes a Saturday task.">
+<meta name="description" content="Tech Watch: security and AI news grouped into stories and scored against what I run, beside the bugs on my own machines. Either becomes a weekly to-do.">
 <!-- PROJECT PAGE TEMPLATE: every project page keeps the same sections: hero card, 01 problem, 02 what I built,
      03 how it works (diagram + breakdown), 04 tools, 05 proof, 06 how it's tested and run, 07 what I'd do next, 08 skill tags.
      All example data is invented (web-01, db-01, CVE-2099-*). -->
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Daryll Gomas">
 <meta property="og:title" content="Tech Watch · Daryll Gomas">
-<meta property="og:description" content="Tech Watch: security and AI news grouped into stories and scored against what we run, beside the bugs on our own machines; either becomes a Saturday task.">
+<meta property="og:description" content="Tech Watch: security and AI news grouped into stories and scored against what I run, beside the bugs on my own machines. Either becomes a weekly to-do.">
 <meta property="og:image" content="https://daryllgomas.com/assets/img/share/tech-watch.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="../../assets/site.css">
 <link rel="stylesheet" href="../../assets/project.css">
 <style>
-/* Hero picture: one bug, three steps. Story → On our machines → Tech board. */
+/* Hero picture: one bug, three steps. Story → On my machines → Tech board. */
 .tw { position: relative; margin: 0; display: grid; gap: .55rem; }
 .tw::before { content: ""; position: absolute; inset: 6% -4% -6% 10%; border-radius: 30px; pointer-events: none; filter: blur(42px);
   background: radial-gradient(60% 60% at 70% 40%, rgba(143,168,232,.18), transparent 70%), radial-gradient(50% 50% at 30% 80%, rgba(127,212,154,.14), transparent 70%); }
@@ -89,8 +89,9 @@
       <div>
         <span class="status"><i></i>Running · private</span>
         <h1>Tech Watch</h1>
-        <p class="tagline">The news that matters, and the fixes our machines need.</p>
-        <p class="sum">Not another feed reader. It reads security and AI news, groups the articles into stories and scores them against what we run. Beside the news it shows SENTINEL's daily report of the bugs on our own machines. Either one becomes a Saturday maintenance task: one key to see the task, Enter to add it.</p>
+        <p class="tagline">The news that matters, and the fixes my machines need.</p>
+        <p class="sum">Not another feed reader. It reads security and AI news, groups the articles into stories and scores them against what I run. Beside the news it shows the daily patch report from SENTINEL, my own monitoring system, which lists the bugs on my own machines. Either one becomes a to-do for my weekly maintenance day, on my task board (Life OS, my own task system): one key to see the task, Enter to add it.</p>
+        <p class="sum">Built so I can read nothing until something matters.</p>
         <div class="tags"><span class="tag">Security news</span><span class="tag">Patch management</span><span class="tag">Rust</span><span class="tag">Claude Haiku</span><span class="tag">Life OS</span></div>
       </div>
       <!-- Example only: invented machines (web-01, db-01) and invented bug ids (CVE-2099-*). -->
@@ -103,7 +104,7 @@
         </div>
         <div class="tw-and">and, beside the news</div>
         <div class="tw-c m">
-          <div class="tw-k"><b>2 · On our machines</b><span>SENTINEL's daily patch report</span></div>
+          <div class="tw-k"><b>2 · On my machines</b><span>SENTINEL's daily patch report</span></div>
           <div class="tw-tiles"><div class="g"><b>1</b><span>fix ready</span></div><div class="o"><b>0</b><span>reboot needed</span></div><div><b>3</b><span>waiting on a fix</span></div></div>
           <div class="tw-line"><span><b>openssl</b>web-01 · db-01</span><span class="tw-btn"><i>q</i>Queue Saturday</span></div>
         </div>
@@ -118,7 +119,7 @@
     </div>
     <div class="kpis">
       <div><b>22</b><span>news sources read every 30 minutes</span></div>
-      <div><b>1–5</b><span>every item scored against a list of what we run</span></div>
+      <div><b>1–5</b><span>every item scored against a list of what I run</span></div>
       <div><b>18</b><span>service status pages checked every 5 minutes</span></div>
       <div><b>q · Enter</b><span>from a bug to a Saturday task, checked for duplicates</span></div>
       <div><b>251</b><span>automated tests</span></div>
@@ -141,19 +142,19 @@
       <section class="sec rv" id="problem">
         <span class="k"><b>01</b>The problem</span>
         <h2>Keeping up was a scrolling job.</h2>
-        <p>For a whole career, keeping up with new bugs, breaches and AI tools has meant scrolling X, RSS readers and videos. Most of it never touches your own machines. The one item that does is easy to miss.</p>
+        <p>For a whole career, keeping up with new bugs, breaches and AI tools has meant scrolling X, RSS readers and videos. Most of it never touches ymy own machines. The one item that does is easy to miss.</p>
         <p>And catching it is only half the job. A bug you read about still has to become work that someone actually does, on the right machines, and gets checked off.</p>
-        <p class="quote">Read nothing until something matters. When it does, check it against what we run, and make it a task.</p>
+        <p class="quote">Read nothing until something matters. When it does, check it against what I run, and make it a task.</p>
       </section>
 
       <section class="sec rv" id="built">
         <span class="k"><b>02</b>What I built</span>
-        <h2>One quiet screen that knows what we run.</h2>
-        <p>Tech Watch is a small server on a home server and a native desktop app. It does three things a feed reader doesn't:</p>
+        <h2>One quiet screen that knows what I run.</h2>
+        <p>Tech Watch is a small server that runs at home, plus a desktop app that shows it. It does three things a feed reader doesn't:</p>
         <ul class="list">
           <li><strong>Related articles become one story.</strong> Claude Haiku names the event behind each headline. Later articles about the same event join that story, and links found between stories are remembered.</li>
-          <li><strong>The bugs on our own machines, beside the news.</strong> The Status tab reads SENTINEL's daily patch report and shows which serious bugs have a fix ready, which machines need a reboot, and which bugs are still waiting on a fix. It says which machines were checked, and never claims an all-clear.</li>
-          <li><strong>What matters becomes a task.</strong> On a top-scored story or a fix from the patch report, one key shows the exact task. Enter checks the Life OS task board for an existing one, then adds it to the Tech board, due Saturday.</li>
+          <li><strong>The bugs on my own machines, beside the news.</strong> The Status tab reads SENTINEL's daily patch report and shows which serious bugs have a fix ready, which machines need a reboot, and which bugs are still waiting on a fix. It says which machines were checked, and never claims an all-clear.</li>
+          <li><strong>What matters becomes a task.</strong> On a top-scored story or a fix from the patch report, one key shows the exact task. Enter checks my task board for an existing one, then adds it to the Tech board, due Saturday.</li>
         </ul>
         <p style="margin-top:1rem">Around that, on the same Status tab: the status pages of 18 services, internet outages on a globe, and the bugs attackers are using right now.</p>
       </section>
@@ -166,7 +167,7 @@
           <div class="fig-zoom" id="flow-main" data-lightbox="flow-main">
 <!-- FLOW:techwatch -->
 <svg class="flow wide" viewBox="0 0 940 360" role="img" aria-labelledby="tw-t">
-<title id="tw-t">How Tech Watch works. It reads security and AI news, service status pages and the lists of exploited bugs, and SENTINEL&#x27;s daily patch report about our own machines. It groups related articles into one story, scores each against what we run, and shows, beside the news, which bugs have a fix ready on our machines. One key shows a fix or a top-scored story as a task, and Enter adds it to the Life OS task board, due Saturday, after checking the board for an existing one. The fix is done by hand at Saturday maintenance. Closing the task with proof from the patch report is proposed, not built.</title>
+<title id="tw-t">How Tech Watch works. It reads security and AI news, service status pages and the lists of exploited bugs, and SENTINEL&#x27;s daily patch report about my own machines. It groups related articles into one story, scores each against what I run, and shows, beside the news, which bugs have a fix ready on my machines. One key shows a fix or a top-scored story as a task, and Enter adds it to my task board, due Saturday, after checking the board for an existing one. The fix is done by hand at Saturday maintenance. Closing the task with proof from the patch report is proposed, not built.</title>
 <text x="8" y="18" class="col">1 · DETECT</text>
 <text x="262" y="18" class="col">2 · DECIDE</text>
 <text x="520" y="18" class="col">3 · QUEUE</text>
@@ -205,7 +206,7 @@
 </g>
 <g class="nd  ">
 <rect x="8" y="244" width="210" height="56" rx="10"/>
-<text x="22" y="266.0" class="t">Our machines</text>
+<text x="22" y="266.0" class="t">My machines</text>
 <text x="22" y="283.0" class="s">SENTINEL PATCH REPORT · DAILY</text>
 </g>
 <g class="nd core ">
@@ -213,8 +214,8 @@
 <circle cx="282" cy="121" r="4.5" class="live"/>
 <text x="294" y="126" class="t big">Tech Watch</text>
 <text x="282" y="156" class="s">ARTICLES → ONE STORY</text>
-<text x="282" y="175" class="s">SCORED 1–5 VS OUR STACK</text>
-<text x="282" y="194" class="s">FIX READY ON OUR MACHINES</text>
+<text x="282" y="175" class="s">SCORED 1–5 VS MY STACK</text>
+<text x="282" y="194" class="s">FIX READY ON MY MACHINES</text>
 <text x="282" y="213" class="it">one quiet screen</text>
 </g>
 <g class="nd hot ">
@@ -234,7 +235,7 @@
 </g>
 </svg>
 <svg class="flow tall" viewBox="0 0 360 900" role="img" aria-labelledby="twm-t">
-<title id="twm-t">How Tech Watch works. It reads security and AI news, service status pages and the lists of exploited bugs, and SENTINEL&#x27;s daily patch report about our own machines. It groups related articles into one story, scores each against what we run, and shows, beside the news, which bugs have a fix ready on our machines. One key shows a fix or a top-scored story as a task, and Enter adds it to the Life OS task board, due Saturday, after checking the board for an existing one. The fix is done by hand at Saturday maintenance. Closing the task with proof from the patch report is proposed, not built.</title>
+<title id="twm-t">How Tech Watch works. It reads security and AI news, service status pages and the lists of exploited bugs, and SENTINEL&#x27;s daily patch report about my own machines. It groups related articles into one story, scores each against what I run, and shows, beside the news, which bugs have a fix ready on my machines. One key shows a fix or a top-scored story as a task, and Enter adds it to my task board, due Saturday, after checking the board for an existing one. The fix is done by hand at Saturday maintenance. Closing the task with proof from the patch report is proposed, not built.</title>
 <text x="4" y="16" class="col">1 · DETECT</text>
 <text x="4" y="334" class="col">2 · DECIDE</text>
 <text x="4" y="574" class="col">3 · QUEUE</text>
@@ -272,7 +273,7 @@
 </g>
 <g class="nd  ">
 <rect x="186" y="110" width="170" height="60" rx="10"/>
-<text x="200" y="134.0" class="t">Our machines</text>
+<text x="200" y="134.0" class="t">My machines</text>
 <text x="200" y="151.0" class="s">SENTINEL · DAILY</text>
 </g>
 <g class="nd core ">
@@ -280,8 +281,8 @@
 <circle cx="70" cy="377" r="4.5" class="live"/>
 <text x="82" y="382" class="t big">Tech Watch</text>
 <text x="70" y="412" class="s">ARTICLES → ONE STORY</text>
-<text x="70" y="431" class="s">SCORED 1–5 VS OUR STACK</text>
-<text x="70" y="450" class="s">FIX READY ON OUR MACHINES</text>
+<text x="70" y="431" class="s">SCORED 1–5 VS MY STACK</text>
+<text x="70" y="450" class="s">FIX READY ON MY MACHINES</text>
 <text x="70" y="469" class="it">one quiet screen</text>
 </g>
 <g class="nd hot ">
@@ -305,8 +306,8 @@
           <figcaption>Animated diagram. Dashed = proposed, not built yet.</figcaption>
         </figure>
         <div class="break">
-          <div><h4 aria-level="3">Detect</h4><ul><li>22 news sources: security feeds, AI and agent blogs, Hacker News, YouTube</li><li>Status pages of 18 services, and internet outage data</li><li>CISA's list of exploited bugs, NVD and EPSS</li><li>SENTINEL's daily patch report on our machines</li></ul></div>
-          <div><h4 aria-level="3">Decide</h4><ul><li>Every new item scored 1 to 5 against a written list of what we run and watch</li><li>Related articles grouped into one story</li><li>Fixes grouped by package and system release, reboots by machine</li></ul></div>
+          <div><h4 aria-level="3">Detect</h4><ul><li>22 news sources: security feeds, AI and agent blogs, Hacker News, YouTube</li><li>Status pages of 18 services, and internet outage data</li><li>CISA's list of exploited bugs, NVD and EPSS</li><li>SENTINEL's daily patch report on my machines</li></ul></div>
+          <div><h4 aria-level="3">Decide</h4><ul><li>Every new item scored 1 to 5 against a written list of what I run and watch</li><li>Related articles grouped into one story</li><li>Fixes grouped by package and system release, reboots by machine</li></ul></div>
           <div><h4 aria-level="3">Queue</h4><ul><li>The exact task shown first; Enter adds it</li><li>A duplicate check by a marker in the task</li><li>Due next Saturday, on the Tech board</li></ul></div>
           <div><h4 aria-level="3">Fix</h4><ul><li>By hand, at Saturday maintenance</li><li>Proposed: close the task with proof when the patch report no longer lists the bug</li></ul></div>
         </div>
@@ -337,7 +338,7 @@
         <ul class="list" style="margin-top:1.2rem">
           <li>That evening, 14 of the 59 stories held two articles or more. The grouping isn't perfect: now and then it joins events that are only loosely related.</li>
           <li>The task hand-off is in real use: a news story about a security threat became a task on the Tech board, and that task has been worked and closed.</li>
-          <li>The machines strip went live on December 5, 2026. It adds its first real task the first time a fix shows up for one of our machines.</li>
+          <li>The machines strip went live on December 5, 2026. It adds its first real task the first time a fix shows up for one of my machines.</li>
         </ul>
         <p style="margin-top:1.2rem;font-size:.9rem;color:var(--ink-faint)">The live screens show machine names and software versions, so this page uses invented examples.</p>
       </section>
