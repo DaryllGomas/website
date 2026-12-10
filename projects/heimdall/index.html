@@ -91,7 +91,7 @@
         <span class="status"><i></i>Built · tested end to end</span>
         <h1 data-morph="heimdall-title">Heimdall</h1>
         <p class="tagline">Open source, hardened and locked down.</p>
-        <p class="sum">Remote support for clients' computers. I took RustDesk, a free open-source remote-desktop tool, hardened its server and wrapped it in my own security: approval codes, passkey sign-in, no port forwarding and a log of every connection.</p>
+        <p class="sum">Remote support for clients' Windows PCs and Macs. I took RustDesk, a free open-source remote-desktop tool, hardened its server and wrapped it in my own security: approval codes, passkey sign-in, no port forwarding and a log of every connection.</p>
         <div class="hero-cta">
           <a class="btn primary" href="#how">How it works <span class="arrow">↓</span></a>
           <a class="btn ghost" href="#locks">How it's locked down</a>
@@ -146,7 +146,7 @@
       <section class="sec rv" id="problem">
         <span class="k"><b>01</b>The problem</span>
         <h2>Remote support usually means trusting someone else's master key.</h2>
-        <p>Small clients need help on their own computers. The usual options are per-device fees for a commercial remote-management tool, or a vendor whose one server can command every PC it manages. If that server is breached, every client is exposed.</p>
+        <p>Small clients need help on their own computers. The usual options are per-device fees for a commercial remote-management tool, or a vendor whose one server can command every computer it manages. If that server is breached, every client is exposed.</p>
         <p>The free open-source route has its own catch: a self-hosted RustDesk server normally needs ports forwarded through the router, any computer can register with it, and the one key that guards connections is handed to every client.</p>
         <p class="quote">Heimdall, the Norse guardian of the rainbow bridge, opens the bridge only for those allowed.</p>
       </section>
@@ -157,7 +157,8 @@
         <ul class="list">
           <li><strong>A hardened RustDesk server.</strong> I patched the open-source server so devices check in over one encrypted web connection, and only if I approved them.</li>
           <li><strong>The Heimdall console.</strong> My own service for setup links, approvals, removal, session alerts and a 12-month connection log, behind passkey sign-in.</li>
-          <li><strong>Setup with no scripts.</strong> The client opens a link, installs the official signed RustDesk app and reads me a code. Nothing to type in a terminal.</li>
+          <li><strong>Setup with no scripts.</strong> The client opens a link, installs the official signed RustDesk app and reads me a code. Nothing for the client to type in a terminal.</li>
+          <li><strong>Windows and Mac.</strong> A Windows PC checks in straight from the setup link. On a Mac, the client reads me an ID and a one-time password, I connect once and move it onto my server with one pasted line, and it goes through the same approval code.</li>
           <li><strong>Its own walled-off server.</strong> A small virtual machine on its own network segment, sharing nothing with my own systems.</li>
           <li><strong>Wired into my invoicing app.</strong> A client's card has <em>Add a PC</em> and <em>Connect</em> buttons.</li>
         </ul>
@@ -172,7 +173,7 @@
           <div class="tbl-row" role="row"><div class="stage" role="cell">Strangers who connect</div><div role="cell"><span class="lbl">Stock server</span>Basic timeouts and a registration rate limit.</div><div class="good" role="cell"><span class="lbl">Hardened server</span>Seconds to prove themselves, capped per address and in total.</div></div>
           <div class="tbl-row" role="row"><div class="stage" role="cell">Connection replies</div><div role="cell"><span class="lbl">Stock server</span>No per-request token.</div><div class="good" role="cell"><span class="lbl">Hardened server</span>Each request carries a one-time token. A reply goes only to whoever asked.</div></div>
         </div>
-        <p class="sec-note">Built on the open-source project's newest hardened code, not its older release. The RustDesk app on the client's PC is the official, signed app, unchanged.</p>
+        <p class="sec-note">Built on the open-source project's newest hardened code, not its older release. The RustDesk app on the client's computer is the official, signed app, unchanged.</p>
       </section>
 
       <section class="sec rv" id="how">
@@ -183,8 +184,8 @@
           <div class="fig-zoom" id="flow-main" data-lightbox="flow-main">
 <!-- FLOW:heimdall -->
 <svg class="flow wide" viewBox="0 0 940 440" role="img" aria-labelledby="heimdall-t">
-<title id="heimdall-t">How Heimdall works: the client PC runs the official RustDesk app and connects outward only, over an encrypted WebSocket, through one Cloudflare Tunnel, to a walled-off server. There the hardened RustDesk server lets in only approved, pinned PCs, and the Heimdall console handles setup links, approvals and removal. On my side: RustDesk to connect, my invoicing app with Add a PC and Connect, and an alert plus a log entry for every session.</title>
-<text x="8" y="18" class="col">1 · CLIENT PC</text>
+<title id="heimdall-t">How Heimdall works: the client's PC or Mac runs the official RustDesk app and connects outward only, over an encrypted WebSocket, through one Cloudflare Tunnel, to a walled-off server. There the hardened RustDesk server lets in only approved, pinned computers, and the Heimdall console handles setup links, approvals and removal. On my side: RustDesk to connect, my invoicing app with Add a PC and Connect, and an alert plus a log entry for every session.</title>
+<text x="8" y="18" class="col">1 · CLIENT PC OR MAC</text>
 <text x="255" y="18" class="col">2 · ONE DOOR</text>
 <text x="482" y="18" class="col">3 · SERVER</text>
 <text x="756" y="18" class="col">4 · MY SIDE</text>
@@ -206,7 +207,7 @@
 <circle r="2.6" class="pk dog"><animateMotion dur="4s" begin="-2.22s" repeatCount="indefinite" rotate="auto"><mpath href="#heimdall-wide-p6"/></animateMotion></circle></g>
 <g class="nd  ">
 <rect x="8" y="92" width="190" height="60" rx="10"/>
-<text x="22" y="116.0" class="t">Client PC</text>
+<text x="22" y="116.0" class="t">Client PC or Mac</text>
 <text x="22" y="133.0" class="s">OFFICIAL RUSTDESK APP</text>
 </g>
 <g class="nd  ">
@@ -227,7 +228,7 @@
 <rect x="482" y="70" width="216" height="165" rx="10"/>
 <circle cx="502" cy="99" r="4.5" class="live"/>
 <text x="514" y="104" class="t big">Hardened server</text>
-<text x="502" y="134" class="s">APPROVED PCS ONLY</text>
+<text x="502" y="134" class="s">APPROVED DEVICES ONLY</text>
 <text x="502" y="153" class="s">PINNED IDENTITY + KEY</text>
 <text x="502" y="172" class="s">ONE-TIME RELAY TOKENS</text>
 <text x="502" y="191" class="it">strangers capped</text>
@@ -254,8 +255,8 @@
 </g>
 </svg>
 <svg class="flow tall" viewBox="0 0 360 860" role="img" aria-labelledby="heimdallm-t">
-<title id="heimdallm-t">How Heimdall works: the client PC runs the official RustDesk app and connects outward only, over an encrypted WebSocket, through one Cloudflare Tunnel, to a walled-off server. There the hardened RustDesk server lets in only approved, pinned PCs, and the Heimdall console handles setup links, approvals and removal. On my side: RustDesk to connect, my invoicing app with Add a PC and Connect, and an alert plus a log entry for every session.</title>
-<text x="4" y="16" class="col">1 · CLIENT PC</text>
+<title id="heimdallm-t">How Heimdall works: the client's PC or Mac runs the official RustDesk app and connects outward only, over an encrypted WebSocket, through one Cloudflare Tunnel, to a walled-off server. There the hardened RustDesk server lets in only approved, pinned computers, and the Heimdall console handles setup links, approvals and removal. On my side: RustDesk to connect, my invoicing app with Add a PC and Connect, and an alert plus a log entry for every session.</title>
+<text x="4" y="16" class="col">1 · CLIENT PC OR MAC</text>
 <text x="4" y="132" class="col">2 · ONE DOOR</text>
 <text x="4" y="340" class="col">3 · SERVER</text>
 <text x="4" y="602" class="col">4 · MY SIDE</text>
@@ -277,7 +278,7 @@
 <circle r="2.6" class="pk dog"><animateMotion dur="4s" begin="-2.22s" repeatCount="indefinite" rotate="auto"><mpath href="#heimdallm-tall-p6"/></animateMotion></circle></g>
 <g class="nd  ">
 <rect x="4" y="30" width="170" height="64" rx="10"/>
-<text x="18" y="56.0" class="t">Client PC</text>
+<text x="18" y="56.0" class="t">Client PC or Mac</text>
 <text x="18" y="73.0" class="s">OFFICIAL RUSTDESK APP</text>
 </g>
 <g class="nd  ">
@@ -298,7 +299,7 @@
 <rect x="50" y="360" width="260" height="190" rx="10"/>
 <circle cx="70" cy="389" r="4.5" class="live"/>
 <text x="82" y="394" class="t big">Hardened server</text>
-<text x="70" y="424" class="s">APPROVED PCS ONLY</text>
+<text x="70" y="424" class="s">APPROVED DEVICES ONLY</text>
 <text x="70" y="443" class="s">PINNED IDENTITY + KEY</text>
 <text x="70" y="462" class="s">ONE-TIME RELAY TOKENS</text>
 <text x="70" y="481" class="it">strangers capped</text>
@@ -326,33 +327,33 @@
 </svg>
 <!-- /FLOW:heimdall -->
           </div>
-          <figcaption>Animated diagram. The client's PC only ever connects outward. The server sits on its own network segment.</figcaption>
+          <figcaption>Animated diagram. The client's computer only ever connects outward. The server sits on its own network segment.</figcaption>
         </figure>
 
         <div class="break">
-          <div><h4 aria-level="3">1 · Client PC</h4><ul><li>Official, signed RustDesk app</li><li>Connects outward only, over an encrypted WebSocket</li><li>No port forwarding needed on the client's router</li></ul></div>
+          <div><h4 aria-level="3">1 · Client PC or Mac</h4><ul><li>Official, signed RustDesk app</li><li>Connects outward only, over an encrypted WebSocket</li><li>No port forwarding needed on the client's router</li></ul></div>
           <div><h4 aria-level="3">2 · One door</h4><ul><li>A Cloudflare Tunnel, started from inside</li><li>Exposes a short list of paths; everything else is refused</li><li>No ports opened on the home router</li></ul></div>
           <div><h4 aria-level="3">3 · Server</h4><ul><li>Hardened RustDesk server: allowlist, pinning, limits</li><li>Heimdall console: invites, approvals, removal</li><li>Its own firewall blocks everything else, in and out</li></ul></div>
           <div><h4 aria-level="3">4 · My side</h4><ul><li>Console behind a passkey</li><li>Invoicing app: Add a PC, Connect</li><li>An alert on every session request, and a 12-month connection log</li></ul></div>
         </div>
 
-        <h3 class="sub-h">Adding a PC, step by step</h3>
-        <div class="tbl steps2" role="table" aria-label="How a new PC is added: what the client does and what I do">
+        <h3 class="sub-h">Adding a computer, step by step</h3>
+        <div class="tbl steps2" role="table" aria-label="How a new computer is added: what the client does and what I do">
           <div class="tbl-row head" role="row"><div role="columnheader">Step</div><div role="columnheader">The client</div><div role="columnheader">Me</div></div>
           <div class="tbl-row" role="row"><div class="num" role="cell">01</div><div role="cell"></div><div role="cell"><span class="lbl">Me</span><b>Add a PC</b>From the client's card in my invoicing app. The console opens, waiting for my passkey.</div></div>
-          <div class="tbl-row" role="row"><div class="num" role="cell">02</div><div role="cell"></div><div role="cell"><span class="lbl">Me</span><b>Create a setup link <span class="pill ok">Lock</span></b>One link, one PC. It works once.</div></div>
+          <div class="tbl-row" role="row"><div class="num" role="cell">02</div><div role="cell"></div><div role="cell"><span class="lbl">Me</span><b>Create a setup link <span class="pill ok">Lock</span></b>One link, one computer. It works once.</div></div>
           <div class="tbl-row" role="row"><div class="num" role="cell">03</div><div role="cell"><span class="lbl">The client</span><b>Open the link, install <span class="pill ok">Lock</span></b>The official RustDesk app downloads, tied to this one setup link.</div><div role="cell"></div></div>
-          <div class="tbl-row" role="row"><div class="num" role="cell">04</div><div role="cell"><span class="lbl">The client</span><b>The PC checks in</b>It's held as waiting. It can't be reached yet.</div><div role="cell"></div></div>
+          <div class="tbl-row" role="row"><div class="num" role="cell">04</div><div role="cell"><span class="lbl">The client</span><b>The computer checks in</b>It's held as waiting. It can't be reached yet.</div><div role="cell"></div></div>
           <div class="tbl-row key" role="row"><div class="num" role="cell">05</div><div role="cell"><span class="lbl">The client</span><b>Read me the code <span class="pill ok">Lock</span></b>A 7-digit code that only their browser shows.</div><div role="cell"><span class="lbl">Me</span><b>Type it, approve <span class="pill ok">Lock</span></b>Five wrong tries lock the link for good.</div></div>
-          <div class="tbl-row" role="row"><div class="num" role="cell">06</div><div role="cell"></div><div role="cell"><span class="lbl">Me</span><b>The PC is pinned <span class="pill ok">Lock</span></b>From then on the server accepts only that PC's own key.</div></div>
+          <div class="tbl-row" role="row"><div class="num" role="cell">06</div><div role="cell"></div><div role="cell"><span class="lbl">Me</span><b>The computer is pinned <span class="pill ok">Lock</span></b>From then on the server accepts only that computer's own key.</div></div>
           <div class="tbl-row" role="row"><div class="num" role="cell">07</div><div role="cell"><span class="lbl">The client</span><b>Accept the session</b>Each session needs their click, unless they set up unattended access themselves.</div><div role="cell"><span class="lbl">Me</span><b>Connect</b>One button on the client's card. An alert fires and the connection is logged.</div></div>
         </div>
-        <p class="sec-note">If anything doesn't match (a second download, a different PC on the same link, too many wrong codes), the link is marked compromised and can only be cancelled.</p>
+        <p class="sec-note">If anything doesn't match (a second download, a different computer on the same link, too many wrong codes), the link is marked compromised and can only be cancelled.</p>
 
         <h3 class="sub-h" id="locks">How access is locked down</h3>
         <div class="rules">
-          <div class="rule"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="lab">Lock 1 · adding a PC</span><h4 aria-level="3">A code only the client sees</h4><p>No PC joins until the client reads me the 7-digit code from their own screen. A stranger's machine doesn't get that approval.</p></div>
-          <div class="rule"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l2 2"/></svg></span><span class="lab">Lock 2 · the console</span><h4 aria-level="3">A passkey, not a password</h4><p>Approving and removing PCs sit behind my passkey. The console has no password to phish, guess or reuse.</p></div>
+          <div class="rule"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="lab">Lock 1 · adding a computer</span><h4 aria-level="3">A code only the client sees</h4><p>No computer joins until the client reads me the 7-digit code from their own screen. A stranger's machine doesn't get that approval.</p></div>
+          <div class="rule"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l2 2"/></svg></span><span class="lab">Lock 2 · the console</span><h4 aria-level="3">A passkey, not a password</h4><p>Approving and removing computers sit behind my passkey. The console has no password to phish, guess or reuse.</p></div>
           <div class="rule"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8.5 7 10 4-1.5 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="lab">Lock 3 · every session</span><h4 aria-level="3">The client says yes</h4><p>Every session needs the client to click Accept on their own screen, unless they chose to set up unattended access with a password. Either way, an alert fires and the connection is logged.</p></div>
         </div>
 
@@ -367,7 +368,7 @@
           <ul class="list">
             <li><strong>A short list of paths through the tunnel.</strong> Everything else gets a "not found". No port forwarding is needed, on my router or a client's.</li>
             <li><strong>A segment that can't reach home.</strong> My desk can reach the server; the server is blocked from reaching back into my network.</li>
-            <li><strong>Only approved, pinned PCs.</strong> The device list is checked before anything else happens, then again inside the sign-in.</li>
+            <li><strong>Only approved, pinned computers.</strong> The device list is checked before anything else happens, then again inside the sign-in.</li>
             <li><strong>Every session announced.</strong> An alert on every session request, and a connection log kept for 12 months.</li>
           </ul>
         </div>
@@ -392,7 +393,7 @@
 
       <section class="sec rv" id="proof">
         <span class="k"><b>05</b>Proof</span>
-        <h2>Three days, from the records.</h2>
+        <h2>Three days to build, then Macs, from the records.</h2>
         <div class="nums">
           <div><b>~1,500</b><span>lines of my own code added to the open-source server</span></div>
           <div><b>4</b><span>review rounds on that patch; the last found nothing new</span></div>
@@ -406,6 +407,8 @@
           <li><time datetime="2026-10-23">23 Oct</time><div class="ev"><b>Setup with no scripts</b><span>Setup link, install, 7-digit code, approve, connect. This flow went through three review rounds of its own.</span></div></li>
           <li class="big"><time datetime="2026-10-23">23 Oct</time><div class="ev"><b>Full dress rehearsal passed</b><span>One continuous run as a brand-new client, starting in my invoicing app, with no lab shortcuts.</span></div></li>
           <li><time datetime="2026-10-23">23 Oct</time><div class="ev"><b>Connection log</b><span>A 12-month log of every connection, and the client's setup page, added and checked.</span></div></li>
+          <li><time datetime="2026-12-03">3 Dec</time><div class="ev"><b>Mac support live</b><span>The Mac setup path, reviewed independently, then deployed. All 14 deploy checks passed.</span></div></li>
+          <li class="big"><time datetime="2026-12-05">5 Dec</time><div class="ev"><b>Mac rehearsal passed</b><span>A real Mac on the live server, start to finish: setup page, move, approval code, connect. Then a cold run with no notes, also passed.</span></div></li>
         </ol>
         <p class="tl-note">Dates and results come from the project's status log, its review files and the git history.</p>
       </section>
@@ -420,6 +423,7 @@
           <li><div><b>A real connection across the internet</b><span>A real RustDesk client reached a test Windows 11 PC through the tunnel and the hardened server, from two different public addresses.</span></div></li>
           <li><div><b>The firewalls, tested twice</b><span>A containment test checked that the server can't reach my network, first with its own firewall, then with the router's firewall alone. Both had to pass.</span></div></li>
           <li><div><b>A full dress rehearsal</b><span>One continuous run as a brand-new client: setup link, install, code, approve, connect, then unattended access.</span></div></li>
+          <li><div><b>A real Mac, rehearsed</b><span>A real Mac set up on the live server the way a client would: setup page, move to my server, approval code, connect. Run again cold, with no notes.</span></div></li>
           <li><div><b>Automated tests</b><span>Go and Rust test suites, plus a real-browser test that walks the whole invite, download, code and approve flow.</span></div></li>
         </ol>
       </section>
@@ -427,10 +431,10 @@
       <section class="sec rv" id="next">
         <span class="k"><b>07</b>What I'd do next</span>
         <span class="proposed">Proposed · not built</span>
-        <h2>Stronger keys, more platforms.</h2>
+        <h2>Stronger keys, unattended Macs.</h2>
         <ul class="list">
           <li>Hardware security keys for console sign-in.</li>
-          <li>Mac support.</li>
+          <li>Unattended access on Macs, so a Mac can be reached without the client at the keyboard, as Windows PCs already can.</li>
         </ul>
       </section>
 
