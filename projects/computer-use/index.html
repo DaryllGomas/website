@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Computer use, built in-house · Daryll Gomas</title>
-<meta name="description" content="I've been building voice-driven computer use on my own Linux setup since February 2026. In July and again in December, OpenAI shipped its own versions of the same idea.">
+<meta name="description" content="I've been building voice-driven computer use on my own Linux setup since February 2026. In July and again in December, OpenAI shipped its own versions of the same idea. Theirs controlled the computer first; mine got there in September.">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://daryllgomas.com/projects/computer-use/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Daryll Gomas">
 <meta property="og:title" content="Computer use, built in-house · Daryll Gomas">
-<meta property="og:description" content="I've been building voice-driven computer use on my own Linux setup since February 2026. In July and again in December, OpenAI shipped its own versions of the same idea.">
+<meta property="og:description" content="I've been building voice-driven computer use on my own Linux setup since February 2026. In July and again in December, OpenAI shipped its own versions of the same idea. Theirs controlled the computer first; mine got there in September.">
 <meta property="og:image" content="https://daryllgomas.com/assets/img/share/computer-use.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -138,7 +138,7 @@
         <span class="status"><i></i>Running · private · in daily use</span>
         <h1>Computer use, built in-house</h1>
         <p class="tagline">Talk to the computer. It does the work.</p>
-        <p class="sum">I've been building voice-driven computer use on my own Linux setup since February 2026. In July and again in December, OpenAI shipped its own versions of the same idea.</p>
+        <p class="sum">I've been building voice-driven computer use on my own Linux setup since February 2026. In July and again in December, OpenAI shipped its own versions of the same idea. Theirs controlled the computer first; mine got there in September.</p>
         <p class="sum">This page is the timeline: one real problem at a time, what broke and what I built because of it.</p>
         <div class="tags"><span class="tag">AI agents</span><span class="tag">Claude Code</span><span class="tag">MCP</span><span class="tag">Speech AI</span><span class="tag">Linux</span><span class="tag">AI agent security</span></div>
       </div>
@@ -158,7 +158,7 @@
       <div><b>17,166</b><span>desktop and browser actions in 30 days</span></div>
       <div><b>1.4% · 4.3%</b><span>errors: desktop · browser, over those 30 days</span></div>
       <div><b>28 ms</b><span>a window command answered by rules (it took 50 s through the AI)</span></div>
-      <div><b>Text first</b><span>most tasks need no screenshot (1.65 per click, below)</span></div>
+      <div><b>Text first</b><span>most tasks need no screenshot (the numbers below)</span></div>
     </div>
   </article>
 
@@ -202,7 +202,7 @@
 <li class="tl-m rv"><span>December 2026</span></li>
 <li class="tl-b rv"><time class="tl-d" datetime="2026-12-14">Dec 14</time><div class="tl-c"><h4 aria-level="3">Measure the whole thing</h4><p><b>What I hit</b> I had never measured how the system is really used.</p><p><b>What I built</b> A 30-day count of every tool call and a setup audit. The numbers are further down this page.</p></div></li>
 <li class="tl-b tl-lab rv"><time class="tl-d" datetime="2026-12-14">Dec 14</time><div class="tl-c"><span class="lab-k">OpenAI shipped its version</span><h4 aria-level="3">OpenAI launches Skydive</h4><p>Voice-controlled computer use in the ChatGPT desktop app, rolling out on Apple computers. It lets you control the computer by talking to it. Its coverage says it can see what is on your screen.</p><p class="gap">About 3 months after my agent started driving a desktop (Sep 16).</p><p class="src">Press coverage: <a href="https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/" target="_blank" rel="noopener noreferrer">TechCrunch</a> · <a href="https://www.cnbc.com/2026/12/14/openai-rolls-out-skydive-lets-users-control-computer-by-talking-to-it.html" target="_blank" rel="noopener noreferrer">CNBC</a></p></div></li>
-<li class="tl-b rv"><time class="tl-d" datetime="2026-12-14">Dec 14</time><div class="tl-c"><h4 aria-level="3">A local model at the controls</h4><p><b>What I hit</b> When the daily model runs out of usage or gets stuck on a step, the work stops. The first test also showed that a desktop helper can fight the person at the keyboard for the mouse and focus.</p><p><b>What I built</b> An open model (Qwen 4) on my own GPU server can now take over a desktop step. It works in the background through the accessibility layer. For it, the desktop tool refuses to move my mouse, keyboard or clipboard, and refuses every window but the one it is given. The first tries failed. After fixes, it filled a test window correctly 3 times out of 3, in 39 to 57 seconds each.</p></div></li>
+<li class="tl-b rv"><time class="tl-d" datetime="2026-12-14">Dec 14</time><div class="tl-c"><h4 aria-level="3">A local model at the controls</h4><p><b>What I hit</b> When the daily model runs out of usage or gets stuck on a step, the work stops. The first test also showed that a desktop helper can fight the person at the keyboard for the mouse and focus.</p><p><b>What I built</b> An open model (Qwen 4) on my own GPU server can now take over a desktop step, in testing so far. It works in the background through the accessibility layer. For it, the desktop tool refuses to use my mouse, keyboard or clipboard, and refuses every window but the one it is given. The first tries failed. After fixes, it filled a test window correctly 3 times out of 3, in 39 to 57 seconds each.</p></div></li>
 <li class="tl-m rv"><span>Next</span></li>
 <li class="tl-b tl-next rv"><time class="tl-d">Next</time><div class="tl-c"><span class="lab-k nx">Upcoming · not built yet</span><h4 aria-level="3">The local model on real apps</h4><p><b>So far</b> the local model has worked only in a test window.</p><p><b>Next</b> real everyday apps, with the same limits. Not done yet.</p></div></li>
 </ol>
@@ -218,7 +218,7 @@
           <div class="fig-zoom" id="flow-main" data-lightbox="flow-main">
 <!-- FLOW:computeruse -->
 <svg class="flow wide" viewBox="0 0 940 330" role="img" aria-labelledby="cu-wide-t">
-<title id="cu-wide-t">How voice-driven computer use works today. You speak; speech is turned to text on the main desktop&#x27;s GPU. Claude Code sessions decide what to do; a controller session routes work between sessions. Work goes through my own desktop-control tool, Anthropic&#x27;s Chrome extension under my own rules, or other machines in the house. My safety rules apply to every action, and the result comes back as a spoken reply. Third-party parts: the Claude models and Anthropic's Chrome extension. Everything else is mine or an open model we run ourselves.</title>
+<title id="cu-wide-t">How voice-driven computer use works today. You speak; speech is turned to text on the main desktop&#x27;s GPU. Claude Code sessions decide what to do; a controller session routes work between sessions. Work goes through my own desktop-control tool, Anthropic&#x27;s Chrome extension under my own rules, or other machines in the house. My safety rules apply to every action, and the result comes back as a spoken reply. Third-party parts: the Claude models and Anthropic's Chrome extension. Everything else is mine or an open model I run myself.</title>
 <text x="8" y="22" class="col">1 · SPEAK</text>
 <text x="262" y="22" class="col">2 · THINK</text>
 <text x="520" y="22" class="col">3 · ACT</text>
@@ -292,7 +292,7 @@
 </g>
 </svg>
 <svg class="flow tall" viewBox="0 0 360 990" role="img" aria-labelledby="cu-tall-t">
-<title id="cu-tall-t">How voice-driven computer use works today. You speak; speech is turned to text on the main desktop&#x27;s GPU. Claude Code sessions decide what to do; a controller session routes work between sessions. Work goes through my own desktop-control tool, Anthropic&#x27;s Chrome extension under my own rules, or other machines in the house. My safety rules apply to every action, and the result comes back as a spoken reply. Third-party parts: the Claude models and Anthropic's Chrome extension. Everything else is mine or an open model we run ourselves.</title>
+<title id="cu-tall-t">How voice-driven computer use works today. You speak; speech is turned to text on the main desktop&#x27;s GPU. Claude Code sessions decide what to do; a controller session routes work between sessions. Work goes through my own desktop-control tool, Anthropic&#x27;s Chrome extension under my own rules, or other machines in the house. My safety rules apply to every action, and the result comes back as a spoken reply. Third-party parts: the Claude models and Anthropic's Chrome extension. Everything else is mine or an open model I run myself.</title>
 <text x="4" y="982" class="col sub">GREY BOXES = THIRD-PARTY</text>
 <g class="edges">
 <path id="cu-tall-p0" d="M180,88 C180,99 180,99 180,110" class="ln in"/>
@@ -390,10 +390,10 @@
             <li><strong>Safety rules from real incidents.</strong> Every rule in the lessons below came from something that went wrong here.</li>
             <li><strong>Other machines.</strong> One controller routes work across sessions on other machines in the house.</li>
             <li><strong>Not tied to one model.</strong> The desktop tool is a standard MCP server, with a command-line door for agents that do not speak MCP (added October 21). Any model that can call tools can drive it.</li>
-            <li><strong>Local models.</strong> Speech-to-text and the spoken voice run on my own GPUs. An open model (Qwen 4) on my own GPU server can now drive the desktop through the same tool. So far it has worked only in a test window, as a fallback when the daily model is blocked.</li>
+            <li><strong>Local models.</strong> Speech-to-text and the spoken voice run on my own GPUs. An open model (Qwen 4) on my own GPU server is being built as a fallback for when the daily model is blocked. It drives the desktop through the same tool, but so far only in a test window.</li>
           </ul></div>
           <div class="limit"><h4 aria-level="3">The honest limits</h4><ul>
-            <li><strong>Today the daily driver is a frontier model.</strong> The thinking is done by Claude, and it is bound by Claude's usage limits. The local model has so far worked only in a test window. I did not build a model.</li>
+            <li><strong>Today the daily driver is a frontier model.</strong> The thinking is done by Claude, and it is bound by Claude's usage limits. Most browser actions go through Anthropic's Chrome extension. The local model has so far worked only in a test window. I did not build a model.</li>
             <li><strong>No continuous view of the screen.</strong> Skydive can see what is on the user's screen. Mine reads apps as text and takes a screenshot only when asked, so it can miss what has no text.</li>
             <li><strong>It is not a product.</strong> It is a setup built by one person for his own use, not a polished product with onboarding.</li>
           </ul></div>
@@ -404,7 +404,7 @@
         <span class="k"><b>04</b>What it taught me</span>
         <h2>Six rules, each paid for by an incident.</h2>
         <ul class="lessons">
-          <li><b>Read text before screenshots <i>Oct</i></b><span>The app's own structure, then the accessibility tree, then text recognition, then a screenshot. The result over 30 days: a median of zero screenshots per task.</span></li>
+          <li><b>Read text before screenshots <i>Oct</i></b><span>The app's own structure, then the accessibility tree, then text recognition, then a screenshot. Over 30 days, browser and desktop tasks together: a median of zero screenshots per task.</span></li>
           <li><b>Act on the exact window, never by title <i>Nov</i></b><span>A title match moved my own browser window. Now windows are chosen by the id of the process I launched.</span></li>
           <li><b>Paste, do not type <i>Nov</i></b><span>Typing 476 characters dropped every comma. Long text goes through the clipboard.</span></li>
           <li><b>Browse like a person <i>Nov</i></b><span>Pages loaded a few seconds apart set off a site's human check. Now page loads are visible and unhurried, and when a site asks for a human check, I stop and let a person do it.</span></li>
