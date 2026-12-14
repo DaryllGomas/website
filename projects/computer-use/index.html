@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Computer use, built in-house · Daryll Gomas</title>
-<meta name="description" content="I've been building voice-driven computer use on my own Linux setup since February 2026. In July and again in December, OpenAI shipped its own versions of the same idea. Theirs controlled the computer first; mine got there in September.">
+<meta name="description" content="Voice-driven computer use I built and use every day: it reads apps as text, clicks and types, drives the browser, and routes work across machines. It runs on frontier models, and now local ones too.">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://daryllgomas.com/projects/computer-use/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Daryll Gomas">
 <meta property="og:title" content="Computer use, built in-house · Daryll Gomas">
-<meta property="og:description" content="I've been building voice-driven computer use on my own Linux setup since February 2026. In July and again in December, OpenAI shipped its own versions of the same idea. Theirs controlled the computer first; mine got there in September.">
+<meta property="og:description" content="Voice-driven computer use I built and use every day: it reads apps as text, clicks and types, drives the browser, and routes work across machines. It runs on frontier models, and now local ones too.">
 <meta property="og:image" content="https://daryllgomas.com/assets/img/share/computer-use.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -127,6 +127,19 @@
 .tl-dlg-body { overflow-y: auto; padding: 1.2rem 1.4rem 1.6rem; overscroll-behavior: contain; }
 .tl-dlg-body .cutl { margin-top: .4rem; }
 @media (max-width: 560px) { .tl-dlg { width: 100vw; max-width: 100vw; max-height: 100dvh; height: 100dvh; border-radius: 0; } .tl-dlg-top, .tl-dlg-body { padding-left: 1rem; padding-right: 1rem; } }
+
+/* hero toolkit (12-14, Daryll: show the tools, not the process) */
+.kit { margin: 0; display: grid; gap: .6rem; align-content: start; }
+.kit-g { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.kit-i { border-radius: 14px; padding: .75rem .9rem; border: 1px solid var(--line-2); background: linear-gradient(180deg, rgba(22,30,52,.9), rgba(10,14,26,.92)); }
+.kit-i small { display: block; font: 500 .56rem var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--amber); margin-bottom: .25rem; }
+.kit-i b { display: block; font-weight: 400; font-size: 1rem; line-height: 1.25; color: var(--ink); margin-bottom: .2rem; }
+.kit-i span { display: block; font-size: .8rem; line-height: 1.4; color: var(--ink-dim); }
+.kit-i.tp { border-style: dashed; background: rgba(255,255,255,.02); }
+.kit-i.tp small { color: var(--ink-faint); }
+.kit figcaption { font: 400 .64rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-faint); text-align: right; }
+.hero-tl { margin-top: 1rem; }
+@media (max-width: 560px) { .kit-g { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -155,27 +168,29 @@
   <article class="pcard rv">
     <div class="pcard-in">
       <div>
-        <span class="status"><i></i>Running · private · in daily use</span>
+        <span class="status"><i></i>Running · in daily use since February 2026</span>
         <h1>Computer use, built in-house</h1>
         <p class="tagline">Talk to the computer. It does the work.</p>
-        <p class="sum">I've been building voice-driven computer use on my own Linux setup since February 2026. In July and again in December, OpenAI shipped its own versions of the same idea. Theirs controlled the computer first; mine got there in September.</p>
-        <p class="sum">The timeline takes it one real problem at a time: what broke, and what I built because of it.</p>
+        <p class="sum">I talk; it reads my apps as text, clicks and types, drives the browser, and hands work to sessions on other machines in the house. Claude does the thinking day to day, and an open model on my own GPU server can now take over desktop steps.</p>
+        <p class="sum">Every piece is mine to change, and it is not tied to one model. That is the difference from a lab's packaged product.</p>
+        <p class="hero-tl"><button type="button" class="btn ghost" data-open-tl aria-haspopup="dialog">How it got here: the timeline <span class="arrow">↗</span></button></p>
         <div class="tags"><span class="tag">AI agents</span><span class="tag">Claude Code</span><span class="tag">MCP</span><span class="tag">Speech AI</span><span class="tag">Linux</span><span class="tag">AI agent security</span></div>
       </div>
-      <figure class="mini" aria-label="Four dated marks: my voice plus agent in February, OpenAI ships desktop voice in July, my agent starts driving a desktop in September, OpenAI ships Skydive in December">
-        <span class="mini-ex">Drawn summary · not a screenshot</span>
-        <div class="mini-l">
-          <div class="mini-i"><time datetime="2026-02-07">Feb 7 · mine</time><b>Voice plus a Claude agent</b><span>Talk, hear replies, words typed into any window.</span></div>
-          <div class="mini-i lab"><time datetime="2026-07-23">Jul 23 · OpenAI</time><b>ChatGPT Voice on the desktop</b><span>Controls the computer. Mine could talk and type.</span></div>
-          <div class="mini-i"><time datetime="2026-09-16">Sep 16 · mine</time><b>The agent gets hands</b><span>A desktop-control service: clicks, typing, windows.</span></div>
-          <div class="mini-i lab"><time datetime="2026-12-14">Dec 14 · OpenAI</time><b>Skydive, voice-controlled computer use</b><span>About 3 months after my agent started driving a desktop.</span></div>
+      <figure class="kit" aria-label="The toolkit: six parts, each marked mine or third-party">
+        <span class="mini-ex">The toolkit</span>
+        <div class="kit-g">
+          <div class="kit-i"><small>mine · local speech</small><b>Voice in, voice out</b><span>Wake word, talk-over, spoken replies. Speech runs on my own GPUs.</span></div>
+          <div class="kit-i"><small>mine</small><b>Desktop control</b><span>Reads apps as text first, then clicks and types by name.</span></div>
+          <div class="kit-i tp"><small>third-party · my rules</small><b>Browser control</b><span>Anthropic's Chrome extension, run under my pacing and block rules.</span></div>
+          <div class="kit-i"><small>mine</small><b>Controller</b><span>One session takes the request and routes work to the others.</span></div>
+          <div class="kit-i"><small>mine · open model</small><b>Local models</b><span>Qwen 4 on my GPU server drives desktop apps when the frontier model is blocked.</span></div>
+          <div class="kit-i"><small>mine</small><b>Safety rules</b><span>Block list, pause key, a spoken yes before anything that sends or deletes, a full action log.</span></div>
         </div>
-        <button type="button" class="mini-open" data-open-tl aria-haspopup="dialog">See all 18 entries →</button>
-        <figcaption>Dates from commit history and press coverage</figcaption>
+        <figcaption>Every part marked mine or third-party</figcaption>
       </figure>
     </div>
     <div class="kpis">
-      <div><b>Feb 7</b><span>voice plus a Claude agent, 2026</span></div>
+      <div><b>2 kinds</b><span>of model drive it: frontier (Claude) and local (Qwen 4)</span></div>
       <div><b>17,166</b><span>desktop and browser actions in 30 days</span></div>
       <div><b>1.4% · 4.3%</b><span>errors: desktop · browser, over those 30 days</span></div>
       <div><b>28 ms</b><span>a window command answered by rules (it took 50 s through the AI)</span></div>
@@ -185,28 +200,17 @@
 
   <div class="doc">
     <nav class="toc" aria-label="On this page">
-      <a href="#timeline"><b>01</b>Timeline</a>
-      <a href="#how"><b>02</b>How it works</a>
-      <a href="#frontier"><b>03</b>Frontier models</a>
-      <a href="#lessons"><b>04</b>Lessons</a>
-      <a href="#numbers"><b>05</b>Numbers</a>
+      <a href="#how"><b>01</b>How it works</a>
+      <a href="#frontier"><b>02</b>Frontier models</a>
+      <a href="#lessons"><b>03</b>Lessons</a>
+      <a href="#numbers"><b>04</b>Numbers</a>
+      <a href="#timeline"><b>05</b>Timeline</a>
       <a href="#skills"><b>06</b>Skills</a>
     </nav>
 
     <div>
-      <section class="sec rv" id="timeline">
-        <span class="k"><b>01</b>The timeline</span>
-        <h2>One real problem at a time, since February.</h2>
-        <p>Each entry is something that went wrong or got in the way, and what I built because of it. Dates are commit dates or dated lines in my own working notes. The purple markers are where OpenAI shipped its own version.</p>
-        <div class="tl-open">
-          <button type="button" class="btn primary" data-open-tl aria-haspopup="dialog">Open the full timeline <span class="arrow">↗</span></button>
-          <span class="tl-open-k">18 entries · Feb 2 to Dec 14 · plus OpenAI's two releases</span>
-        </div>
-
-      </section>
-
       <section class="sec rv" id="how">
-        <span class="k"><b>02</b>How it works today</span>
+        <span class="k"><b>01</b>How it works today</span>
         <h2>Voice in, Claude sessions in the middle, tools that read before they look.</h2>
         <p>I speak. My own GPU turns the speech into text. Claude Code sessions decide what to do and use tools to do it. Every box below says whether it is mine or third-party.</p>
         <figure class="figure">
@@ -376,7 +380,7 @@
       </section>
 
       <section class="sec rv" id="frontier">
-        <span class="k"><b>03</b>Frontier models, my own tools</span>
+        <span class="k"><b>02</b>Frontier models, my own tools</span>
         <h2>Built on frontier models, not boxed in by frontier products.</h2>
         <p>Computer use is not new. Anthropic shipped it in 2024 and OpenAI followed with Operator in early 2025. What I built is a voice-first, everyday version that I can change in minutes. The lab products are good. The point is what an owner can do that a product does not offer.</p>
         <div class="cmp">
@@ -397,7 +401,7 @@
       </section>
 
       <section class="sec rv" id="lessons">
-        <span class="k"><b>04</b>What it taught me</span>
+        <span class="k"><b>03</b>What it taught me</span>
         <h2>Six rules, each paid for by an incident.</h2>
         <ul class="lessons">
           <li><b>Read text before screenshots <i>Oct</i></b><span>The app's own structure, then the accessibility tree, then text recognition, then a screenshot. Over 30 days, browser and desktop tasks together: a median of zero screenshots per task.</span></li>
@@ -410,7 +414,7 @@
       </section>
 
       <section class="sec rv" id="numbers">
-        <span class="k"><b>05</b>Numbers</span>
+        <span class="k"><b>04</b>Numbers</span>
         <h2>Measured over 30 days, to December 14.</h2>
         <div class="nums four">
           <div><b>17,166</b><span>computer and browser actions: 15,874 browser, 1,292 desktop</span></div>
@@ -421,6 +425,17 @@
           <div><b>50 s → 28 ms</b><span>a window command, once rules answered it instead of the AI (Sep 5)</span></div>
         </div>
         <p class="numnote">Counted from the logs of my own Claude sessions, 2026-11-14 to 2026-12-14, helper agents included. I did not record a task success rate, so I do not publish one.</p>
+      </section>
+
+      <section class="sec rv" id="timeline">
+        <span class="k"><b>05</b>The timeline</span>
+        <h2>One real problem at a time, since February.</h2>
+        <p>Each entry is something that went wrong or got in the way, and what I built because of it. Dates are commit dates or dated lines in my own working notes. The purple markers are where OpenAI shipped its own version.</p>
+        <div class="tl-open">
+          <button type="button" class="btn primary" data-open-tl aria-haspopup="dialog">Open the full timeline <span class="arrow">↗</span></button>
+          <span class="tl-open-k">18 entries · Feb 2 to Dec 14 · plus OpenAI's two releases</span>
+        </div>
+
       </section>
 
       <section class="sec rv" id="skills">
@@ -447,7 +462,7 @@
 
 <dialog class="tl-dlg" id="tl-dialog" aria-labelledby="tl-dlg-h">
   <div class="tl-dlg-top">
-    <div><span class="k"><b>01</b>The timeline</span><h2 id="tl-dlg-h">One real problem at a time, since February.</h2></div>
+    <div><span class="k"><b>05</b>The timeline</span><h2 id="tl-dlg-h">One real problem at a time, since February.</h2></div>
     <button type="button" class="tl-x" data-close-tl aria-label="Close the timeline">✕</button>
   </div>
   <div class="tl-dlg-body">
