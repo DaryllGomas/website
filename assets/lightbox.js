@@ -15,7 +15,7 @@
       [].forEach.call(inner.querySelectorAll('.fx-dim, .fx-lit'), function (el) { el.classList.remove('fx-dim', 'fx-lit'); });   // a copy of a flow diagram shows whole, not mid-highlight
       lb.hidden = false; document.documentElement.classList.add('lb-lock');
       requestAnimationFrame(function () { lb.classList.add('on'); x.focus(); });
-      var sc = inner.firstChild; if (sc.scrollWidth > sc.clientWidth) sc.scrollLeft = sc.querySelector('svg.flow') ? 0 : (sc.scrollWidth - sc.clientWidth) * 0.62;   // flow diagrams read left to right: start at the left
+      var sc = inner.firstChild; if (sc.scrollWidth > sc.clientWidth) sc.scrollLeft = sc.querySelector('svg.flow, img') ? 0 : (sc.scrollWidth - sc.clientWidth) * 0.62;   // flow diagrams and screenshots read left to right: start at the left
     });
   });
   x.addEventListener('click', close);
