@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Computer use, built in-house · Daryll Gomas</title>
-<meta name="description" content="We have built voice-driven computer use on our own Linux setup since February 2026, fixing one real problem at a time. Twice, a frontier lab shipped the same kind of thing months later.">
+<meta name="description" content="I've been building voice-driven computer use on my own Linux setup since February 2026. In July and again in December, OpenAI shipped its own versions of the same idea.">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://daryllgomas.com/projects/computer-use/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Daryll Gomas">
 <meta property="og:title" content="Computer use, built in-house · Daryll Gomas">
-<meta property="og:description" content="We have built voice-driven computer use on our own Linux setup since February 2026, fixing one real problem at a time. Twice, a frontier lab shipped the same kind of thing months later.">
+<meta property="og:description" content="I've been building voice-driven computer use on my own Linux setup since February 2026. In July and again in December, OpenAI shipped its own versions of the same idea.">
 <meta property="og:image" content="https://daryllgomas.com/assets/img/share/computer-use.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -51,7 +51,7 @@
 .tl-c h4 { font-family: var(--serif); font-weight: 400; font-size: 1.15rem; line-height: 1.25; margin: 0 0 .5rem; color: var(--ink); }
 .sec .tl-c p { margin: 0 0 .4rem; font-size: .92rem; line-height: 1.5; color: var(--ink-dim); max-width: none; }
 .sec .tl-c p:last-child { margin-bottom: 0; }
-.tl-c p b { display: inline-block; min-width: 4.4rem; margin-right: .3rem; font: 500 .58rem var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-faint); }
+.tl-c p b { display: inline-block; min-width: 5.4rem; margin-right: .3rem; font: 500 .58rem var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-faint); }
 .tl-lab { margin: 1.6rem 0 1.8rem; }
 .tl-lab::before { border-color: #a99cff; background: #a99cff; box-shadow: 0 0 0 5px rgba(150,130,255,.2), 0 0 14px #a99cff; width: 10px; height: 10px; left: calc(5.6rem - 6px); }
 .tl-lab .tl-d { color: #c9bfff; }
@@ -138,17 +138,17 @@
         <span class="status"><i></i>Running · private · in daily use</span>
         <h1>Computer use, built in-house</h1>
         <p class="tagline">Talk to the computer. It does the work.</p>
-        <p class="sum">I have been building voice-driven computer use on my own Linux setup since February 2026, solving one real problem at a time. Twice, a frontier lab has since shipped the same kind of thing, months after I had a working version.</p>
-        <p class="sum">This page is the timeline: what broke, and what I built because of it.</p>
+        <p class="sum">I've been building voice-driven computer use on my own Linux setup since February 2026. In July and again in December, OpenAI shipped its own versions of the same idea.</p>
+        <p class="sum">This page is the timeline: one real problem at a time, what broke and what I built because of it.</p>
         <div class="tags"><span class="tag">AI agents</span><span class="tag">Claude Code</span><span class="tag">MCP</span><span class="tag">Speech AI</span><span class="tag">Linux</span><span class="tag">AI agent security</span></div>
       </div>
-      <figure class="mini" aria-label="Four dated marks: our voice plus agent in February, a lab ships desktop voice in July, our agent drives the desktop in September, a lab ships voice computer use in December">
+      <figure class="mini" aria-label="Four dated marks: my voice plus agent in February, OpenAI ships desktop voice in July, my agent starts driving a desktop in September, OpenAI ships Skydive in December">
         <span class="mini-ex">Drawn summary · not a screenshot</span>
         <div class="mini-l">
-          <div class="mini-i"><time datetime="2026-02-07">Feb 7 · ours</time><b>Voice plus a Claude agent</b><span>Talk, hear replies, words typed into any window.</span></div>
-          <div class="mini-i lab"><time datetime="2026-07-23">Jul 23 · a lab ships</time><b>ChatGPT Voice on the desktop</b><span>About 5½ months later.</span></div>
-          <div class="mini-i"><time datetime="2026-09-05">Sep 5 · ours</time><b>The agent starts driving the desktop</b><span>Windows, clicks, screenshots, rules first.</span></div>
-          <div class="mini-i lab"><time datetime="2026-12-14">Dec 14 · a lab ships</time><b>Skydive, voice-controlled computer use</b><span>About 3 months later.</span></div>
+          <div class="mini-i"><time datetime="2026-02-07">Feb 7 · mine</time><b>Voice plus a Claude agent</b><span>Talk, hear replies, words typed into any window.</span></div>
+          <div class="mini-i lab"><time datetime="2026-07-23">Jul 23 · OpenAI</time><b>ChatGPT Voice on the desktop</b><span>Controls the computer. Mine could talk and type.</span></div>
+          <div class="mini-i"><time datetime="2026-09-16">Sep 16 · mine</time><b>The agent gets hands</b><span>A desktop-control service: clicks, typing, windows.</span></div>
+          <div class="mini-i lab"><time datetime="2026-12-14">Dec 14 · OpenAI</time><b>Skydive, voice-controlled computer use</b><span>About 3 months after my agent started driving a desktop.</span></div>
         </div>
         <figcaption>Dates from commit history and press coverage</figcaption>
       </figure>
@@ -156,9 +156,9 @@
     <div class="kpis">
       <div><b>Feb 7</b><span>voice plus a Claude agent, 2026</span></div>
       <div><b>17,166</b><span>desktop and browser actions in 30 days</span></div>
-      <div><b>1.4%</b><span>of 1,292 desktop actions ended in an error</span></div>
+      <div><b>1.4% · 4.3%</b><span>errors: desktop · browser, over those 30 days</span></div>
       <div><b>28 ms</b><span>a window command answered by rules (it took 50 s through the AI)</span></div>
-      <div><b>0</b><span>median screenshots per task: apps are read as text first</span></div>
+      <div><b>Text first</b><span>most tasks need no screenshot (1.65 per click, below)</span></div>
     </div>
   </article>
 
@@ -176,34 +176,34 @@
       <section class="sec rv" id="timeline">
         <span class="k"><b>01</b>The timeline</span>
         <h2>One real problem at a time, since February.</h2>
-        <p>Each entry is something that went wrong or got in the way, and what I built because of it. Dates are commit dates or dated lines in my own working notes. The purple markers are where the labs shipped their version.</p>
+        <p>Each entry is something that went wrong or got in the way, and what I built because of it. Dates are commit dates or dated lines in my own working notes. The purple markers are where OpenAI shipped its own version.</p>
         <ol class="cutl">
 <li class="tl-m rv"><span>February 2026</span></li>
-<li class="tl-b rv"><time class="tl-d" datetime="2026-02-02">Feb 2</time><div class="tl-c"><h4 aria-level="3">The first setup</h4><p><b>We hit</b> Wanted to run the machine by voice, with Claude Code as the brain.</p><p><b>We built</b> A Linux setup with speech-to-text dictation, Bluetooth audio, snapshot backups and Claude Code launchers.</p></div></li>
-<li class="tl-b rv"><time class="tl-d" datetime="2026-02-05">Feb 5</time><div class="tl-c"><h4 aria-level="3">Voice that worked everywhere</h4><p><b>We hit</b> Voice input silently failed inside the terminal, and Bluetooth audio kept breaking.</p><p><b>We built</b> Fixed text injection for the terminal. Rewrote audio switching around system events instead of polling.</p></div></li>
-<li class="tl-b rv"><time class="tl-d" datetime="2026-02-07">Feb 7</time><div class="tl-c"><h4 aria-level="3">Voice plus an agent</h4><p><b>We hit</b> Dictation alone is not an assistant.</p><p><b>We built</b> Push-to-talk, speech-to-text, spoken replies and a Claude agent, with the words typed into any window. At this point the agent could talk and type, not yet drive the desktop.</p></div></li>
-<li class="tl-b tl-lab rv"><time class="tl-d" datetime="2026-07-23">Jul 23</time><div class="tl-c"><span class="lab-k">The labs shipped it</span><h4 aria-level="3">OpenAI adds ChatGPT Voice to its desktop app</h4><p>OpenAI’s desktop ChatGPT app gets voice that can control the computer and direct agents, as OpenAI describes it in the coverage below.</p><p class="gap">About 5½ months after our voice-plus-agent of February 7.</p><p class="src">Press coverage: <a href="https://fortune.com/2026/07/23/openai-launches-chatgpt-voice-desktop-programming/" target="_blank" rel="noopener noreferrer">Fortune</a> · <a href="https://9to5mac.com/2026/07/23/openai-updating-chatgpt-desktop-app-with-gpt-voice-for-talking-through-work/" target="_blank" rel="noopener noreferrer">9to5Mac</a></p></div></li>
+<li class="tl-b rv"><time class="tl-d" datetime="2026-02-02">Feb 2</time><div class="tl-c"><h4 aria-level="3">The first setup</h4><p><b>What I hit</b> Wanted to run the machine by voice, with Claude Code as the brain.</p><p><b>What I built</b> A Linux setup with speech-to-text dictation, Bluetooth audio, snapshot backups and Claude Code launchers.</p></div></li>
+<li class="tl-b rv"><time class="tl-d" datetime="2026-02-05">Feb 5</time><div class="tl-c"><h4 aria-level="3">Voice that worked everywhere</h4><p><b>What I hit</b> Voice input silently failed inside the terminal, and Bluetooth audio kept breaking.</p><p><b>What I built</b> Fixed text injection for the terminal. Rewrote audio switching around system events instead of polling.</p></div></li>
+<li class="tl-b rv"><time class="tl-d" datetime="2026-02-07">Feb 7</time><div class="tl-c"><h4 aria-level="3">Voice plus an agent</h4><p><b>What I hit</b> Dictation alone is not an assistant.</p><p><b>What I built</b> Push-to-talk, speech-to-text, spoken replies and a Claude agent, with the words typed into any window. At this point the agent could talk and type, not yet drive the desktop.</p></div></li>
+<li class="tl-b tl-lab rv"><time class="tl-d" datetime="2026-07-23">Jul 23</time><div class="tl-c"><span class="lab-k">OpenAI shipped its version</span><h4 aria-level="3">OpenAI adds ChatGPT Voice to its desktop app</h4><p>OpenAI’s version controls the computer by voice and directs agents, as the coverage below describes it. In February, mine could talk and type but not yet drive the desktop. Same direction, different stage.</p><p class="src">Press coverage: <a href="https://fortune.com/2026/07/23/openai-launches-chatgpt-voice-desktop-programming/" target="_blank" rel="noopener noreferrer">Fortune</a> · <a href="https://9to5mac.com/2026/07/23/openai-updating-chatgpt-desktop-app-with-gpt-voice-for-talking-through-work/" target="_blank" rel="noopener noreferrer">9to5Mac</a></p></div></li>
 <li class="tl-m rv"><span>September 2026</span></li>
-<li class="tl-b rv"><time class="tl-d" datetime="2026-09-05">Sep 5</time><div class="tl-c"><h4 aria-level="3">Rules before AI</h4><p><b>We hit</b> Every spoken command went through the AI. Moving a window took 50 seconds and 11 tool calls.</p><p><b>We built</b> Simple commands are answered by rules, in 28 milliseconds. Only the rest reaches the agent. Snapshot before any change, a spoken yes, a hard block list, an audit log.</p></div></li>
-<li class="tl-b rv"><time class="tl-d" datetime="2026-09-13">Sep 13</time><div class="tl-c"><h4 aria-level="3">Trust, but check</h4><p><b>We hit</b> The assistant answered its own voice as if it were a command. It also said a video was playing when it never started.</p><p><b>We built</b> A guard against hearing itself, and a rule: check the result of an action before reporting it.</p></div></li>
-<li class="tl-b rv"><time class="tl-d" datetime="2026-09-16">Sep 16</time><div class="tl-c"><h4 aria-level="3">The agent gets hands</h4><p><b>We hit</b> Wanted any AI agent to drive a desktop through one layer.</p><p><b>We built</b> A 45-tool desktop-control service: click and type through the accessibility tree, screenshots per monitor, window control. Typed text was kept out of the log.</p></div></li>
+<li class="tl-b rv"><time class="tl-d" datetime="2026-09-05">Sep 5</time><div class="tl-c"><h4 aria-level="3">Rules before AI</h4><p><b>What I hit</b> Every spoken command went through the AI. Moving a window took 50 seconds and 11 tool calls.</p><p><b>What I built</b> Simple commands are answered by rules, in 28 milliseconds. Only the rest reaches the agent. Snapshot before any change, a spoken yes, a hard block list, an audit log.</p></div></li>
+<li class="tl-b rv"><time class="tl-d" datetime="2026-09-13">Sep 13</time><div class="tl-c"><h4 aria-level="3">Trust, but check</h4><p><b>What I hit</b> The assistant answered its own voice as if it were a command. It also said a video was playing when it never started.</p><p><b>What I built</b> A guard against hearing itself, and a rule: check the result of an action before reporting it.</p></div></li>
+<li class="tl-b rv"><time class="tl-d" datetime="2026-09-16">Sep 16</time><div class="tl-c"><h4 aria-level="3">The agent gets hands</h4><p><b>What I hit</b> Wanted any AI agent to drive a desktop through one layer.</p><p><b>What I built</b> A 45-tool desktop-control service: click and type through the accessibility tree, screenshots per monitor, window control. Typed text was kept out of the log.</p></div></li>
 <li class="tl-m rv"><span>October 2026</span></li>
-<li class="tl-b rv"><time class="tl-d" datetime="2026-10-09">Oct 9</time><div class="tl-c"><h4 aria-level="3">Desktop control on Linux</h4><p><b>We hit</b> Moved to a Linux desktop, and the earlier tools did not apply.</p><p><b>We built</b> A new desktop-control server that reads apps as text, cheapest first, and acts on elements by name. Accessibility actions never move the real mouse. Every action is logged, a pause switch stops everything, and a block list refuses password managers, sign-in prompts and finance sites.</p></div></li>
-<li class="tl-b rv"><time class="tl-d" datetime="2026-10-20">Oct 20</time><div class="tl-c"><h4 aria-level="3">Hold back what is not safe yet</h4><p><b>We hit</b> An AI that reads web pages and screens can be handed text that tries to give it orders.</p><p><b>We built</b> Only the safe parts (dictation and bar widgets) went public. The voice assistant and desktop control stayed private until independent security reviews came back clean.</p></div></li>
-<li class="tl-b rv"><time class="tl-d" datetime="2026-10-29">Oct 29</time><div class="tl-c"><h4 aria-level="3">Never touch the user’s browser</h4><p><b>We hit</b> A helper agent ran a kill-by-name command and closed my own browser, twice.</p><p><b>We built</b> A hard rule: no kill-by-name, ever. Background and test work uses a different browser. The rule is copied into every helper’s brief.</p></div></li>
-<li class="tl-b rv"><time class="tl-d" datetime="2026-10-30">Oct 30</time><div class="tl-c"><h4 aria-level="3">Read the position back</h4><p><b>We hit</b> Two clicks meant for a tab landed on another monitor. A command had changed in a desktop update and failed without a word.</p><p><b>We built</b> Read the cursor position back before every click, and never discard a command’s output.</p></div></li>
+<li class="tl-b rv"><time class="tl-d" datetime="2026-10-09">Oct 9</time><div class="tl-c"><h4 aria-level="3">Desktop control on Linux</h4><p><b>What I hit</b> Moved my daily desktop to a new Linux setup, and the earlier tools did not apply.</p><p><b>What I built</b> A new desktop-control server of my own that reads apps as text, cheapest first, and acts on elements by name. Accessibility actions never move the real mouse. Every action is logged, a pause switch stops everything, and a block list refuses password managers, sign-in prompts and finance sites.</p></div></li>
+<li class="tl-b rv"><time class="tl-d" datetime="2026-10-20">Oct 20</time><div class="tl-c"><h4 aria-level="3">Hold back what is not safe yet</h4><p><b>What I hit</b> An AI that reads web pages and screens can be handed text that tries to give it orders.</p><p><b>What I built</b> Only the safe parts (dictation and bar widgets) went public. I kept the voice assistant and desktop control private and had a different AI model family review them from outside before anything about them went public.</p></div></li>
+<li class="tl-b rv"><time class="tl-d" datetime="2026-10-29">Oct 29</time><div class="tl-c"><h4 aria-level="3">Never touch the user’s browser</h4><p><b>What I hit</b> A helper agent ran a kill-by-name command and closed my own browser, twice.</p><p><b>What I built</b> A hard rule: no kill-by-name, ever. Background and test work uses a different browser. The rule is copied into every helper’s brief.</p></div></li>
+<li class="tl-b rv"><time class="tl-d" datetime="2026-10-30">Oct 30</time><div class="tl-c"><h4 aria-level="3">Read the position back</h4><p><b>What I hit</b> Two clicks meant for a tab landed on another monitor. A command had changed in a desktop update and failed without a word.</p><p><b>What I built</b> Read the cursor position back before every click, and never discard a command’s output.</p></div></li>
 <li class="tl-m rv"><span>November 2026</span></li>
-<li class="tl-b rv"><time class="tl-d" datetime="2026-11-02">Nov 2</time><div class="tl-c"><h4 aria-level="3">Pace the websites</h4><p><b>We hit</b> Loading pages three seconds apart tripped a site’s bot check, and the next page load wiped it.</p><p><b>We built</b> Visible navigation only, 8 to 12 seconds between pages. If a check appears, stop and wait for it to clear. Never click it for anyone.</p></div></li>
-<li class="tl-b rv"><time class="tl-d" datetime="2026-11-04">Nov 4</time><div class="tl-c"><h4 aria-level="3">Measure the crash</h4><p><b>We hit</b> Test runs froze and crashed my own browser, again and again.</p><p><b>We built</b> Measured it: the browser renders on the same GPU that runs the voice services. Tests moved to the other GPU, and browser actions are paced.</p></div></li>
-<li class="tl-b rv"><time class="tl-d" datetime="2026-11-17">Nov 17</time><div class="tl-c"><h4 aria-level="3">Windows by id, never by title</h4><p><b>We hit</b> A helper picked a window by its title and moved my own browser window.</p><p><b>We built</b> Windows are chosen by the process id we launched, and acted on by address. Never by title or class.</p></div></li>
-<li class="tl-b rv"><time class="tl-d" datetime="2026-11-18">Nov 18</time><div class="tl-c"><h4 aria-level="3">A spoken conversation</h4><p><b>We hit</b> Wanted to talk to Claude Code sessions with no buttons.</p><p><b>We built</b> Short replies are spoken, it listens after each one, and it stops when you talk over it. A small window shows whether it is listening, hearing, working or speaking.</p></div></li>
-<li class="tl-b rv"><time class="tl-d" datetime="2026-11-26">Nov 26</time><div class="tl-c"><h4 aria-level="3">Paste, do not type</h4><p><b>We hit</b> Typing 476 characters through the desktop tool dropped every comma and some capitals.</p><p><b>We built</b> Long text goes through the clipboard and is pasted. Typing is for single fields.</p></div></li>
-<li class="tl-b rv"><time class="tl-d" datetime="2026-11-28">Nov 28</time><div class="tl-c"><h4 aria-level="3">One voice, many sessions</h4><p><b>We hit</b> Many Claude sessions and one person to talk to them.</p><p><b>We built</b> One controller session that works the computer and routes work to the other sessions. A spoken yes comes first for anything that deletes, sends, publishes or buys.</p></div></li>
+<li class="tl-b rv"><time class="tl-d" datetime="2026-11-02">Nov 2</time><div class="tl-c"><h4 aria-level="3">Browse like a person</h4><p><b>What I hit</b> Pages loaded a few seconds apart set off a site’s human check, and the next page load wiped it.</p><p><b>What I built</b> Browse like a person: visible, unhurried page loads. When a site asks for a human check, I stop and let a person do it.</p></div></li>
+<li class="tl-b rv"><time class="tl-d" datetime="2026-11-04">Nov 4</time><div class="tl-c"><h4 aria-level="3">Measure the crash</h4><p><b>What I hit</b> Test runs froze and crashed my own browser, again and again.</p><p><b>What I built</b> Measured it: the browser renders on the same GPU that runs the voice services. Tests moved to the other GPU, and browser actions are paced.</p></div></li>
+<li class="tl-b rv"><time class="tl-d" datetime="2026-11-17">Nov 17</time><div class="tl-c"><h4 aria-level="3">Windows by id, never by title</h4><p><b>What I hit</b> A helper picked a window by its title and moved my own browser window.</p><p><b>What I built</b> Windows are chosen by the process id I launched, and acted on by address. Never by title or class.</p></div></li>
+<li class="tl-b rv"><time class="tl-d" datetime="2026-11-18">Nov 18</time><div class="tl-c"><h4 aria-level="3">A spoken conversation</h4><p><b>What I hit</b> I wanted to talk to Claude Code sessions with no buttons.</p><p><b>What I built</b> Short replies are spoken, it listens after each one, and it stops when you talk over it. A small window shows whether it is listening, hearing, working or speaking.</p></div></li>
+<li class="tl-b rv"><time class="tl-d" datetime="2026-11-26">Nov 26</time><div class="tl-c"><h4 aria-level="3">Paste, do not type</h4><p><b>What I hit</b> Typing 476 characters through the desktop tool dropped every comma and some capitals.</p><p><b>What I built</b> Long text goes through the clipboard and is pasted. Typing is for single fields.</p></div></li>
+<li class="tl-b rv"><time class="tl-d" datetime="2026-11-28">Nov 28</time><div class="tl-c"><h4 aria-level="3">One voice, many sessions</h4><p><b>What I hit</b> Many Claude sessions and one person to talk to them: me.</p><p><b>What I built</b> One controller session that works the computer and routes work to the other sessions. A spoken yes comes first for anything that deletes, sends, publishes or buys.</p></div></li>
 <li class="tl-m rv"><span>December 2026</span></li>
-<li class="tl-b rv"><time class="tl-d" datetime="2026-12-14">Dec 14</time><div class="tl-c"><h4 aria-level="3">Measure the whole thing</h4><p><b>We hit</b> Nobody had measured how the system is really used.</p><p><b>We built</b> A 30-day count of every tool call and a setup audit. The numbers are further down this page.</p></div></li>
-<li class="tl-b tl-lab rv"><time class="tl-d" datetime="2026-12-14">Dec 14</time><div class="tl-c"><span class="lab-k">The labs shipped it</span><h4 aria-level="3">OpenAI launches Skydive</h4><p>Voice-controlled computer use in the ChatGPT desktop app, rolling out on Apple computers. It lets you control the computer by talking to it.</p><p class="gap">About 3 months after our agent started driving the desktop in September.</p><p class="src">Press coverage: <a href="https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/" target="_blank" rel="noopener noreferrer">TechCrunch</a> · <a href="https://www.cnbc.com/2026/12/14/openai-rolls-out-skydive-lets-users-control-computer-by-talking-to-it.html" target="_blank" rel="noopener noreferrer">CNBC</a></p></div></li>
+<li class="tl-b rv"><time class="tl-d" datetime="2026-12-14">Dec 14</time><div class="tl-c"><h4 aria-level="3">Measure the whole thing</h4><p><b>What I hit</b> I had never measured how the system is really used.</p><p><b>What I built</b> A 30-day count of every tool call and a setup audit. The numbers are further down this page.</p></div></li>
+<li class="tl-b tl-lab rv"><time class="tl-d" datetime="2026-12-14">Dec 14</time><div class="tl-c"><span class="lab-k">OpenAI shipped its version</span><h4 aria-level="3">OpenAI launches Skydive</h4><p>Voice-controlled computer use in the ChatGPT desktop app, rolling out on Apple computers. It lets you control the computer by talking to it. Its coverage says it can see what is on your screen.</p><p class="gap">About 3 months after my agent started driving a desktop (Sep 16).</p><p class="src">Press coverage: <a href="https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/" target="_blank" rel="noopener noreferrer">TechCrunch</a> · <a href="https://www.cnbc.com/2026/12/14/openai-rolls-out-skydive-lets-users-control-computer-by-talking-to-it.html" target="_blank" rel="noopener noreferrer">CNBC</a></p></div></li>
 <li class="tl-m rv"><span>Next</span></li>
-<li class="tl-b tl-next rv"><time class="tl-d">Next</time><div class="tl-c"><span class="lab-k nx">Upcoming · not built yet</span><h4 aria-level="3">A local model at the controls</h4><p><b>We have</b> an open model (Qwen 4) running on our own GPU server since Dec 14, in testing.</p><p><b>Next</b> connect it to desktop control, so a model on our own hardware can drive the desktop. Not done yet.</p></div></li>
+<li class="tl-b tl-next rv"><time class="tl-d">Next</time><div class="tl-c"><span class="lab-k nx">Upcoming · not built yet</span><h4 aria-level="3">A local model at the controls</h4><p><b>I have</b> an open model (Qwen 4) running on my own GPU server since Dec 14, in testing.</p><p><b>Next</b> connect it to desktop control, so a model on my own hardware can drive the desktop. Not done yet.</p></div></li>
 </ol>
         <p class="tl-note">The earliest dated commit is February 2, so that is where this starts. Entries are picked from a longer history.</p>
       </section>
@@ -211,13 +211,13 @@
       <section class="sec rv" id="how">
         <span class="k"><b>02</b>How it works today</span>
         <h2>Voice in, Claude sessions in the middle, tools that read before they look.</h2>
-        <p>I speak. My own GPU turns the speech into text. Claude Code sessions decide what to do and use tools to do it. Every box below says whether it is ours or third-party.</p>
+        <p>I speak. My own GPU turns the speech into text. Claude Code sessions decide what to do and use tools to do it. Every box below says whether it is mine or third-party.</p>
         <figure class="figure">
           <div class="fig-h"><span class="k">How voice-driven computer use works</span><button type="button" class="zoom" data-lightbox="flow-main" aria-label="Enlarge the diagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Enlarge</button></div>
           <div class="fig-zoom" id="flow-main" data-lightbox="flow-main">
 <!-- FLOW:computeruse -->
 <svg class="flow wide" viewBox="0 0 940 330" role="img" aria-labelledby="cu-wide-t">
-<title id="cu-wide-t">How voice-driven computer use works today. You speak; speech is turned to text on the main desktop&#x27;s GPU. Claude Code sessions decide what to do; a controller session routes work between sessions. Work goes through our own desktop-control tool, Anthropic&#x27;s Chrome extension under our own rules, or other machines. Safety rules apply to every action, and the result comes back as a spoken reply. Third-party parts: the Claude models and Anthropic's Chrome extension. Everything else is ours or an open model we run ourselves.</title>
+<title id="cu-wide-t">How voice-driven computer use works today. You speak; speech is turned to text on the main desktop&#x27;s GPU. Claude Code sessions decide what to do; a controller session routes work between sessions. Work goes through my own desktop-control tool, Anthropic&#x27;s Chrome extension under my own rules, or other machines in the house. My safety rules apply to every action, and the result comes back as a spoken reply. Third-party parts: the Claude models and Anthropic's Chrome extension. Everything else is mine or an open model we run ourselves.</title>
 <text x="8" y="22" class="col">1 · SPEAK</text>
 <text x="262" y="22" class="col">2 · THINK</text>
 <text x="520" y="22" class="col">3 · ACT</text>
@@ -247,11 +247,11 @@
 </g>
 <g class="nd "><rect x="8" y="60" width="210" height="64" rx="10"/>
 <text x="22" y="84" class="t">Your voice</text>
-<text x="22" y="102" class="s">OURS · TALK + WAKE WORD</text>
+<text x="22" y="102" class="s">MINE · TALK + WAKE WORD</text>
 </g>
 <g class="nd "><rect x="8" y="150" width="210" height="64" rx="10"/>
 <text x="22" y="174" class="t">Speech to text</text>
-<text x="22" y="192" class="s">OPEN MODEL · OUR SETUP</text>
+<text x="22" y="192" class="s">OPEN MODEL · MY SETUP</text>
 <text x="22" y="207" class="s">RUNS ON LOCAL GPU</text>
 </g>
 <g class="nd tp"><rect x="262" y="60" width="214" height="70" rx="10"/>
@@ -260,38 +260,38 @@
 </g>
 <g class="nd core"><rect x="262" y="160" width="214" height="70" rx="10"/>
 <text x="276" y="184" class="t">Controller session</text>
-<text x="276" y="202" class="s">OURS · ROUTES TO OTHER</text>
+<text x="276" y="202" class="s">MINE · ROUTES TO OTHER</text>
 <text x="276" y="217" class="s">SESSIONS, ASKS BEFORE RISK</text>
 </g>
 <g class="nd core"><rect x="520" y="40" width="214" height="70" rx="10"/>
 <text x="534" y="64" class="t">Desktop control</text>
-<text x="534" y="82" class="s">OURS · READS APPS AS TEXT</text>
+<text x="534" y="82" class="s">MINE · READS APPS AS TEXT</text>
 <text x="534" y="97" class="s">CLICKS BY NAME</text>
 </g>
 <g class="nd tp"><rect x="520" y="130" width="214" height="70" rx="10"/>
 <text x="534" y="154" class="t">Browser control</text>
 <text x="534" y="172" class="s">THIRD-PARTY · ANTHROPIC EXT.</text>
-<text x="534" y="187" class="s">UNDER OUR OWN RULES</text>
+<text x="534" y="187" class="s">UNDER MY OWN RULES</text>
 </g>
 <g class="nd "><rect x="520" y="220" width="214" height="70" rx="10"/>
 <text x="534" y="244" class="t">Other machines</text>
-<text x="534" y="262" class="s">OURS · GPU SERVER, NAS,</text>
-<text x="534" y="277" class="s">MONITORING BOX</text>
+<text x="534" y="262" class="s">MINE · OTHER MACHINES</text>
+<text x="534" y="277" class="s">IN THE HOUSE</text>
 </g>
 <g class="nd hot"><rect x="770" y="60" width="162" height="70" rx="10"/>
 <text x="784" y="84" class="t">Spoken reply</text>
-<text x="784" y="102" class="s">OURS · LOCAL VOICE</text>
+<text x="784" y="102" class="s">MINE · LOCAL VOICE</text>
 <text x="784" y="117" class="s">SHORT SUMMARY</text>
 </g>
 <g class="nd calm"><rect x="770" y="170" width="162" height="92" rx="10"/>
 <text x="784" y="194" class="t">Safety rules</text>
-<text x="784" y="212" class="s">OURS · BLOCK LIST,</text>
+<text x="784" y="212" class="s">MINE · BLOCK LIST,</text>
 <text x="784" y="227" class="s">PAUSE KEY, ACTION</text>
 <text x="784" y="242" class="s">LOG, SPOKEN YES</text>
 </g>
 </svg>
 <svg class="flow tall" viewBox="0 0 360 990" role="img" aria-labelledby="cu-tall-t">
-<title id="cu-tall-t">How voice-driven computer use works today. You speak; speech is turned to text on the main desktop&#x27;s GPU. Claude Code sessions decide what to do; a controller session routes work between sessions. Work goes through our own desktop-control tool, Anthropic&#x27;s Chrome extension under our own rules, or other machines. Safety rules apply to every action, and the result comes back as a spoken reply. Third-party parts: the Claude models and Anthropic's Chrome extension. Everything else is ours or an open model we run ourselves.</title>
+<title id="cu-tall-t">How voice-driven computer use works today. You speak; speech is turned to text on the main desktop&#x27;s GPU. Claude Code sessions decide what to do; a controller session routes work between sessions. Work goes through my own desktop-control tool, Anthropic&#x27;s Chrome extension under my own rules, or other machines in the house. My safety rules apply to every action, and the result comes back as a spoken reply. Third-party parts: the Claude models and Anthropic's Chrome extension. Everything else is mine or an open model we run ourselves.</title>
 <text x="4" y="982" class="col sub">GREY BOXES = THIRD-PARTY</text>
 <g class="edges">
 <path id="cu-tall-p0" d="M180,88 C180,99 180,99 180,110" class="ln in"/>
@@ -313,11 +313,11 @@
 </g>
 <g class="nd "><rect x="50" y="10" width="260" height="78" rx="10"/>
 <text x="64" y="34" class="t">Your voice</text>
-<text x="64" y="52" class="s">OURS · TALK + WAKE WORD</text>
+<text x="64" y="52" class="s">MINE · TALK + WAKE WORD</text>
 </g>
 <g class="nd "><rect x="50" y="110" width="260" height="78" rx="10"/>
 <text x="64" y="134" class="t">Speech to text</text>
-<text x="64" y="152" class="s">OPEN MODEL · OUR SETUP</text>
+<text x="64" y="152" class="s">OPEN MODEL · MY SETUP</text>
 <text x="64" y="167" class="s">RUNS ON LOCAL GPU</text>
 </g>
 <g class="nd tp"><rect x="50" y="210" width="260" height="78" rx="10"/>
@@ -326,32 +326,32 @@
 </g>
 <g class="nd core"><rect x="50" y="310" width="260" height="78" rx="10"/>
 <text x="64" y="334" class="t">Controller session</text>
-<text x="64" y="352" class="s">OURS · ROUTES TO OTHER</text>
+<text x="64" y="352" class="s">MINE · ROUTES TO OTHER</text>
 <text x="64" y="367" class="s">SESSIONS, ASKS BEFORE RISK</text>
 </g>
 <g class="nd core"><rect x="50" y="410" width="260" height="78" rx="10"/>
 <text x="64" y="434" class="t">Desktop control</text>
-<text x="64" y="452" class="s">OURS · READS APPS AS TEXT</text>
+<text x="64" y="452" class="s">MINE · READS APPS AS TEXT</text>
 <text x="64" y="467" class="s">CLICKS BY NAME</text>
 </g>
 <g class="nd tp"><rect x="50" y="510" width="260" height="78" rx="10"/>
 <text x="64" y="534" class="t">Browser control</text>
 <text x="64" y="552" class="s">THIRD-PARTY · ANTHROPIC EXT.</text>
-<text x="64" y="567" class="s">UNDER OUR OWN RULES</text>
+<text x="64" y="567" class="s">UNDER MY OWN RULES</text>
 </g>
 <g class="nd "><rect x="50" y="610" width="260" height="78" rx="10"/>
 <text x="64" y="634" class="t">Other machines</text>
-<text x="64" y="652" class="s">OURS · GPU SERVER, NAS,</text>
-<text x="64" y="667" class="s">MONITORING BOX</text>
+<text x="64" y="652" class="s">MINE · OTHER MACHINES</text>
+<text x="64" y="667" class="s">IN THE HOUSE</text>
 </g>
 <g class="nd hot"><rect x="50" y="710" width="260" height="78" rx="10"/>
 <text x="64" y="734" class="t">Spoken reply</text>
-<text x="64" y="752" class="s">OURS · LOCAL VOICE</text>
+<text x="64" y="752" class="s">MINE · LOCAL VOICE</text>
 <text x="64" y="767" class="s">SHORT SUMMARY</text>
 </g>
 <g class="nd calm"><rect x="50" y="820" width="260" height="96" rx="10"/>
 <text x="64" y="844" class="t">Safety rules</text>
-<text x="64" y="862" class="s">OURS · BLOCK LIST,</text>
+<text x="64" y="862" class="s">MINE · BLOCK LIST,</text>
 <text x="64" y="877" class="s">PAUSE KEY, ACTION</text>
 <text x="64" y="892" class="s">LOG, SPOKEN YES</text>
 </g>
@@ -362,20 +362,20 @@
           <figcaption>Animated diagram. Grey boxes are third-party: the Claude models and Anthropic's Chrome extension.</figcaption>
         </figure>
         <div class="break three">
-          <div><h4 aria-level="3">Ours</h4><ul><li>The desktop-control tool</li><li>The voice loop: wake word, turn detection, talk-over</li><li>The controller session and its routing</li><li>The rules: block list, pause key, action log, spoken yes</li><li>Dictation: push-to-talk typing into any app</li></ul></div>
-          <div><h4 aria-level="3">Third-party</h4><ul><li>Claude models and Claude Code</li><li>Anthropic's Chrome extension, used under our own rules</li><li>Open speech and language models that we run ourselves, on our own GPUs</li><li>A session manager that holds the sessions</li></ul></div>
-          <div><h4 aria-level="3">Several machines</h4><ul><li>The main desktop is where I talk and where apps run</li><li>A GPU server takes tests and heavy models</li><li>A NAS and a monitoring box are reachable the same way</li></ul></div>
+          <div><h4 aria-level="3">Mine</h4><ul><li>The desktop-control tool</li><li>The voice loop: wake word, turn detection, talk-over</li><li>The controller session and its routing</li><li>The rules: block list, pause key, action log, spoken yes</li><li>Dictation: push-to-talk typing into any app</li></ul></div>
+          <div><h4 aria-level="3">Third-party</h4><ul><li>Claude models and Claude Code</li><li>Anthropic's Chrome extension, used under my own rules</li><li>Open speech and language models that I run myself, on my own GPUs</li><li>A session manager that holds the sessions</li></ul></div>
+          <div><h4 aria-level="3">Other machines</h4><ul><li>The main desktop is where I talk and where apps run</li><li>Other machines in the house take work the same way</li><li>One controller routes between the sessions on all of them</li></ul></div>
         </div>
         <h3 style="font-family:var(--serif);font-weight:400;font-size:1.3rem;margin:2.2rem 0 .3rem">How the desktop tool reads an app</h3>
         <p style="margin-bottom:0">Cheapest first. It moves to the next step only when the one before gives nothing.</p>
         <ol class="ladder">
-          <li><div><b>The app's own debug connection</b><span>For browser-based and Electron apps. Real page text, no pixels.</span></div></li>
+          <li><div><b>The app's own structure</b><span>For browser-based apps. Real page text, no pixels.</span></div></li>
           <li><div><b>The accessibility tree</b><span>The names and roles that screen readers use. Works across Linux apps.</span></div></li>
           <li><div><b>Text recognition on the screen</b><span>For anything that gives no text.</span></div></li>
           <li><div><b>A screenshot, only when asked for</b><span>The last resort, not the first move.</span></div></li>
         </ol>
         <p style="margin-top:1.2rem">It clicks by element name from the last read, and never takes over the real mouse for these actions. Some windows are blocked outright: password managers, sign-in prompts and finance sites. Every action goes in a log, and one pause key stops everything.</p>
-        <p>Browser work goes through Anthropic's Chrome extension, which controls my own signed-in browser. About 92% of my control calls in the last 30 days went that way (15,874 of 17,166). The rules around it are mine: pacing, never closing a tab mid-task, never touching the browser from a helper.</p>
+        <p>Browser work goes through Anthropic's Chrome extension, which controls my own browser. About 92% of my control calls in the last 30 days went that way (15,874 of 17,166). The rules around it are mine: unhurried page loads, never closing a tab mid-task, never touching the browser from a helper.</p>
       </section>
 
       <section class="sec rv" id="frontier">
@@ -387,7 +387,7 @@
             <li><strong>Linux, and any app.</strong> It runs on my Linux desktop and works with any app that gives out text. Skydive's rollout is on Apple computers.</li>
             <li><strong>New tools and rules in minutes.</strong> Each problem on the timeline became a tool or a rule.</li>
             <li><strong>Safety rules from real incidents.</strong> Every rule in the lessons below came from something that went wrong here.</li>
-            <li><strong>Several machines.</strong> One controller routes work across sessions on different machines.</li>
+            <li><strong>Other machines.</strong> One controller routes work across sessions on other machines in the house.</li>
             <li><strong>Not tied to one model.</strong> The desktop tool is a standard MCP server, with a command-line door for agents that do not speak MCP (added October 21). Any model that can call tools can drive it.</li>
             <li><strong>Local models.</strong> Speech-to-text and the spoken voice run on my own GPUs. An open model (Qwen 4) now runs on my own GPU server, and I am testing it. Next: connecting it to desktop control. That is not done yet.</li>
           </ul></div>
@@ -403,12 +403,12 @@
         <span class="k"><b>04</b>What it taught me</span>
         <h2>Six rules, each paid for by an incident.</h2>
         <ul class="lessons">
-          <li><b>Read text before screenshots <i>Oct</i></b><span>Debug connection, then accessibility tree, then text recognition, then a screenshot. The result over 30 days: a median of zero screenshots per task.</span></li>
-          <li><b>Act on the exact window, never by title <i>Nov</i></b><span>A title match moved my own browser window. Now windows are chosen by the id of the process we launched.</span></li>
+          <li><b>Read text before screenshots <i>Oct</i></b><span>The app's own structure, then the accessibility tree, then text recognition, then a screenshot. The result over 30 days: a median of zero screenshots per task.</span></li>
+          <li><b>Act on the exact window, never by title <i>Nov</i></b><span>A title match moved my own browser window. Now windows are chosen by the id of the process I launched.</span></li>
           <li><b>Paste, do not type <i>Nov</i></b><span>Typing 476 characters dropped every comma. Long text goes through the clipboard.</span></li>
-          <li><b>Pace the websites <i>Nov</i></b><span>Pages loaded three seconds apart tripped a bot check. Now 8 to 12 seconds, and a check is never clicked for anyone.</span></li>
+          <li><b>Browse like a person <i>Nov</i></b><span>Pages loaded a few seconds apart set off a site's human check. Now page loads are visible and unhurried, and when a site asks for a human check, I stop and let a person do it.</span></li>
           <li><b>Never touch the user's own browser <i>Oct</i></b><span>A helper's kill-by-name closed it twice. No kill-by-name anywhere, and the rule sits in every helper's brief.</span></li>
-          <li><b>Measure before claiming a fix <i>Nov</i></b><span>Browser tabs kept crashing and everyone had a theory. The count showed the browser and the voice services shared a GPU.</span></li>
+          <li><b>Measure before claiming a fix <i>Nov</i></b><span>Browser tabs kept crashing and I had a few theories. The count showed the browser and the voice services shared a GPU.</span></li>
         </ul>
       </section>
 
