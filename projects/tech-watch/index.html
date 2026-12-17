@@ -7,7 +7,7 @@
 <meta name="description" content="Tech Watch: security and AI news grouped into stories and scored against what I run, beside the bugs on my own machines. Either becomes a weekly to-do.">
 <!-- PROJECT PAGE TEMPLATE: every project page keeps the same sections: hero card, 01 problem, 02 what I built,
      03 how it works (diagram + breakdown), 04 tools, 05 proof, 06 how it's tested and run, 07 what I'd do next, 08 skill tags.
-     All example data is invented (web-01, db-01, CVE-2099-*). -->
+     The hero example is invented (web-01, db-01, CVE-2099-*); machines in the desktop screenshots are invented too. -->
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://daryllgomas.com/projects/tech-watch/">
 <meta property="og:type" content="website">
@@ -58,6 +58,37 @@
 .tw figcaption { position: relative; margin-top: .3rem; font: 400 .64rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-faint); text-align: right; }
 .picnote-unused { margin: 1.2rem 0 0; padding: .8rem 1rem; border-radius: 12px; border: 1px dashed rgba(224,164,92,.45); color: var(--amber-hi); font: 400 .8rem var(--mono); }
 .sec .lead { color: var(--ink-dim); }
+/* Screenshots of the real apps (pattern from the invoicing page). Landscape shots scroll sideways when enlarged on a
+   phone; portrait phone shots fit the screen height instead. */
+.shot-img { display: block; width: 100%; height: auto; }
+.shots { align-items: start; }
+.shots .wide { grid-column: 1 / -1; }
+.shots figcaption { display: flex; align-items: center; justify-content: space-between; gap: .4rem .9rem; flex-wrap: wrap; line-height: 1.5; }
+.shots figcaption b { font-weight: 400; color: var(--ink-dim); }
+.shots .fig-zoom { background: #0b0f1c; }
+.lb .fig-zoom { text-align: center; }
+.lb .fig-zoom .shot-img { width: auto; max-width: 100%; max-height: calc(100vh - 7rem); margin: 0 auto; }
+@media (max-width: 700px) { .lb .fig-zoom .shot-img.land { width: 1000px; max-width: none; max-height: none; } }
+.phones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem 1.1rem; margin-top: 1.2rem; align-items: start; }
+.phone { margin: 0; }
+.phone .ph { display: block; width: 100%; cursor: zoom-in; border-radius: 26px; padding: 6px; border: 1px solid var(--line-2); background: linear-gradient(180deg, #252a3a, #0d1019);
+  box-shadow: 0 30px 60px -34px #000, inset 0 1px 0 rgba(255,255,255,.06); transition: border-color .25s, transform .25s; }
+.phone .ph:hover, .phone .ph:focus-visible { border-color: rgba(224,164,92,.55); transform: translateY(-2px); }
+.phone .ph .fig-zoom { display: block; border-radius: 20px; overflow: hidden; background: #0b0f1c; }
+.phone figcaption { margin-top: .65rem; font: 400 .66rem/1.5 var(--mono); letter-spacing: .03em; color: var(--ink-faint); }
+.phone figcaption b { display: block; margin-bottom: .15rem; font-weight: 500; font-size: .6rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-dim); }
+.lb .fig-zoom .shot-img.tall { border-radius: 18px; }
+.shot-note, .sec .shot-note { max-width: none; margin-top: .8rem; font: 400 .64rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-faint); }
+@media (max-width: 700px) {
+  .phones { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem .8rem; }
+  .phone .ph { border-radius: 20px; padding: 4px; } .phone .ph .fig-zoom { border-radius: 16px; }
+  .shots { grid-template-columns: 1fr; }
+}
+/* screenshots inline in the sections; the "On my phone" panel in 02 */
+.phone-panel { margin-top: 2.6rem; padding: clamp(1rem, 3vw, 1.8rem); border: 1px solid var(--line-2); border-radius: 18px;
+  background: radial-gradient(80% 60% at 90% 0%, rgba(143,168,232,.10), transparent 70%), linear-gradient(180deg, rgba(255,255,255,.025), rgba(255,255,255,.005)); }
+.phone-panel .sub-h:first-child { margin-top: 0; }
+.phone-panel .lead { font-family: var(--serif); font-size: clamp(1.35rem, 2.4vw, 1.7rem); line-height: 1.25; color: var(--ink); margin-bottom: 1rem; }
 </style>
 </head>
 <body>
@@ -91,8 +122,9 @@
         <h1>Tech Watch</h1>
         <p class="tagline">The news that matters, and the fixes my machines need.</p>
         <p class="sum">Not another feed reader. It reads security and AI news, groups the articles into stories and scores them against what I run. Beside the news it shows the daily patch report from SENTINEL, my own monitoring system, which lists the bugs on my own machines. Either one becomes a to-do for my weekly maintenance day, on my task board (Life OS, my own task system): one key to see the task, Enter to add it.</p>
+        <p class="sum">Since December it's on my phone too: a native Android companion app with the same lists, the reader and the one-tap Saturday task. It only works on my home Wi-Fi.</p>
         <p class="sum">Built so I can read nothing until something matters.</p>
-        <div class="tags"><span class="tag">Security news</span><span class="tag">Patch management</span><span class="tag">Rust</span><span class="tag">Claude Haiku</span><span class="tag">Life OS</span></div>
+        <div class="tags"><span class="tag">Security news</span><span class="tag">Patch management</span><span class="tag">Rust</span><span class="tag">Claude Haiku</span><span class="tag">Life OS</span><span class="tag">Android</span></div>
       </div>
       <!-- Example only: invented machines (web-01, db-01) and invented bug ids (CVE-2099-*). -->
       <figure class="tw" aria-label="Example: a news story and the daily patch report, either becomes a Saturday task; invented data">
@@ -122,7 +154,7 @@
       <div><b>1–5</b><span>every item scored against a list of what I run</span></div>
       <div><b>18</b><span>service status pages checked every 5 minutes</span></div>
       <div><b>q · Enter</b><span>from a bug to a Saturday task, checked for duplicates</span></div>
-      <div><b>251</b><span>automated tests</span></div>
+      <div><b>420</b><span>automated tests</span></div>
     </div>
   </article>
 
@@ -150,13 +182,71 @@
       <section class="sec rv" id="built">
         <span class="k"><b>02</b>What I built</span>
         <h2>One quiet screen that knows what I run.</h2>
-        <p>Tech Watch is a small server that runs at home, plus a desktop app that shows it. It does three things a feed reader doesn't:</p>
+        <p>Tech Watch is a small server that runs at home, plus a desktop app and a phone app that show it. It does three things a feed reader doesn't:</p>
         <ul class="list">
           <li><strong>Related articles become one story.</strong> Claude Haiku names the event behind each headline. Later articles about the same event join that story, and links found between stories are remembered.</li>
           <li><strong>The bugs on my own machines, beside the news.</strong> The Status tab reads SENTINEL's daily patch report and shows which serious bugs have a fix ready, which machines need a reboot, and which bugs are still waiting on a fix. It says which machines were checked, and never claims an all-clear.</li>
           <li><strong>What matters becomes a task.</strong> On a top-scored story or a fix from the patch report, one key shows the exact task. Enter checks my task board for an existing one, then adds it to the Tech board, due Saturday.</li>
         </ul>
-        <p style="margin-top:1rem">Around that, on the same Status tab: the status pages of 18 services, internet outages on a globe, and the bugs attackers are using right now.</p>
+        <div class="shots">
+          <figure class="wide">
+            <div class="fig-zoom" id="shot-actnow" data-lightbox="shot-actnow"><img class="shot-img land" src="img/desk-actnow.jpg" width="1256" height="800" loading="lazy" alt="Tech Watch desktop app, All tab: three score-5 security stories pinned under ACT NOW, each with a short summary and Queue Saturday and Not for us buttons. A few words naming our systems are blurred"></div>
+            <figcaption><span><b>ACT NOW.</b> Score-5 stories stay pinned on top until I decide: queue it for Saturday, or not for us. · Desktop · live news</span><button type="button" class="zoom" data-lightbox="shot-actnow" aria-label="Enlarge: ACT NOW"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Enlarge</button></figcaption>
+          </figure>
+          <figure class="wide">
+            <div class="fig-zoom" id="shot-status" data-lightbox="shot-status"><img class="shot-img land" src="img/desk-status.jpg" width="1600" height="625" loading="lazy" alt="The Status tab: a one-line summary of service problems, then On our machines from the daily patch report, with invented machines: 2 fixes ready, 1 reboot needed, a Queue Saturday button on each row; service status cards below"></div>
+            <figcaption><span><b>On our machines.</b> Beside the news: the bugs on my own machines that have a fix ready, from SENTINEL's daily patch report. · Desktop · live news · invented machines</span><button type="button" class="zoom" data-lightbox="shot-status" aria-label="Enlarge: On our machines"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Enlarge</button></figcaption>
+          </figure>
+        </div>
+        <p style="margin-top:1.4rem">Around that, on the same Status tab: the status pages of 18 services, internet outages on a globe, and the bugs attackers are using right now.</p>
+        <div class="phone-panel" id="phone">
+          <h3 class="sub-h">On my phone · new in December</h3>
+          <p class="lead">The same watch, in my pocket.</p>
+        <p>In December I built a companion app for my Android phone. It's native (Kotlin and Jetpack Compose, no web page inside) and reads the same server as the desktop app:</p>
+        <ul class="list">
+          <li><strong>The same lists.</strong> News, AI, Security and Videos, with ACT NOW pinned on top until I decide.</li>
+          <li><strong>The reader, point first.</strong> Three short lines (what happened, why it matters to us, what to do), then the clean article. Tap a picture to zoom.</li>
+          <li><strong>Queue Saturday.</strong> One tap shows the exact task; Add puts it on my Tech board, due Saturday. It's the same task the desktop's q makes, and the server checks the board first, so a story is never added twice.</li>
+          <li><strong>Not for us,</strong> with a short window to undo.</li>
+          <li><strong>GitHub and Status.</strong> The GitHub scan, the service status pages, and "On our machines", where a fix can go to Saturday the same way.</li>
+          <li><strong>Saved stories, search and filters,</strong> kept on the phone.</li>
+          <li><strong>A hand-off from my Life app.</strong> Its critical card opens the story straight in Tech Watch.</li>
+        </ul>
+          <div class="phones">
+          <figure class="phone">
+            <button type="button" class="ph" data-lightbox="shot-p-actnow" aria-label="Enlarge the phone screen: ACT NOW"><span class="fig-zoom" id="shot-p-actnow"><img class="shot-img tall" src="img/phone-actnow.jpg" width="540" height="1117" loading="lazy" alt="Phone app, News: the ACT NOW card with a score-5 story, a green Queue Saturday button and Not for us; scored stories below, their pictures blurred, and a clause naming what we use blurred. Test data"></span></button>
+            <figcaption><b>ACT NOW</b>Queue Saturday shows the task first; Not for us is one tap. Test data.</figcaption>
+          </figure>
+          <figure class="phone">
+            <button type="button" class="ph" data-lightbox="shot-p-preview" aria-label="Enlarge the phone screen: The exact task"><span class="fig-zoom" id="shot-p-preview"><img class="shot-img tall" src="img/phone-preview.jpg" width="540" height="1117" loading="lazy" alt="Phone app: the Add to Saturday maintenance sheet with the server's exact task: board Tech, due Saturday, title, next action, done when and notes. Test data"></span></button>
+            <figcaption><b>The exact task</b>The server's own text, before anything is added. Test data.</figcaption>
+          </figure>
+          <figure class="phone">
+            <button type="button" class="ph" data-lightbox="shot-p-queued" aria-label="Enlarge the phone screen: Queued"><span class="fig-zoom" id="shot-p-queued"><img class="shot-img tall" src="img/phone-queued.jpg" width="540" height="1065" loading="lazy" alt="Phone app on my phone, News: the ACT NOW card for a PHP security release, now reading Queued, Sat, Dec 19; more score-5 stories and today's list below. Task number and article pictures hidden"></span></button>
+            <figcaption><b>Queued</b>From my phone: on the Saturday list, and off Life's critical card.</figcaption>
+          </figure>
+          <figure class="phone">
+            <button type="button" class="ph" data-lightbox="shot-p-reader" aria-label="Enlarge the phone screen: The reader"><span class="fig-zoom" id="shot-p-reader"><img class="shot-img tall" src="img/phone-reader.jpg" width="540" height="1065" loading="lazy" alt="Phone app on my phone, the reader: a score-5 story with the point first (what happened, why it matters to us, what to do), already queued for Saturday. The why-it-matters text and the article's picture are blurred"></span></button>
+            <figcaption><b>The reader</b>The point first, then the clean article. Tap a picture to zoom.</figcaption>
+          </figure>
+          <figure class="phone">
+            <button type="button" class="ph" data-lightbox="shot-p-github" aria-label="Enlarge the phone screen: GitHub"><span class="fig-zoom" id="shot-p-github"><img class="shot-img tall" src="img/phone-github.jpg" width="540" height="1065" loading="lazy" alt="Phone app on my phone, GitHub tab: the AI and Claude tools section, new and rising repositories with a verdict, stars a day and licence; their names and summaries are blurred"></span></button>
+            <figcaption><b>GitHub</b>New tools worth a look, grouped by what I work on.</figcaption>
+          </figure>
+          <figure class="phone">
+            <button type="button" class="ph" data-lightbox="shot-p-status" aria-label="Enlarge the phone screen: Status"><span class="fig-zoom" id="shot-p-status"><img class="shot-img tall" src="img/phone-status.jpg" width="540" height="1065" loading="lazy" alt="Phone app on my phone, Status tab: 13 of 18 services working, then On our machines from SENTINEL's patch report with one fix already queued for Saturday, then service cards. Machine name, task number, version and counts hidden"></span></button>
+            <figcaption><b>Status</b>Services, and a fix for one of my machines, already queued.</figcaption>
+          </figure>
+          </div>
+          <p class="shot-note">Taken on my phone, December 17, 2026, except the first two (the app's own screens, drawn with test data) · task numbers, a machine name and other sites' pictures are hidden; what we run, patch counts and other people's repositories are blurred</p>
+        <h3 class="sub-h">Locked down on purpose</h3>
+        <ul class="list">
+          <li><strong>Home Wi-Fi only.</strong> The app talks to one HTTPS name, and that name points to a private address inside my network. Away from home it says so.</li>
+          <li><strong>The phone sends a story's id, never task text.</strong> The server builds the task from its own copy of the story.</li>
+          <li><strong>A narrow key.</strong> The server's key to my task board can only list and add tasks, and only on the Tech board.</li>
+          <li><strong>Nothing in the background.</strong> No notifications, nothing at startup: it works only while it's open.</li>
+        </ul>
+        </div>
       </section>
 
       <section class="sec rv" id="how">
@@ -311,14 +401,25 @@
           <div><h4 aria-level="3">Queue</h4><ul><li>The exact task shown first; Enter adds it</li><li>A duplicate check by a marker in the task</li><li>Due next Saturday, on the Tech board</li></ul></div>
           <div><h4 aria-level="3">Fix</h4><ul><li>By hand, at Saturday maintenance</li><li>Proposed: close the task with proof when the patch report no longer lists the bug</li></ul></div>
         </div>
+        <div class="shots">
+          <figure class="wide">
+            <div class="fig-zoom" id="shot-reader" data-lightbox="shot-reader"><img class="shot-img land" src="img/desk-reader.jpg" width="1110" height="318" loading="lazy" alt="The reader: a score-5 story with the point first in three boxes (what happened, why it matters to us, what to do; the middle one blurred, as it names what we run), and buttons to queue it, mark it not for us, or hide the point"></div>
+            <figcaption><span><b>The point first.</b> Three lines before the article: what happened, why it matters to us, what to do. · Desktop · live news</span><button type="button" class="zoom" data-lightbox="shot-reader" aria-label="Enlarge: The point first"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Enlarge</button></figcaption>
+          </figure>
+          <figure class="wide">
+            <div class="fig-zoom" id="shot-queue" data-lightbox="shot-queue"><img class="shot-img land" src="img/desk-queue.jpg" width="900" height="560" loading="lazy" alt="The q preview over the list: the exact task Tech Watch will add to the Tech board, with title, next action, done when, due Saturday and notes with the story link, confirmed with Enter"></div>
+            <figcaption><span><b>q, then Enter.</b> The exact task is shown first. Enter adds it to the Tech board, due Saturday. · Desktop · live news</span><button type="button" class="zoom" data-lightbox="shot-queue" aria-label="Enlarge: q, then Enter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Enlarge</button></figcaption>
+          </figure>
+        </div>
       </section>
 
       <section class="sec rv" id="tools">
         <span class="k"><b>04</b>Tools</span>
-        <h2>Two small Rust programs and one AI scorer.</h2>
+        <h2>Two small Rust programs, a phone app and one AI scorer.</h2>
         <div class="tools">
-          <div class="tool"><b>Rust server</b><span>one binary: collects, scores, serves the app, read-only on the home network</span></div>
+          <div class="tool"><b>Rust server</b><span>one binary: collects, scores, serves both apps, on the home network only; the phone can add one task or mark one story, nothing else</span></div>
           <div class="tool"><b>Rust desktop app</b><span>a native window (egui), not a web page</span></div>
+          <div class="tool"><b>Kotlin + Jetpack Compose</b><span>the phone app: native Android, no web page inside</span></div>
           <div class="tool"><b>Claude Haiku</b><span>scores and groups the news</span></div>
           <div class="tool"><b>SENTINEL patch report</b><span>what is installed, and what needs fixing</span></div>
           <div class="tool"><b>Life OS</b><span>the task board, through its own command-line tool</span></div>
@@ -339,17 +440,20 @@
           <li>That evening, 14 of the 59 stories held two articles or more. The grouping isn't perfect: now and then it joins events that are only loosely related.</li>
           <li>The task hand-off is in real use: a news story about a security threat became a task on the Tech board, and that task has been worked and closed.</li>
           <li>The machines strip went live on December 5, 2026. It adds its first real task the first time a fix shows up for one of my machines.</li>
+          <li>The phone app is in real use too: on December 16, 2026, a story about a Linux kernel flaw went from the phone to the Tech board as a task, and a tap on my Life app's critical card opened a story straight in Tech Watch.</li>
         </ul>
-        <p style="margin-top:1.2rem;font-size:.9rem;color:var(--ink-faint)">The live screens show machine names and software versions, so this page uses invented examples.</p>
+        <p style="margin-top:1.2rem;font-size:.9rem;color:var(--ink-faint)">The screenshots on this page are the real apps. On the desktop ones the machines are invented (web-01, db-01). Most phone screens come from my phone; two are the app's own screens, drawn with test data. Anything that says which systems I run, my patch numbers or other people's repositories is blurred.</p>
       </section>
 
       <section class="sec rv" id="run">
         <span class="k"><b>06</b>How it's tested and run</span>
         <h2>Reviewed by two AIs, proven against a fake.</h2>
         <ol class="steps">
-          <li><div><b>251 automated tests</b><span>91 on the server and 160 in the desktop app.</span></div></li>
+          <li><div><b>292 automated tests on the computers</b><span>125 on the server, 162 in the desktop app and 5 in the queue code they share.</span></div></li>
+          <li><div><b>The phone app: 128 tests, no network</b><span>Saved server answers, hostile ones too (broken JSON, huge answers, pictures whose bytes lie), hostile links from other apps, and every screen drawn at my phone's size, failing on cut-off text or a touch area under 48 dp.</span></div></li>
           <li><div><b>Picture first</b><span>New screens start as a picture I approve. Each one is then built on a test copy and tried before it goes live.</span></div></li>
           <li><div><b>Two outside reviewers</b><span>The machines strip went through four review rounds by a fresh Claude model and three by Gemini before it shipped. Every finding was checked against the code.</span></div></li>
+          <li><div><b>Two reviewers on the phone work</b><span>Gemini reviewed each new server route the phone uses until it said ship. A fresh Opus model reviewed the phone app cold, at its first release and at each change that sends anything to the server.</span></div></li>
           <li><div><b>Proven against a fake</b><span>The task path ran end to end against a stand-in for the task tool: one task added, a second press added nothing, and an old report added nothing.</span></div></li>
           <li><div><b>Runs quietly</b><span>Timers on a home server run it every 30 minutes and every 5 minutes. A check warns me at my desk if it stops working, and I keep a rollback copy of each release.</span></div></li>
         </ol>
@@ -364,6 +468,7 @@
           <li>Tag news stories against the real package lists ("installed on …"), not a word list.</li>
           <li>Bring more machines into SENTINEL's inventory, so fewer show as "not checked".</li>
           <li>Show several stories that are really one situation as one group.</li>
+          <li>A Gemini review of the phone app itself (its server side has had one).</li>
         </ul>
       </section>
 
@@ -371,7 +476,7 @@
         <span class="k"><b>08</b>Skill tags</span>
         <div class="tags" style="gap:.5rem">
           <a class="tag" href="../../?skill=Security#work">Security</a><a class="tag" href="../../?skill=Monitoring#work">Monitoring</a>
-          <span class="tag">Patch management</span><span class="tag">Vulnerability management</span><span class="tag">Rust</span><span class="tag">Claude Haiku</span><span class="tag">Automation</span><span class="tag">AI-assisted build</span>
+          <span class="tag">Patch management</span><span class="tag">Vulnerability management</span><span class="tag">Rust</span><span class="tag">Claude Haiku</span><span class="tag">Automation</span><span class="tag">Android</span><span class="tag">Kotlin</span><span class="tag">Jetpack Compose</span><span class="tag">AI-assisted build</span>
         </div>
         <div class="pager" style="margin-top:2.4rem">
           <a href="../../#work"><span class="k">← Back</span><b>All projects</b></a>
