@@ -42,11 +42,38 @@
   .shot-img { display: block; width: 100%; height: auto; }
   .demo-win .fig-zoom { background: #0b0f1c; }
   .demo .shot-cap { display: flex; align-items: center; justify-content: space-between; gap: .8rem; flex-wrap: wrap; }
-  .shots { align-items: start; }
-  .shots .wide { grid-column: 1 / -1; }
-  .shots figcaption { display: flex; align-items: center; justify-content: space-between; gap: .4rem .9rem; flex-wrap: wrap; line-height: 1.5; }
-  .shots figcaption b { font-weight: 400; color: var(--ink-dim); }
-  .shots .fig-zoom { background: #0b0f1c; }
+  /* 02: one screenshot at a time, thumbnails below; Enlarge opens it full screen with ‹ › to step through */
+  .gal { margin-top: 1.4rem; }
+  .gal-main { border: 1px solid var(--line-2); border-radius: 14px; overflow: hidden; background: #0b0f1c; }
+  .gal-stage { position: relative; }
+  .gal-stage .fig-zoom { height: clamp(240px, 52vh, 460px); display: flex; align-items: center; justify-content: center; background: #0b0f1c; }
+  .gal-stage .shot-img { width: 100%; height: 100%; object-fit: contain; }
+  .gal-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line-2);
+    background: rgba(8,11,20,.78); color: var(--ink); font: 400 1.5rem/1 var(--serif); cursor: pointer; display: flex; align-items: center; justify-content: center; padding-bottom: 3px; }
+  .gal-nav:hover { border-color: rgba(224,164,92,.6); }
+  .gal-nav.prev { left: .6rem; } .gal-nav.next { right: .6rem; }
+  .gal figcaption { display: flex; align-items: center; justify-content: space-between; gap: .4rem .9rem; flex-wrap: wrap; line-height: 1.5;
+    padding: .7rem .9rem; border-top: 1px solid var(--line); font-family: var(--mono); font-size: .66rem; letter-spacing: .05em; color: var(--ink-faint); }
+  .gal figcaption b { font-weight: 400; color: var(--ink-dim); }
+  .gal-ctl { display: inline-flex; align-items: center; gap: .7rem; }
+  .gal-n { font-style: normal; }
+  .gal-thumbs { display: grid; grid-template-columns: repeat(6, 1fr); gap: .6rem; margin-top: .7rem; }
+  .gal-th { padding: 0; border: 1px solid var(--line-2); border-radius: 10px; overflow: hidden; background: #0b0f1c; cursor: pointer; color: var(--ink-faint); text-align: left; opacity: .62; transition: opacity .2s, border-color .2s; }
+  .gal-th img { display: block; width: 100%; height: 58px; object-fit: cover; object-position: top left; }
+  .gal-th span { display: block; padding: .35rem .5rem; font: 400 .6rem var(--mono); letter-spacing: .04em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .gal-th:hover { opacity: .9; }
+  .gal-th[aria-pressed="true"] { opacity: 1; border-color: rgba(224,164,92,.65); color: var(--ink); }
+  @media (max-width: 700px) {
+    .gal-stage .fig-zoom { height: clamp(200px, 66vw, 420px); }
+    .gal-nav { width: 34px; height: 34px; }
+    .gal-thumbs { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; }
+    .gal-th { flex: 0 0 110px; scroll-snap-align: start; }
+  }
+  .lb-step { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line-2);
+    background: rgba(8,11,20,.85); color: var(--ink); font: 400 1.7rem/1 var(--serif); cursor: pointer; padding-bottom: 4px; }
+  .lb-step:hover { border-color: rgba(224,164,92,.6); }
+  .lb-step.prev { left: .8rem; } .lb-step.next { right: .8rem; }
+  .lb-step[hidden] { display: none; }
   .lb .fig-zoom { text-align: center; }
   .lb .fig-zoom .shot-img { width: auto; max-width: 100%; max-height: calc(100vh - 7rem); margin: 0 auto; }
   @media (max-width: 700px) { .lb .fig-zoom .shot-img { width: 1000px; max-width: none; max-height: none; } }
@@ -151,31 +178,23 @@
 
         <h3 class="sub-h">A look inside</h3>
         <p>Every screen below is the real app running on sample data. The clients are invented.</p>
-        <div class="shots">
-          <figure class="wide">
-            <div class="fig-zoom" id="shot-clients" data-lightbox="shot-clients"><img class="shot-img" src="img/sample-clients.jpg" width="1248" height="962" loading="lazy" alt="Clients, sample data: a list of invented clients beside one client's card with rate, 25 minutes logged and not billed, $300 owed and the next renewal; a Not billed yet box with Bill, Free and Void buttons; contact details, one system and to-dos"></div>
-            <figcaption><span><b>Clients.</b> Time waiting for Bill or Free sits on the client's card. · Example · invented clients</span><button type="button" class="zoom" data-lightbox="shot-clients" aria-label="Enlarge the Clients screenshot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Enlarge</button></figcaption>
+        <div class="gal" data-gallery>
+          <figure class="gal-main">
+            <div class="gal-stage">
+              <div class="fig-zoom" id="shot-gal" data-lightbox="shot-gal"><img class="shot-img" src="img/sample-clients.jpg" width="1248" height="962" loading="lazy" alt="Clients, sample data: a list of invented clients beside one client's card with rate, 25 minutes logged and not billed, $300 owed and the next renewal; a Not billed yet box with Bill, Free and Void buttons; contact details, one system and to-dos"></div>
+              <button type="button" class="gal-nav prev" aria-label="Previous screenshot"><span aria-hidden="true">‹</span></button>
+              <button type="button" class="gal-nav next" aria-label="Next screenshot"><span aria-hidden="true">›</span></button>
+            </div>
+            <figcaption><span class="gal-cap"><b>Clients.</b> Time waiting for Bill or Free sits on the client's card. · Example · invented clients</span><span class="gal-ctl"><i class="gal-n" aria-live="polite">1 / 6</i><button type="button" class="zoom" data-lightbox="shot-gal" aria-label="Enlarge this screenshot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Enlarge</button></span></figcaption>
           </figure>
-          <figure class="wide">
-            <div class="fig-zoom" id="shot-jobs" data-lightbox="shot-jobs"><img class="shot-img" src="img/sample-jobs.jpg" width="1248" height="702" loading="lazy" alt="Jobs and Invoices, sample data: a filter for All, Draft, Sent, Paid and Waived with counts, and invoices with status pills (Draft, Sent, Part paid, Paid), hours times rate, and the buttons each status allows"></div>
-            <figcaption><span><b>Jobs &amp; Invoices.</b> A status filter with counts; each job shows only the buttons its status allows. · Example · invented clients</span><button type="button" class="zoom" data-lightbox="shot-jobs" aria-label="Enlarge the Jobs and Invoices screenshot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Enlarge</button></figcaption>
-          </figure>
-          <figure>
-            <div class="fig-zoom" id="shot-breakdown" data-lightbox="shot-breakdown"><img class="shot-img" src="img/sample-breakdown.jpg" width="936" height="916" loading="lazy" alt="The Breakdown window, sample data: tabs for Money, Owed to me, Invoices, Clients and Hours; invoiced, received and owed totals; paid, sent and draft amounts; tables by client and by month"></div>
-            <figcaption><span><b>Breakdown.</b> Opened from a dashboard tile: money, owed, invoices, clients, hours. · Example · sample data</span><button type="button" class="zoom" data-lightbox="shot-breakdown" aria-label="Enlarge the Breakdown screenshot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Enlarge</button></figcaption>
-          </figure>
-          <figure>
-            <div class="fig-zoom" id="shot-systems" data-lightbox="shot-systems"><img class="shot-img" src="img/sample-systems-page.jpg" width="848" height="1132" loading="lazy" alt="A client's printable systems page, sample data: hardware, network, domains, email, backups and services, each with its provider, where it is and when it renews"></div>
-            <figcaption><span><b>Systems page.</b> A printable list for the client: what they run and when it renews. · Example · invented client</span><button type="button" class="zoom" data-lightbox="shot-systems" aria-label="Enlarge the systems page screenshot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Enlarge</button></figcaption>
-          </figure>
-          <figure class="wide">
-            <div class="fig-zoom" id="shot-income" data-lightbox="shot-income"><img class="shot-img" src="img/sample-income.jpg" width="1248" height="880" loading="lazy" alt="Income, sample data: totals for the week, month and year against goals; a form to record money received; goals and what the public bar will show at the next publish; this month's receipts, including a crypto payment with its units and price"></div>
-            <figcaption><span><b>Income.</b> Every payment received, against monthly and weekly goals. A crypto payment shows its units and price. · Example · sample data and goals</span><button type="button" class="zoom" data-lightbox="shot-income" aria-label="Enlarge the Income screenshot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Enlarge</button></figcaption>
-          </figure>
-          <figure class="wide">
-            <div class="fig-zoom" id="shot-blocks" data-lightbox="shot-blocks"><img class="shot-img" src="img/sample-work-blocks.jpg" width="1248" height="672" loading="lazy" alt="Work blocks, sample data: the rule line (round each day to the nearest 15 minutes, 30-minute minimum per day) and one 9-minute block from the timer, waiting for Bill, Free or Void"></div>
-            <figcaption><span><b>Work blocks.</b> Time from the desktop timer, waiting for Bill or Free, with the day's rounding rule above. · Example · invented client</span><button type="button" class="zoom" data-lightbox="shot-blocks" aria-label="Enlarge the work blocks screenshot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Enlarge</button></figcaption>
-          </figure>
+          <div class="gal-thumbs" aria-label="Screenshots">
+            <button type="button" class="gal-th" aria-label="Show Clients" aria-pressed="true" data-src="img/sample-clients.jpg" data-w="1248" data-h="962" data-alt="Clients, sample data: a list of invented clients beside one client's card with rate, 25 minutes logged and not billed, $300 owed and the next renewal; a Not billed yet box with Bill, Free and Void buttons; contact details, one system and to-dos" data-cap="&lt;b&gt;Clients.&lt;/b&gt; Time waiting for Bill or Free sits on the client&#x27;s card. · Example · invented clients"><img src="img/sample-clients.jpg" alt="" loading="lazy" width="1248" height="962"><span>Clients</span></button>
+            <button type="button" class="gal-th" aria-label="Show Jobs &amp; Invoices" aria-pressed="false" data-src="img/sample-jobs.jpg" data-w="1248" data-h="702" data-alt="Jobs and Invoices, sample data: a filter for All, Draft, Sent, Paid and Waived with counts, and invoices with status pills (Draft, Sent, Part paid, Paid), hours times rate, and the buttons each status allows" data-cap="&lt;b&gt;Jobs &amp;amp; Invoices.&lt;/b&gt; A status filter with counts; each job shows only the buttons its status allows. · Example · invented clients"><img src="img/sample-jobs.jpg" alt="" loading="lazy" width="1248" height="702"><span>Jobs &amp; Invoices</span></button>
+            <button type="button" class="gal-th" aria-label="Show Breakdown" aria-pressed="false" data-src="img/sample-breakdown.jpg" data-w="936" data-h="916" data-alt="The Breakdown window, sample data: tabs for Money, Owed to me, Invoices, Clients and Hours; invoiced, received and owed totals; paid, sent and draft amounts; tables by client and by month" data-cap="&lt;b&gt;Breakdown.&lt;/b&gt; Opened from a dashboard tile: money, owed, invoices, clients, hours. · Example · sample data"><img src="img/sample-breakdown.jpg" alt="" loading="lazy" width="936" height="916"><span>Breakdown</span></button>
+            <button type="button" class="gal-th" aria-label="Show Systems page" aria-pressed="false" data-src="img/sample-systems-page.jpg" data-w="848" data-h="1132" data-alt="A client's printable systems page, sample data: hardware, network, domains, email, backups and services, each with its provider, where it is and when it renews" data-cap="&lt;b&gt;Systems page.&lt;/b&gt; A printable list for the client: what they run and when it renews. · Example · invented client"><img src="img/sample-systems-page.jpg" alt="" loading="lazy" width="848" height="1132"><span>Systems page</span></button>
+            <button type="button" class="gal-th" aria-label="Show Income" aria-pressed="false" data-src="img/sample-income.jpg" data-w="1248" data-h="880" data-alt="Income, sample data: totals for the week, month and year against goals; a form to record money received; goals and what the public bar will show at the next publish; this month's receipts, including a crypto payment with its units and price" data-cap="&lt;b&gt;Income.&lt;/b&gt; Every payment received, against monthly and weekly goals. A crypto payment shows its units and price. · Example · sample data and goals"><img src="img/sample-income.jpg" alt="" loading="lazy" width="1248" height="880"><span>Income</span></button>
+            <button type="button" class="gal-th" aria-label="Show Work blocks" aria-pressed="false" data-src="img/sample-work-blocks.jpg" data-w="1248" data-h="672" data-alt="Work blocks, sample data: the rule line (round each day to the nearest 15 minutes, 30-minute minimum per day) and one 9-minute block from the timer, waiting for Bill, Free or Void" data-cap="&lt;b&gt;Work blocks.&lt;/b&gt; Time from the desktop timer, waiting for Bill or Free, with the day&#x27;s rounding rule above. · Example · invented client"><img src="img/sample-work-blocks.jpg" alt="" loading="lazy" width="1248" height="672"><span>Work blocks</span></button>
+          </div>
         </div>
       </section>
 
@@ -489,6 +508,34 @@
 <script src="../../assets/site.js"></script>
 <script src="../../assets/toc.js"></script>
 <script src="../../assets/lightbox.js"></script>
+<script>
+/* 02's screenshot carousel: thumbnails and ‹ › swap the one big screenshot; when it's enlarged, ‹ › and the arrow keys step through too. */
+(function () {
+  var g = document.querySelector('[data-gallery]'); if (!g) return;
+  var th = [].slice.call(g.querySelectorAll('.gal-th')), img = g.querySelector('#shot-gal img'), cap = g.querySelector('.gal-cap'), n = g.querySelector('.gal-n'), i = 0;
+  function show(k) {
+    i = (k + th.length) % th.length; var t = th[i];
+    img.src = t.dataset.src; img.width = +t.dataset.w; img.height = +t.dataset.h; img.alt = t.dataset.alt;
+    cap.innerHTML = t.dataset.cap; n.textContent = (i + 1) + ' / ' + th.length;
+    th.forEach(function (b, j) { b.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
+  }
+  th.forEach(function (b, j) { b.addEventListener('click', function () { show(j); }); });
+  g.querySelector('.gal-nav.prev').addEventListener('click', function () { show(i - 1); });
+  g.querySelector('.gal-nav.next').addEventListener('click', function () { show(i + 1); });
+  th.forEach(function (b) { new Image().src = b.dataset.src; });   // warm the cache so a swap is instant
+  // full screen: add ‹ › to the shared lightbox while it shows this gallery
+  var lb = document.querySelector('.lb'); if (!lb) return;
+  var inner = lb.querySelector('.lb-in');
+  function mk(cls, label, ch, d) { var b = document.createElement('button'); b.type = 'button'; b.className = 'lb-step ' + cls; b.setAttribute('aria-label', label); b.innerHTML = '<span aria-hidden="true">' + ch + '</span>'; b.hidden = true; b.addEventListener('click', function (e) { e.stopPropagation(); step(d); }); lb.appendChild(b); return b; }
+  var bp = mk('prev', 'Previous screenshot', '‹', -1), bn = mk('next', 'Next screenshot', '›', 1);
+  function ours() { var f = inner.firstElementChild; return !lb.hidden && !!f && f.getAttribute('data-lightbox') === 'shot-gal'; }
+  function step(d) { show(i + d); var c = document.getElementById('shot-gal').cloneNode(true); c.removeAttribute('id'); inner.innerHTML = ''; inner.appendChild(c); }
+  function sync() { var off = !ours(); if (bp.hidden !== off) { bp.hidden = bn.hidden = off; } }
+  // watch only the dialog's own hidden/class and what's inside .lb-in, never the step buttons, so setting them can't re-trigger this
+  var mo = new MutationObserver(sync); mo.observe(lb, { attributes: true, attributeFilter: ['hidden', 'class'] }); mo.observe(inner, { childList: true });
+  document.addEventListener('keydown', function (e) { if (!ours()) return; if (e.key === 'ArrowLeft') step(-1); else if (e.key === 'ArrowRight') step(1); });
+})();
+</script>
 <script src="../../assets/fx.js"></script>
 </body>
 </html>
