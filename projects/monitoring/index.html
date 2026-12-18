@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://daryllgomas.com/projects/monitoring/">
 <link rel="stylesheet" href="../../assets/site.css">
-<link rel="stylesheet" href="../../assets/project.css">
+<link rel="stylesheet" href="../../assets/project.css?v=20261218">
 </head>
 <body>
 <div class="sky" aria-hidden="true"><span class="stars"></span></div>
@@ -114,6 +114,24 @@
           <li>Public web addresses are probed by their public names, and the internet link itself is measured.</li>
           <li>A dead-man check on two other machines watches the watcher, so a silent SENTINEL is never mistaken for a healthy one.</li>
         </ul>
+
+        <h3 class="sub-h">A look inside</h3>
+        <p>Real screens from SENTINEL as it runs today. Machine names are replaced by their roles and addresses are removed.</p>
+        <div class="gal" data-gallery>
+          <figure class="gal-main">
+            <div class="gal-stage">
+              <div class="fig-zoom" id="shot-gal" data-lightbox="shot-gal"><img class="shot-img" src="img/sentinel-overview.jpg" width="1600" height="900" loading="lazy" alt="The overview: a drawing of the network (internet, gateway, a virtualization host with its VMs, a GPU server, storage, SENTINEL and the desktops), a Needs Attention list and recent events, with tiles for probes, alerts, security, disk, the internet observer, the UPS and SENTINEL itself. Machine names replaced by roles and addresses removed"></div>
+              <button type="button" class="gal-nav prev" aria-label="Previous screenshot"><span aria-hidden="true">‹</span></button>
+              <button type="button" class="gal-nav next" aria-label="Next screenshot"><span aria-hidden="true">›</span></button>
+            </div>
+            <figcaption><span class="gal-cap"><b>Overview.</b> The network as a picture, what needs me on the right, the vital signs along the bottom. · Real screen · names replaced by roles</span><span class="gal-ctl"><i class="gal-n" aria-live="polite">1 / 3</i><button type="button" class="zoom" data-lightbox="shot-gal" aria-label="Enlarge this screenshot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Enlarge</button></span></figcaption>
+          </figure>
+          <div class="gal-thumbs gal-3" aria-label="Screenshots">
+            <button type="button" class="gal-th" aria-label="Show Overview" aria-pressed="true" data-src="img/sentinel-overview.jpg" data-w="1600" data-h="900" data-alt="The overview: a drawing of the network (internet, gateway, a virtualization host with its VMs, a GPU server, storage, SENTINEL and the desktops), a Needs Attention list and recent events, with tiles for probes, alerts, security, disk, the internet observer, the UPS and SENTINEL itself. Machine names replaced by roles and addresses removed" data-cap="&lt;b&gt;Overview.&lt;/b&gt; The network as a picture, what needs me on the right, the vital signs along the bottom. · Real screen · names replaced by roles"><img src="img/sentinel-overview.jpg" alt="" loading="lazy" width="1600" height="900"><span>Overview</span></button>
+            <button type="button" class="gal-th" aria-label="Show Overview" aria-pressed="false" data-src="img/sentinel-split.jpg" data-w="1600" data-h="900" data-alt="The split view: the network drawing beside the host list, one machine&#x27;s services and a live log tail. Machine names replaced by roles and addresses removed" data-cap="&lt;b&gt;Split view.&lt;/b&gt; The picture beside the host list, one machine&#x27;s services and the live log. · Real screen · names replaced by roles"><img src="img/sentinel-split.jpg" alt="" loading="lazy" width="1600" height="900"><span>Split view</span></button>
+            <button type="button" class="gal-th" aria-label="Show Overview" aria-pressed="false" data-src="img/sentinel-detailed.jpg" data-w="1600" data-h="900" data-alt="The detailed view: a table of 18 hosts with type, status and role, the services on one machine with their ports and health, and a live log tail. Machine names replaced by roles and addresses removed" data-cap="&lt;b&gt;Detailed view.&lt;/b&gt; Every host with its status and role, a machine&#x27;s services and the live log. · Real screen · names replaced by roles"><img src="img/sentinel-detailed.jpg" alt="" loading="lazy" width="1600" height="900"><span>Detailed view</span></button>
+          </div>
+        </div>
       </section>
 
       <section class="sec rv" id="how">
@@ -487,6 +505,7 @@
 <script src="../../assets/site.js"></script>
 <script src="../../assets/toc.js"></script>
 <script src="../../assets/lightbox.js"></script>
+<script src="../../assets/gallery.js?v=20261218"></script>
 <script src="../../assets/fx.js"></script>
 </body>
 </html>
